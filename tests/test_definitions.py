@@ -1,4 +1,5 @@
 """The site's definitions: every property has one, and the arithmetic in its examples is right."""
+import importlib.util
 import json
 from pathlib import Path
 
@@ -28,6 +29,30 @@ def test_the_town():
     town = Case("town", "", ("pool", "park", "road"), TOWN, ("pool",), "", "")
     assert [winner(town, n) for n in ("direct_majority", "borda", "condorcet", "score")] == ["road", "pool", "pool", "pool"]
     assert veto_core(town.V).tolist() == [True, False, False]
+
+
+def test_every_answer_is_explained_once():
+    slots = {d["slot"]: tuple(d["options"]) for d in json.loads((SITE / "slots.json").read_text())}
+    assert {k: set(v) for k, v in slots.items()} == {k: set(polity.counts() if k == "count" else v) for k, v in polity.OPTIONS.items()}
+
+
+def test_the_traces_are_what_polity_does():
+    spec = importlib.util.spec_from_file_location("trace", SITE.parent / "experiments/trace/run.py")
+    trace = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(trace)
+    T = json.loads((SITE / "traces.json").read_text())
+    assert {kind: set(T[kind]) for kind in ("choice", "fund")} == {kind: {k for q, k, _ in trace.jobs() if q == kind} for kind in ("choice", "fund")}
+    won = lambda name, kind: T[kind][trace.key_of(kind, [getattr(vote.MECHANISMS[name], s) for s in trace.SLOTS])][0]["won"]     # noqa: E731
+    assert [won(n, "choice") for n in ("direct_majority", "borda", "condorcet", "score", "plutocracy", "liquid")] == [2, 0, 0, 0, 1, 1]
+    assert [won(n, "fund") for n in ("direct_majority", "direct_qv", "equal_shares")] == [[0, 1, 2, 3], [0, 1, 4, 5], [0, 4, 5]]
+    for name in ("perpetual", "bicameral", "conviction", "double_majority"):
+        for kind in ("choice", "fund"):
+            m = vote.MECHANISMS[name]
+            rounds = [trace.tidy(kind, m, r) for r in trace.follow(kind, m)]
+            said = T[kind][trace.key_of(kind, [getattr(m, s) for s in trace.SLOTS])]
+            for t, r in enumerate(rounds):
+                last = said[t] or last
+                assert r == last | {"x": T["x"][last["x"]]}, (name, kind, t)
 
 
 def borda(groups):

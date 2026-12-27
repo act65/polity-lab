@@ -20,7 +20,7 @@ stamping code has changed since.
 | [`experiments/strategy/`](experiments/strategy) | every mechanism against a public that plays to win, and a cleverer adversary → [`SUMMARY.md`](experiments/strategy/SUMMARY.md) |
 | [`experiments/scale/`](experiments/scale) | every named mechanism with more people, questions, options and entanglement → [`SUMMARY.md`](experiments/scale/SUMMARY.md) |
 | [`experiments/sweep/`](experiments/sweep) | every property of every *legal* mechanism, and whether the properties tell them apart → [`SEPARATION.md`](experiments/sweep/SEPARATION.md) |
-| [`explorer/`](explorer) | the website, **https://act65.github.io/polity-lab/**: compare and rank the rules, and [what every property means](https://act65.github.io/polity-lab/properties.html), with examples. To see it locally: `python -m http.server -d explorer`, then open http://localhost:8000 |
+| [`explorer/`](explorer) | the website, **https://act65.github.io/polity-lab/**: compare and rank the rules, [follow ten people through any of them](https://act65.github.io/polity-lab/mechanisms.html), and [what every property means](https://act65.github.io/polity-lab/properties.html), with examples. To see it locally: `python -m http.server -d explorer`, then open http://localhost:8000 |
 | [`experiments/scenarios/`](experiments/scenarios) | every mechanism on famous paradoxes and thought experiments → [`SUMMARY.md`](experiments/scenarios/SUMMARY.md) |
 
 ```bash
@@ -40,8 +40,8 @@ export XLA_FLAGS="--xla_cpu_multi_thread_eigen=false intra_op_parallelism_thread
 ```
 
 **The website** is `explorer/` as it is, put online by [a GitHub action](.github/workflows/pages.yml) on every push to `main` that changes it. `experiments/sweep/export.py`
-writes `mechanisms.json` and `properties.json` from the results: run it and commit them. `definitions.json` is written by hand, and
-`tests/test_definitions.py` checks its arithmetic, the numbers it quotes, and that no property is missing.
+writes `mechanisms.json` and `properties.json` from the results: run it and commit them. `experiments/trace/run.py` writes `traces.json`, what `polity` does with ten people under every rule (4 minutes on 20 cores). `slots.json` and `definitions.json` are written by hand, and
+`tests/test_definitions.py` checks the arithmetic, the numbers quoted, and that no property or answer is missing.
 
 **To add a mechanism**, name it in `polity.EXTRA` (or `polity.register` a count and name that): every experiment picks it up.
 **To add a worked example**, add a `Case` to `scenarios.py`. **To add a property**, write

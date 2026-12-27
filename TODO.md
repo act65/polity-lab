@@ -8,6 +8,13 @@
 - [x] The full sweep: all legal mechanisms on `suite.py` (`experiments/sweep`), and a page to explore it (`explorer/`)
 - [ ] Real ballots (PrefLib, Pabulib) next to the made-up electorates
 - [ ] Sweep `Settings`: nobody has
+- [ ] S  **Agency** as a property (draft: "Collective agency", act65.github.io): the geometric mean, over people, of how often each gets their favourite across 64 questions.
+      A first look (`experiments/pilot`): with two lasting camps, 14 of 28 named rules have the best welfare there is and an agency of 0, because the 30% never win. In
+      ordinary politics it says little that welfare doesn't. To decide: a floor for people with no chance at all, and voters who play to win, as the draft assumes
+- [ ] M  **Power per vote of a bloc** (act65/kingmakers): how much more often a bloc gets its way than if it wanted the opposite, over its share of the people. A first look: with blocs of 47, 44
+      and 9 and two options, the 9 have 5.6 times their due under every deterministic count of equal votes, 0.8 by lottery. *Equality* can't see this: it assumes that tastes are unrelated. It needs
+      more than two options, and trades between questions, to tell counts apart
+- [ ] L  A house whose parties form a government (in polity first). Its parties vote question by question, so the kingmakers of real parliaments can't appear
 
 ## Strategic behaviour (the sweep assumes sincere voters)
 

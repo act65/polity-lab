@@ -1,0 +1,53 @@
+[
+{"slot":"voters","title":"Who votes","question":"Who gets a say?","about":"Before anybody marks a ballot, the rule says whose ballots count. Of the seven choices, this one moves the results most.",
+ "options":{
+ "all":["Everybody","Each member votes on each question they have time for."],
+ "jury":["A jury","A few people drawn by lot decide for everybody. A new jury is drawn every four rounds."],
+ "panel":["A panel","Also drawn by lot, but spread over the neighbourhoods, so that none can fill it."],
+ "dictator":["One person","One person, drawn by lot, decides everything until enough of the others rise up."],
+ "parties":["Parties","People vote for a party, not on the questions. Seats follow votes, and the house votes for what its parties stand for."],
+ "nobody":["Nobody","There is no vote, and nothing is decided. A baseline."]}},
+{"slot":"ballot","title":"Ballot","question":"What can you say about the options?","about":"The ballot is the only thing the rule learns about what you want. A mark for one option says little. Grades say a lot, but only if you are honest. It applies where one option of several is chosen; for projects, people mark each one they want.",
+ "options":{
+ "single":["Name one","Name your favourite, and nothing else."],
+ "approval":["Approve","Yes or no to each option. The voters here approve what they like at least as much as the average option."],
+ "signed":["For or against","Votes for an option, or against it. If votes have a price, you can cast several."],
+ "score":["Grade","A grade from 0 to 5 for each option."],
+ "ranked":["Rank","Put the options in order. It shows which you prefer, and not by how much."],
+ "market":["Bet","Buy or sell shares in how well each option would turn out. The price is the group's forecast."],
+ "standing":["Standing support","Not a vote on the day: support for a goal that stays in place until you move it, or that a party stands for."]}},
+{"slot":"cost","title":"Price","question":"What does a vote cost?","about":"If votes cost credits and everybody has the same number, people have to choose what matters to them. A price applies to projects, and to choices with a for-or-against ballot. Everywhere else it changes nothing.",
+ "options":{
+ "free":["Free","One mark for each thing, and no price."],
+ "linear":["n votes cost n","You can pile all your credits on one thing, so people do."],
+ "quadratic":["n votes cost n²","The first vote is cheap and the tenth is dear. It pays to spread votes out, more of them where you care more."]}},
+{"slot":"weight","title":"Weight","question":"Does one person's vote count for more than another's?","about":"Marks are multiplied by a weight before they are counted.",
+ "options":{
+ "one":["Equal","One person, one weight."],
+ "coins":["Wealth","The weight is 1 plus the number of coins you have, as with votes per share or per token."],
+ "liquid":["Delegated","You can hand your vote to somebody you trust, and it adds to theirs. They can hand it on."],
+ "owed":["Owed to losers","Each round that you don't get your way adds to your weight. Those who do get it pay it back. For choices only."]}},
+{"slot":"count","title":"Count","question":"How do ballots become a winner?","about":"The same ballots can have different winners. This is what voting theory is mostly about. It applies where one option of several is chosen.",
+ "options":{
+ "most":["Add up","Add up the marks, and most wins. On ranked ballots, an option gets a point for each one it is ranked above (Borda). On bets, the highest price wins."],
+ "runoff":["Run-off","On rankings, drop the option with fewest first places, pass its votes on, and repeat. On grades, the two with the highest totals go head to head."],
+ "pairwise":["Head to head","The option that beats each of the others one against one. If they beat each other in a circle, the strongest chains of wins decide (Schulze)."],
+ "split_cycle":["Head to head, weakest dropped","Also one against one. In a circle, the narrowest win is ignored. What is still unbeaten ties, and lots decide."],
+ "median":["Middle grade","The option with the best middle grade. A few extreme grades hardly move it."],
+ "lottery":["Draw a ballot","One ballot is drawn at random, and it decides. A camp of a third wins a third of the time."],
+ "veto":["Veto","Each voter eats away at the option they like least, all at the same speed. The last one left wins, so a group can keep out its share of the options."],
+ "plurality_veto":["Veto, by first places","The same, but an option starts as big as its number of first places."]}},
+{"slot":"budget","title":"Budget","question":"Which projects get the money?","about":"A budget isn't a choice of one: several projects can be paid for. The camp that wins every vote could take it all.",
+ "options":{
+ "net":["Most support","Add up support and pay for projects from the top down until the money runs out."],
+ "equal_shares":["Equal shares","Everybody controls an equal part of the money. A project is paid for by those who want it, if their parts are enough. What nobody can fund stays unspent."],
+ "conviction":["Conviction","Support builds up for as long as people leave it in place. A project passes when it has built up enough, more for one that asks for much of the budget."],
+ "platform":["Party platforms","The house pays for what its parties stand for."]}},
+{"slot":"check","title":"Check","question":"What can stop the result?","about":"The count has a winner. Something can still block it, or send it back undecided. Checks protect people, and can also block what they want.",
+ "options":{
+ "none":["None","The count is final."],
+ "quorum":["Quorum","At least 20% of the votes there could be must have said something on the question."],
+ "groups":["Neighbourhoods","A double majority. The winner must lead the runner-up in at least as many neighbourhoods as it trails in. A project needs support in more than half of them."],
+ "consensus":["Consensus","A single “against” is enough to block an option or a project."],
+ "senate":["Senate","One member from each neighbourhood, drawn by lot. Together they can strike out what the house of parties has passed."]}}
+]

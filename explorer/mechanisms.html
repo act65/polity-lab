@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>How a rule works</title>
+<meta name="description" content="Put a voting rule together from seven choices, and follow ten people through it: from what they want, to their ballots, to the count, to a decision.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="common.css">
+<style>
+.bar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:end;margin:10px 0}
+.pair{display:flex}.pair button{border-radius:0;margin-left:-1px}.pair button[aria-pressed=true]{background:var(--ink);color:var(--panel)}
+#flow{display:block;width:100%;margin-top:6px}#flow text{font-family:inherit;fill:var(--ink)}#flow .q{fill:var(--soft)}
+#flow g[role=button]{cursor:pointer}#flow g[role=button]:focus{outline:none}#flow g[role=button]:focus-visible rect{stroke:var(--accent);stroke-width:4}
+#flow g[role=button]:hover rect{stroke:var(--ink)}#flow .off{opacity:.42}
+#said{min-height:24px}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:16px;margin-top:16px;align-items:start}.split section{margin-top:0}.split.money{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}.money #people :is(td,th){padding:5px}@media(max-width:1100px){.split,.split.money{grid-template-columns:minmax(0,1fr)}}
+#opts{display:grid;gap:8px;margin-top:12px}#opts button{text-align:left;padding:10px 12px;border-color:var(--line);display:block;width:100%}#opts button[aria-pressed=true]{border:2px solid var(--ink);padding:9px 11px}#opts b{display:block}#opts span{display:block;font-size:15px}#opts small{display:block;color:var(--soft);font-size:13px;margin-top:2px}
+.wide{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:right;padding:5px 7px;border-top:1px solid var(--line);font-variant-numeric:tabular-nums;white-space:nowrap}th:first-child,td:first-child{text-align:left}thead th{border-top:0;font-weight:600;vertical-align:bottom}thead tr:first-child th{text-align:center;color:var(--soft);font-weight:400}thead tr:first-child th:first-child{text-align:left}
+#people td.gap,#people th.gap{border-left:2px solid var(--line)}#people .on{background:color-mix(in srgb,var(--s0) 14%,transparent)}#people tr.sum td{font-weight:600}#people tr.out td{color:var(--soft)}#people tfoot td{border-top:1px solid var(--line)}#people tfoot tr:first-child td{border-top:2px solid var(--ink)}
+.win{background:var(--ink)!important;color:var(--panel);font-weight:700}
+#swap th{white-space:normal;min-width:74px}#swap td:first-child{white-space:normal;min-width:130px}#swap tr.now td{font-weight:700}#swap small{display:block;font-weight:400;color:var(--soft)}
+#end{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 28px;margin-top:14px;border-top:2px solid var(--ink);padding-top:12px}#end p{margin:0;font-size:15px}#end b{display:block;font-size:20px;line-height:1.25}@media(max-width:700px){#end{grid-template-columns:minmax(0,1fr)}section{padding:16px}}
+</style></head><body><main>
+<nav aria-label="Pages"><a href="./">Compare the rules</a><a href="mechanisms.html" aria-current="page">How a rule works</a><a href="properties.html">What the properties mean</a><a href="https://github.com/act65/polity-lab">Code and findings</a></nav>
+<h1>From what people want to what gets decided</h1>
+<p id="intro">A rule is a set of answers to seven questions. Pick a rule, or press a step to change it, and follow ten people through.</p>
+
+<section>
+<div class="bar"><label>A rule with a name<select id="named"></select></label>
+<div><span class="soft" id="kindlabel">What is being decided</span><div class="pair" role="group" aria-labelledby="kindlabel"><button id="k-choice">One of three options</button><button id="k-fund">A budget</button></div></div>
+<a id="compare" style="min-height:44px;display:flex;align-items:center" href="./">See its scores</a></div>
+<svg id="flow" role="group" aria-label="The steps of the rule, in order. Each is a button."></svg>
+<p id="said" role="status" class="soft"></p>
+</section>
+
+<div class="split">
+<section id="panel"><h2 id="ptitle"></h2><p id="pabout"></p><div id="opts"></div></section>
+<section><h2 id="ttitle"></h2><p class="soft" id="tnote"></p>
+<div class="bar" id="roundbar"><button id="prev" aria-label="Previous round">←</button><span id="round" style="min-height:44px;display:flex;align-items:center"></span><button id="next" aria-label="Next round">→</button></div>
+<div class="wide"><table id="people"></table></div><div id="end"></div></section>
+</div>
+
+<section id="swapbox"><h2 id="stitle"></h2><p class="soft" id="snote"></p><div class="wide"><table id="swap"></table></div></section>
+
+<section><h2>What this leaves out</h2>
+<p>These ten people are made up, and chosen so that rules disagree about them. Who wins here says how a rule works, not whether it is good: for that, each rule was run on thousands of made-up populations, which is where <a href="./">the scores</a> come from. Everybody here is honest.</p>
+<p>The steps before the first are missing: where wants come from, who puts options on the ballot, and what people say to each other before they vote. So is an eighth question that <a href="https://github.com/act65/polity">polity</a> can already answer and that isn't scored yet: how many steps ahead does one vote reach, and how long does it bind?</p></section>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),nice=s=>s.replace(/_/g,' ')
+const num=(x,d=1)=>x==null?'–':(Number.isInteger(x)?String(x):x.toFixed(d)).replace('-','−'),two=x=>x==null?'–':x.toFixed(2).replace('-','−')
+const SLOTS=['voters','weight','cost','ballot','count','budget','check'],USUAL=['all','one','free','single','most','net','none'],HEAVY=[1.6,1,1,1.3,1.2,1,1]
+const SHOW=['spatial.efficiency','polarised.worst_decile','minority.region_30','purse.small_camps_money','capture.bribes','gaming.manipulable','spatial.decided']
+let P,M,D,T,at={},by={},X={},st={slots:USUAL.slice(),kind:'choice',step:'voters',round:0},note=''
+const id=s=>s.join('-'),cur=()=>by[id(st.slots)],opt=(s,o)=>X[s].options[o]
+const val=s=>st.slots[SLOTS.indexOf(s)]
+
+// the answers a decision depends on: the same as key_of in experiments/trace/run.py
+const traceKey=([v,w,c,b,n,g,k],kind)=>kind=='choice'?[v,w,c,b,n,k].join('-'):[v,w=='owed'?'one':w,c,g,k].join('-')
+function trace(kind=st.kind,slots=st.slots,round=st.round){const r=T[kind][traceKey(slots,kind)];let t=round;while(r[t]===null)t--;return{...r[t],marks:T.x[r[t].x]}}
+const changes=(kind=st.kind)=>T[kind][traceKey(st.slots,kind)].slice(1).some(r=>r!==null)
+
+// the possible rule with this answer that is nearest to the present one
+function nearest(slot,o){
+  const j=SLOTS.indexOf(slot);let best=null,top=-1
+  for(const m of M){if(m.slots[j]!=o)continue
+    let s=0;for(let i=0;i<7;i++)s+=(m.slots[i]==st.slots[i]?HEAVY[i]:0)+(m.slots[i]==USUAL[i]?.01:0)
+    if(s>top){top=s;best=m}}
+  return best
+}
+const also=(slot,m)=>SLOTS.filter((s,i)=>s!=slot&&m.slots[i]!=st.slots[i]).map(s=>`${X[s].title.toLowerCase()}: ${opt(s,m.slots[SLOTS.indexOf(s)])[0].toLowerCase()}`)
+
+// ------------------------------------------------------------------ the diagram
+const EXTRA={wants:['What people want','Hidden from the rule'],decision:['Decision',''],score:['How good is it?','Judged by the true wants']}
+// does the rule remember anything from one round to the next?
+function memory(){const v=val('voters'),w=val('weight'),b=val('budget'),o=[]
+  if(v=='jury'||v=='panel')o.push('a new draw every 4 rounds');if(v=='parties')o.push('an election every 4 rounds');if(v=='dictator')o.push('a revolt, if enough rise up')
+  if(w=='owed')o.push('losers gain weight');if(b=='conviction')o.push('support builds up');return o.join(', ')}
+function result(kind=st.kind,t=trace(kind)){
+  if(kind=='choice')return t.won<0?'Nothing':T.town.choice[t.won]
+  return t.won.length?t.won.map(i=>T.town.fund[i]).join(', '):'Nothing'}
+function flow(){
+  const W=$('flow').clientWidth||900,tall=W<940,h=tall?58:78,B={},nodes=['wants','voters','ballot','cost','weight','count','budget','check','decision','score']
+  let H
+  if(tall){
+    const w=Math.min(380,W-76),x=40,gap=24;let y=4
+    for(const n of['wants','voters','ballot','cost','weight'])B[n]=[x,y,w,h],y+=h+gap
+    B.count=[x,y,w/2-6,h];B.budget=[x+w/2+6,y,w/2-6,h];y+=h+gap
+    for(const n of['check','decision','score'])B[n]=[x,y,w,h],y+=h+gap
+    H=y-gap+6
+  }else{
+    const gap=26,w=(W-4-7*gap)/8,y=104,X0=i=>2+i*(w+gap)
+    ;['wants','voters','ballot','cost','weight'].forEach((n,i)=>B[n]=[X0(i),y,w,h])
+    B.count=[X0(5),y-h/2-9,w,h];B.budget=[X0(5),y+h/2+9,w,h];B.check=[X0(6),y,w,h];B.decision=[X0(7),y,w,h];B.score=[X0(7),2,w,h-8];H=y+h*1.5+(memory()?46:14)
+  }
+  const mid=n=>[B[n][0]+B[n][2]/2,B[n][1]+B[n][3]/2],[L,R,U,O]=[n=>B[n][0],n=>B[n][0]+B[n][2],n=>B[n][1],n=>B[n][1]+B[n][3]]
+  const line=(d,o='')=>`<path d="${d}" fill="none" stroke="var(--soft)" stroke-width="2" marker-end="url(#tip)" ${o}/>`,off=n=>st.kind=='choice'?n=='budget':n=='count'
+  const link=(a,b)=>{const c=off(a)||off(b)?'class="off"':'';if(tall){const p=['count','budget'],xa=p.includes(a)?mid(a)[0]:p.includes(b)?mid(b)[0]:mid(a)[0];return line(`M${xa} ${O(a)+1}V${U(b)-3}`,c)}
+    const ya=mid(a)[1],yb=mid(b)[1],m=(R(a)+L(b))/2;return line(ya==yb?`M${R(a)+1} ${ya}H${L(b)-3}`:`M${R(a)+1} ${ya}H${m-2}V${yb}H${L(b)-3}`,c)}
+  let s='<defs><marker id="tip" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8z" fill="var(--soft)"/></marker></defs>'
+  s+=[['wants','voters'],['voters','ballot'],['ballot','cost'],['cost','weight'],['weight','count'],['weight','budget'],['count','check'],['budget','check'],['check','decision']].map(l=>link(...l)).join('')
+  const mem=memory()
+  if(tall){const r=R('wants')+18,l=L('wants')-20
+    s+=line(`M${mid('decision')[0]} ${O('decision')+1}V${U('score')-3}`)+line(`M${R('wants')+1} ${mid('wants')[1]}H${r}V${mid('score')[1]}H${R('score')+3}`,'stroke-dasharray="5 5"')
+    if(mem)s+=line(`M${L('decision')-1} ${mid('decision')[1]}H${l}V${mid('voters')[1]}H${L('voters')-3}`)+`<text x="0" y="0" font-size="13" class="q" text-anchor="middle" transform="translate(${l-6} ${mid('cost')[1]+60}) rotate(-90)">Next round: ${esc(mem)}</text>`
+  }else{
+    s+=line(`M${mid('decision')[0]} ${U('decision')-1}V${O('score')+4}`)+line(`M${mid('wants')[0]} ${U('wants')-1}V${mid('score')[1]}H${L('score')-3}`,'stroke-dasharray="5 5"')
+    s+=`<text x="${mid('wants')[0]+14}" y="${mid('score')[1]-10}" font-size="14" class="q">What people really want, used only to judge the result</text>`
+    if(mem){const y=H-26,to=val('weight')=='owed'?'weight':val('budget')=='conviction'?'budget':'voters';s+=line(`M${mid('decision')[0]} ${O('decision')+1}V${y}H${mid(to)[0]}V${O(to)+4}`)+`<text x="${mid('decision')[0]-2}" y="${y+18}" text-anchor="end" font-size="14" class="q">Next round: ${esc(mem)}</text>`}
+  }
+  for(const n of nodes){const[x,y,w,hh]=B[n],slot=X[n],on=st.step==n,out=n=='decision'
+    const a=slot?slot.title:EXTRA[n][0]
+    let b=slot?opt(n,val(n))[0]:out?result():EXTRA[n][1]
+    const lines=[];for(const q of b.split(' ')){const l=lines.at(-1);if(l!=null&&(l+' '+q).length*7.4<w-20)lines[lines.length-1]=l+' '+q;else lines.push(q)}
+    const max=tall?1:2;if(lines.length>max){lines.length=max;lines[max-1]=lines[max-1].replace(/[,.]?$/,'…')}
+    const fill=out?'var(--ink)':slot?'var(--panel)':'var(--bg)',ink=out?'style="fill:var(--panel)"':''
+    s+=`<g role="button" tabindex="0" data-n="${n}" aria-pressed="${on}" aria-label="${esc(a+': '+b)}" ${off(n)?'class="off"':''}><rect x="${x}" y="${y}" width="${w}" height="${hh}" rx="4" fill="${fill}" stroke="${on?'var(--accent)':slot?'var(--soft)':'var(--line)'}" stroke-width="${on?3:1.5}"/><text x="${x+11}" y="${y+22}" font-size="13" ${out?ink:'class="q"'}>${esc(a)}</text>${lines.map((t,i)=>`<text x="${x+11}" y="${y+(tall?43:42)+i*17}" font-size="15" font-weight="700" ${ink}>${esc(t)}</text>`).join('')}</g>`}
+  const f=document.activeElement?.dataset?.n
+  $('flow').setAttribute('height',H);$('flow').setAttribute('viewBox',`0 0 ${W} ${H}`);$('flow').innerHTML=s
+  if(f)$('flow').querySelector(`[data-n=${f}]`)?.focus({preventScroll:true})
+}
+
+// ------------------------------------------------------------------ the step that is open
+const PANEL={
+wants:['What people want','Each person has a number for what each option is worth to them. That is the whole population, as far as the simulation goes. In the experiments these numbers are drawn at random in <a href="properties.html">three ways</a>: people and options as points in a plane, two camps, or nobody having anything in common.<br><br>The rule never sees these numbers. It sees ballots, and the ballots are worked out from the numbers: an honest voter marks whatever the ballot allows them to say.'],
+decision:['Decision','What the rule returns: one option, or a list of projects to pay for. It can also be nothing, if a check blocks the result or nobody has said anything. Then things stay as they are.'],
+score:['How good is it?','A simulation can do something that nobody can do in life: look up what people really wanted. So a result is judged by the true numbers, never by the ballots. A rule that is told little, or told lies, pays for it here.<br><br><b>Welfare</b> is the average of what the winner is worth to everybody, voters or not, divided by the same for the best option. 1 is the best there was, and 0 is no better than a random option (or, for a budget, than paying for nothing).<br><br>That adds people up, which is a moral choice. It treats everybody\'s feelings as equally strong, and lets a small gain for many outweigh ruin for a few. So the other <a href="properties.html">properties</a> are there too: the worst-off tenth, a small camp\'s share, who has power.']}
+function panel(){
+  const s=X[st.step]
+  if(!s){const[t,a]=PANEL[st.step];$('ptitle').textContent=t;$('pabout').innerHTML=a;$('opts').innerHTML='';return}
+  $('ptitle').textContent=s.question;$('pabout').textContent=s.about
+  $('opts').innerHTML=Object.entries(s.options).map(([o,[t,d]])=>{const on=val(st.step)==o,m=on?null:nearest(st.step,o),x=m?also(st.step,m):[]
+    return`<button data-o="${o}" aria-pressed="${on}"><b>${esc(t)}</b><span>${esc(d)}</span>${x.length?`<small>Can't be combined with the rest of this rule. Would also change ${esc(x.join('; '))}.</small>`:''}</button>`}).join('')
+}
+
+// ------------------------------------------------------------------ the ten people
+const short={Lights:'Lights',Benches:'Bench',Kiosk:'Kiosk',Clock:'Clock',Trees:'Trees',Swings:'Swings'}
+function people(){
+  const k=st.kind,t=trace(),names=k=='choice'?T.town.choice:T.town.fund.map(n=>short[n]),n=names.length,party=val('voters')=='parties',on=s=>st.step==s?' on':''
+  const senate=val('check')=='senate',W=t.w,isIn=i=>party||W[i]>0,stand=T.town.stands[k].map(r=>r.map((x,i)=>x?names[i]:'').filter(Boolean).join(', '))
+  $('ttitle').textContent=k=='choice'?'What should go on the empty lot?':`Which projects get the ${T.town.money} coins?`
+  const how=party?'Marks are votes for a party.':val('budget')=='conviction'?'Marks are tokens left in place.':k=='fund'&&val('budget')=='equal_shares'?'Marks are projects people would pay for.':''
+  $('tnote').textContent=(k=='choice'?'Four want a road and are against the rest, three want a park, three a pool. ':'Each project costs 1 coin. Four people want the first four, three want trees, three want swings. ')+how
+  const wantOn=on('wants')||on('score'),ballotOn=on('ballot')||on('cost'),bn=party?1+(senate?n:0):n
+  let h=`<thead><tr><th></th><th colspan="${n}" class="gap${wantOn}">What it's worth to them</th><th colspan="${bn}" class="gap${ballotOn}">${party?(senate?'Party vote, senators’ strikes':'Party vote'):'Ballot'}</th><th class="gap${on('weight')}"></th></tr><tr><th class="${on('voters')}">Person</th>${names.map((x,i)=>`<th class="${i?'':'gap'}${wantOn}">${x}</th>`).join('')}${party?`<th class="gap${ballotOn}">Party</th>${senate?names.map(x=>`<th class="${ballotOn}">${x}</th>`).join(''):''}`:names.map((x,i)=>`<th class="${i?'':'gap'}${ballotOn}">${x}</th>`).join('')}<th class="gap${on('weight')}">Weight</th></tr></thead><tbody>`
+  T.town.people.forEach((p,i)=>{
+    const sen=senate&&W[i]>0,extra=val('weight')=='coins'?`, ${p.coins} coin${p.coins==1?'':'s'}`:val('weight')=='liquid'&&p.trusts?`, trusts ${p.trusts}`:''
+    const tag=['groups'].includes(val('check'))||val('voters')=='panel'||senate?`, ${T.town.areas[p.area]}`:''
+    h+=`<tr class="${isIn(i)||val('weight')=='liquid'?'':'out'}"><td class="${on('voters')}">${esc(p.name)}<span class="soft">${esc(tag+extra)}${sen?', senator':''}</span></td>`
+    h+=p[k].map((x,j)=>`<td class="${j?'':'gap'}${wantOn}">${num(x)}</td>`).join('')
+    const m=t.marks[i]
+    if(party)h+=`<td class="gap${ballotOn}">${t.party[i]<0?'·':esc(stand[t.party[i]].split(', ')[0])}</td>`+(senate?m.map(x=>`<td class="${ballotOn}">${x&&sen?num(x):'·'}</td>`).join(''):'')
+    else h+=m.map((x,j)=>`<td class="${j?'':'gap'}${ballotOn}">${isIn(i)?(x?num(x):'·'):''}</td>`).join('')
+    h+=`<td class="gap${on('weight')}">${party?(senate&&!sen?'·':num(1)):isIn(i)?num(W[i]):'·'}</td></tr>`})
+  const pre=party&&!senate?n+1:n+1+(party?1:0),slotted=!party||senate
+  // the count stands under the wants if there are no ballot columns for the options
+  const row=(label,xs,cls,win=[])=>{const cells=xs.map((x,i)=>`<td class="${i?'':'gap'}${cls}${win.includes(i)?' win':''}">${x}</td>`).join('');return slotted?`<tr class="sum"><td colspan="${pre}" class="${cls}">${label}</td>${cells}<td class="gap"></td></tr>`:`<tr class="sum"><td class="${cls}">${label}</td>${cells}<td class="gap"></td><td class="gap"></td></tr>`}
+  const c=val('count'),b=val('ballot'),label=val('voters')=='nobody'?'Nobody votes':party?`Votes in the house (seats: ${t.seats.map((s,i)=>`${stand[i].split(', ')[0]} ${s}`).join(', ')})`:k=='fund'?{equal_shares:'Order of buying, first is highest',conviction:'Built up, once it is enough'}[val('budget')]||'Marks × weight, added up':
+    b=='standing'?'Support built up':b=='market'?'Price':c=='most'&&b=='ranked'?'Points':c=='most'?'Marks × weight, added up':c=='runoff'?(b=='score'?'Total grade; the winner of the run-off is put on top':'Round it lasted to'):c=='pairwise'?'Rivals beaten':c=='split_cycle'?'1: unbeaten':c=='median'?'Middle grade':c=='lottery'?'The ballot that was drawn':'Order of being eaten: last wins'
+  const wins=k=='choice'?(t.won<0?[]:[t.won]):t.won,f=x=>num(x,b=='market'&&k=='choice'?2:1)
+  h+='</tbody><tfoot>'+row(label,t.raw.map(f),on(k=='choice'?'count':'budget'),val('check')=='none'?wins:[])
+  if(val('check')!='none')h+=row(`After the check: ${opt('check',val('check'))[0].toLowerCase()}`,t.s.map((x,i)=>k=='fund'&&x<=0?(t.raw[i]>0||x<0?'stopped':'·'):k=='choice'&&t.raw[i]!=x&&(x==0||val('check')=='senate')?'stopped':f(x)),on('check'),wins)
+  $('people').innerHTML=h+'</tfoot>'
+  const mean=T.town.people[0][k].map((_,j)=>T.town.people.reduce((s,p)=>s+p[k][j],0)/10),got=T.town.people.map(p=>wins.reduce((s,j)=>s+p[k][j],0)),avg=got.reduce((a,x)=>a+x,0)/10
+  const best=k=='choice'?Math.max(...mean):mean.filter(x=>x>0).sort((a,b)=>b-a).slice(0,T.town.money).reduce((a,x)=>a+x,0),low=Math.min(...got),who=T.town.people.filter((_,i)=>got[i]<=low+1e-9).map(p=>p.name)
+  $('end').innerHTML=`<p>Decision<b>${esc(result())}</b>${wins.length?'':'Things stay as they are.'}</p><p>Welfare<b>${two(avg/best)}</b>average worth ${two(avg)}, of ${two(best)} for the best there is</p><p>Worst off<b>${esc(who.length>3?who.length+' people':who.join(', '))}</b>who get${who.length==1?'s':''} ${two(low)}</p>`
+  $('people').closest('.split').classList.toggle('money',k=='fund')
+  const dyn=changes();$('roundbar').hidden=!dyn;$('roundbar').style.display=dyn?'':'none'
+  $('round').textContent=`Round ${st.round+1} of ${T.town.rounds}: ${memory()||'the dice fall anew'}`;$('prev').disabled=!st.round;$('next').disabled=st.round==T.town.rounds-1
+}
+
+// ------------------------------------------------------------------ what a change does to the scores
+function swap(){
+  const s=X[st.step];$('swapbox').hidden=!s;if(!s)return
+  $('stitle').textContent=`If this step changed: ${s.title.toLowerCase()}`
+  const J=SHOW.map(k=>at[k]),me=cur()
+  $('snote').innerHTML='The rest of the rule stays as it is, unless it says otherwise. Scores come from thousands of made-up populations, not from the ten people. ↑ higher is better, ↓ lower is better, → 1 is best. A dash: the question makes no sense for that rule.'
+  $('swap').innerHTML=`<thead><tr style="display:none"><th></th></tr><tr><th>${esc(s.title)}</th>${J.map(j=>`<th><a href="properties.html#${P[j].key}">${esc(P[j].label)}</a> ${{up:'↑',down:'↓',one:'→'}[P[j].better]||''}</th>`).join('')}</tr></thead><tbody>${Object.entries(s.options).map(([o,[t]])=>{const on=val(st.step)==o,m=on?me:nearest(st.step,o),x=on?[]:also(st.step,m)
+    return`<tr class="${on?'now':''}"><td>${esc(t)}${on?' (now)':''}${x.length?`<small>with ${esc(x.join('; '))}</small>`:''}</td>${J.map(j=>`<td>${two(m.v[j])}</td>`).join('')}</tr>`}).join('')}</tbody>`
+}
+
+function draw(){
+  const m=cur();$('named').innerHTML=(m.name?'':'<option value="" selected>Your own</option>')+M.filter(x=>x.name).sort((a,b)=>a.name<b.name?-1:1).map(x=>`<option value="${x.id}"${x==m?' selected':''}>${esc(nice(x.name))}</option>`).join('')
+  for(const k of['choice','fund'])$('k-'+k).setAttribute('aria-pressed',st.kind==k)
+  $('said').textContent=note;$('compare').href='./?rule='+encodeURIComponent(m.id)
+  if(!changes())st.round=0
+  flow();panel();people();swap()
+  history.replaceState(null,'','#'+m.id+(st.kind=='fund'?'/budget':''))
+}
+function take(m,said=''){st.slots=m.slots.slice();st.round=0;note=said;draw()}
+function read(){const[a,k]=decodeURIComponent(location.hash.slice(1)).split('/'),m=by[a]||M.find(x=>x.name==a);if(m)st.slots=m.slots.slice();st.kind=k=='budget'?'fund':'choice';st.round=0;note=''}
+
+async function start(){
+  const get=async f=>{const r=await fetch(f);if(!r.ok)throw Error(f+' '+r.status);return r.json()}
+  ;[P,M,D,T]=await Promise.all(['properties.json','mechanisms.json','slots.json','traces.json'].map(get))
+  P.forEach((p,j)=>at[p.key]=j);M.forEach(m=>by[m.id]=m);D.forEach(d=>X[d.slot]=d);read();draw()
+  addEventListener('hashchange',()=>{read();draw()})
+  $('named').onchange=e=>{if(by[e.target.value])take(by[e.target.value])}
+  for(const k of['choice','fund'])$('k-'+k).onclick=()=>{st.kind=k;st.round=0;note='';if(st.step==(k=='choice'?'budget':'count'))st.step=k=='choice'?'count':'budget';draw()}
+  const open=n=>{if(!n)return;st.step=n;note='';if(n=='count')st.kind='choice';if(n=='budget')st.kind='fund';draw()}
+  $('flow').onclick=e=>open(e.target.closest('g[data-n]')?.dataset.n)
+  $('flow').onkeydown=e=>{if(e.key=='Enter'||e.key==' '){const n=e.target.closest('g[data-n]')?.dataset.n;if(n){e.preventDefault();open(n)}}}
+  $('opts').onclick=e=>{const o=e.target.closest('button')?.dataset.o;if(!o||o==val(st.step))return
+    const m=nearest(st.step,o),x=also(st.step,m);take(m,x.length?`That can't be combined with the rest of the rule, so this changed too: ${x.join('; ')}.`:'');$('opts').querySelector(`[data-o=${o}]`)?.focus({preventScroll:true})}
+  $('prev').onclick=()=>{st.round=Math.max(0,st.round-1);draw()};$('next').onclick=()=>{st.round=Math.min(T.town.rounds-1,st.round+1);draw()}
+  let w=0;new ResizeObserver(()=>{const x=$('flow').clientWidth;if(x!=w){w=x;flow()}}).observe($('flow').parentElement);document.fonts?.ready.then(flow)
+}
+start().catch(e=>{$('intro').textContent='The page could not be loaded ('+e.message+'). From a copy of the repository, serve this folder (python -m http.server) and open it over http.'})
+}
+</script></body></html>
