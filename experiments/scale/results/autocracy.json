@@ -1,0 +1,143 @@
+{
+ "name": "autocracy",
+ "code": "4f85e8790884f332",
+ "quick": false,
+ "result": {
+  "agenda": {
+   "30": {
+    "1": {
+     "efficiency": 0.0,
+     "decided": 0.0,
+     "neglected": 1.0,
+     "bribes": NaN
+    },
+    "4": {
+     "efficiency": 0.0,
+     "decided": 0.0,
+     "neglected": 1.0,
+     "bribes": NaN
+    },
+    "16": {
+     "efficiency": 0.0,
+     "decided": 0.0,
+     "neglected": 1.0,
+     "bribes": NaN
+    }
+   },
+   "100": {
+    "1": {
+     "efficiency": 0.0,
+     "decided": 0.0,
+     "neglected": 1.0,
+     "bribes": NaN
+    },
+    "4": {
+     "efficiency": 0.0,
+     "decided": 0.0,
+     "neglected": 1.0,
+     "bribes": NaN
+    },
+    "16": {
+     "efficiency": 0.0,
+     "decided": 0.0,
+     "neglected": 1.0,
+     "bribes": NaN
+    }
+   },
+   "300": {
+    "1": {
+     "efficiency": 0.0,
+     "decided": 0.0,
+     "neglected": 1.0,
+     "bribes": NaN
+    },
+    "4": {
+     "efficiency": 0.0,
+     "decided": 0.0,
+     "neglected": 1.0,
+     "bribes": NaN
+    },
+    "16": {
+     "efficiency": 0.0,
+     "decided": 0.0,
+     "neglected": 1.0,
+     "bribes": NaN
+    }
+   },
+   "1000": {
+    "1": {
+     "efficiency": 0.0,
+     "decided": 0.0,
+     "neglected": 1.0,
+     "bribes": NaN
+    },
+    "4": {
+     "efficiency": 0.0,
+     "decided": 0.0,
+     "neglected": 1.0,
+     "bribes": NaN
+    },
+    "16": {
+     "efficiency": 0.0,
+     "decided": 0.0,
+     "neglected": 1.0,
+     "bribes": NaN
+    }
+   }
+  },
+  "options": {
+   "2": {
+    "efficiency": 0.0,
+    "se": 0.0
+   },
+   "4": {
+    "efficiency": 0.0,
+    "se": 0.0
+   },
+   "8": {
+    "efficiency": 0.0,
+    "se": 0.0
+   },
+   "16": {
+    "efficiency": 0.0,
+    "se": 0.0
+   }
+  },
+  "links": {
+   "0": {
+    "efficiency": -0.030516049317329895,
+    "settled": 1.0
+   },
+   "1": {
+    "efficiency": -0.06556091679913627,
+    "settled": 1.0
+   },
+   "2": {
+    "efficiency": -0.028515758725164295,
+    "settled": 1.0
+   },
+   "3": {
+    "efficiency": 0.005025645645859525,
+    "settled": 1.0
+   },
+   "5": {
+    "efficiency": 0.011492973067631947,
+    "settled": 1.0
+   }
+  }
+ },
+ "seconds": 6.7,
+ "provenance": {
+  "utc": "2026-12-26T14:58:10+00:00",
+  "python": "3.12.16",
+  "jax": "0.12.2",
+  "host": "bigbox",
+  "platform": "cpu",
+  "polity": {
+   "branch": "explore-mechanisms",
+   "commit": "f9e8e7c",
+   "uncommitted_files": 10
+  }
+ },
+ "moved_from": "aaaea0f2ee96f56b"
+}

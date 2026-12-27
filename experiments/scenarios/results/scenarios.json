@@ -1,0 +1,2480 @@
+{
+ "provenance": {
+  "utc": "2026-12-25T08:24:59+00:00",
+  "python": "3.11.18",
+  "jax": "0.10.2",
+  "host": "devbox",
+  "platform": "cpu",
+  "polity": {
+   "branch": "main",
+   "commit": "ffcad16",
+   "uncommitted_files": 12
+  }
+ },
+ "rows": {
+  "direct_qv": {
+   "tennessee": {
+    "wins": {
+     "Memphis": 0.0,
+     "Nashville": 1.0,
+     "Chattanooga": 0.0,
+     "Knoxville": 0.0,
+     "None": 0.0
+    },
+    "ideal": 1.0
+   },
+   "burlington": {
+    "wins": {
+     "Kiss": 0.0,
+     "Montroll": 1.0,
+     "Wright": 0.0,
+     "None": 0.0
+    },
+    "ideal": 1.0
+   },
+   "spoiler": {
+    "wins": {
+     "park A": 0.0,
+     "park B": 1.0,
+     "road": 0.0,
+     "None": 0.0
+    },
+    "ideal": 1.0
+   },
+   "compromise": {
+    "wins": {
+     "left": 0.0,
+     "middle": 1.0,
+     "right": 0.0,
+     "None": 0.0
+    },
+    "ideal": 1.0
+   },
+   "tyranny": {
+    "wins": {
+     "plan": 1.0,
+     "status quo": 0.0,
+     "None": 0.0
+    },
+    "ideal": 0.0
+   },
+   "gladiators": {
+    "wins": {
+     "games": 1.0,
+     "no games": 0.0,
+     "None": 0.0
+    },
+    "ideal": 0.0
+   },
+   "veto core": {
+    "wins": {
+     "a": 0.0,
+     "b": 1.0,
+     "c": 0.0,
+     "d": 0.0,
+     "None": 0.0
+    },
+    "ideal": 1.0
+   },
+   "weak centrist": {
+    "wins": {
+     "left": 1.0,
+     "centre": 0.0,
+     "right": 0.0,
+     "None": 0.0
+    },
+    "ideal": 1.0
+   },
+   "anscombe": {
+    "issues_to_majority": 1.0,
+    "voters_losing_most": 0.599998950958252
+   },
+   "discursive": 0.0,
+   "film_night": 0.0,
+   "districts": 0.0,
+   "olson": 0.0,
+   "flooding": [
+    1.0,
+    1.0,
+    1.0,
+    0.0
+   ]
+  },
+  "direct_majority": {
+   "tennessee": {
+    "wins": {
+     "Memphis": 1.0,
+     "Nashville": 0.0,
+     "Chattanooga": 0.0,
+     "Knoxville": 0.0,
+     "None": 0.0
+    },
+    "ideal": 0.0
+   },
+   "burlington": {
+    "wins": {
+     "Kiss": 0.0,
+     "Montroll": 0.0,
+     "Wright": 1.0,
+     "None": 0.0
+    },
+    "ideal": 0.0
+   },
+   "spoiler": {
+    "wins": {
+     "park A": 0.0,
+     "park B": 0.0,
+     "road": 1.0,
+     "None": 0.0
+    },
+    "ideal": 0.0
+   },
+   "compromise": {
+    "wins": {
+     "left": 1.0,
+     "middle": 0.0,
+     "right": 0.0,
+     "None": 0.0
+    },
+    "ideal": 0.0
+   },
+   "tyranny": {
+    "wins": {
+     "plan": 1.0,
+     "status quo": 0.0,
+     "None": 0.0
+    },
+    "ideal": 0.0
+   },
+   "gladiators": {
+    "wins": {
+     "games": 1.0,
+     "no games": 0.0,
+     "None": 0.0
+    },
+    "ideal": 0.0
+   },
+   "veto core": {
+    "wins": {
+     "a": 1.0,
+     "b": 0.0,
+     "c": 0.0,
+     "d": 0.0,
+     "None": 0.0
+    },
+    "ideal": 0.0
+   },
+   "weak centrist": {
+    "wins": {
+     "left": 1.0,
+     "centre": 0.0,
+     "right": 0.0,
+     "None": 0.0
+    },
+    "ideal": 1.0
+   },
+   "anscombe": {
+    "issues_to_majority": 1.0,
+    "voters_losing_most": 0.599998950958252
+   },
+   "discursive": 0.0,
+   "film_night": 0.0,
+   "districts": 0.0,
+   "olson": 0.0,
+   "flooding": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "sortition": {
+   "tennessee": {
+    "wins": {
+     "Memphis": 0.26499998569488525,
+     "Nashville": 0.38999998569488525,
+     "Chattanooga": 0.3199999928474426,
+     "Knoxville": 0.02500000037252903,
+     "None": 0.0
+    },
+    "ideal": 0.38999998569488525
+   },
+   "burlington": {
+    "wins": {
+     "Kiss": 0.2800000011920929,
+     "Montroll": 0.42500001192092896,
+     "Wright": 0.29499998688697815,
+     "None": 0.0
+    },
+    "ideal": 0.42500001192092896
+   },
+   "spoiler": {
+    "wins": {
+     "park A": 0.15000000596046448,
+     "park B": 0.48500001430511475,
+     "road": 0.36500000953674316,
+     "None": 0.0
+    },
+    "ideal": 0.6350000202655792
+   },
+   "compromise": {
+    "wins": {
+     "left": 0.17499999701976776,
+     "middle": 0.7099999785423279,
+     "right": 0.11500000208616257,
+     "None": 0.0
+    },
+    "ideal": 0.7099999785423279
+   },
+   "tyranny": {
+    "wins": {
+     "plan": 0.6850000023841858,
+     "status quo": 0.3149999976158142,
+     "None": 0.0
+    },
+    "ideal": 0.3149999976158142
+   },
+   "gladiators": {
+    "wins": {
+     "games": 1.0,
+     "no games": 0.0,
+     "None": 0.0
+    },
+    "ideal": 0.0
+   },
+   "veto core": {
+    "wins": {
+     "a": 0.5199999809265137,
+     "b": 0.47999998927116394,
+     "c": 0.0,
+     "d": 0.0,
+     "None": 0.0
+    },
+    "ideal": 0.47999998927116394
+   },
+   "weak centrist": {
+    "wins": {
+     "left": 0.44999998807907104,
+     "centre": 0.004999999888241291,
+     "right": 0.5450000166893005,
+     "None": 0.0
+    },
+    "ideal": 0.9950000047683716
+   },
+   "anscombe": {
+    "issues_to_majority": 1.0,
+    "voters_losing_most": 0.599998950958252
+   },
+   "discursive": 0.0,
+   "film_night": 0.0,
+   "districts": 1.5,
+   "olson": 1.0,
+   "flooding": [
+    0.699999988079071,
+    0.699999988079071,
+    0.699999988079071,
+    0.38999998569488525
+   ]
+  },
+  "mmp": {
+   "tennessee": {
+    "wins": {
+     "Memphis": 1.0,
+     "Nashville": 0.0,
+     "Chattanooga": 0.0,
+     "Knoxville": 0.0,
+     "None": 0.0
+    },
+    "ideal": 0.0
+   },
+   "burlington": {
+    "wins": {
+     "Kiss": 0.0,
+     "Montroll": 0.0,
+     "Wright": 1.0,
+     "None": 0.0
+    },
+    "ideal": 0.0
+   },
+   "spoiler": {
+    "wins": {
+     "park A": 0.0,
+     "park B": 0.0,
+     "road": 1.0,
+     "None": 0.0
+    },
+    "ideal": 0.0
+   },
+   "compromise": {
+    "wins": {
+     "left": 0.5149999856948853,
+     "middle": 0.0,
+     "right": 0.48500001430511475,
+     "None": 0.0
+    },
+    "ideal": 0.0
+   },
+   "tyranny": {
+    "wins": {
+     "plan": 1.0,
+     "status quo": 0.0,
+     "None": 0.0
+    },
+    "ideal": 0.0
+   },
+   "gladiators": {
+    "wins": {
+     "games": 1.0,
+     "no games": 0.0,
+     "None": 0.0
+    },
+    "ideal": 0.0
+   },
+   "veto core": {
+    "wins": {
+     "a": 1.0,
+     "b": 0.0,
+     "c": 0.0,
+     "d": 0.0,
+     "None": 0.0
+    },
+    "ideal": 0.0
+   },
+   "weak centrist": {
+    "wins": {
+     "left": 0.5149999856948853,
+     "centre": 0.0,
+     "right": 0.48500001430511475,
+     "None": 0.0
+    },
+    "ideal": 1.0
+   },
+   "anscombe": {
+    "issues_to_majority": 0.0,
+    "voters_losing_most": 0.40000081062316895
+   },
+   "discursive": 1.0,
+   "film_night": 0.0,
+   "districts": 0.0,
+   "olson": 0.0,
+   "flooding": [
+    1.0,
+    0.05999999865889549,
+    0.0,
+    0.0
+   ]
+  },
+  "autocracy": {
+   "tennessee": {
+    "wins": {
+     "Memphis": 0.0,
+     "Nashville": 0.0,
+     "Chattanooga": 0.0,
+     "Knoxville": 0.0,
+     "None": 1.0
+    },
+    "ideal": 0.0
+   },
+   "burlington": {
+    "wins": {
+     "Kiss": 0.0,
+     "Montroll": 0.0,
+     "Wright": 0.0,
+     "None": 1.0
+    },
+    "ideal": 0.0
+   },
+   "spoiler": {
+    "wins": {
+     "park A": 0.0,
+     "park B": 0.0,
+     "road": 0.0,
+     "None": 1.0
+    },
+    "ideal": 0.0
+   },
+   "compromise": {
+    "wins": {
+     "left": 0.0,
+     "middle": 0.0,
+     "right": 0.0,
+     "None": 1.0
+    },
+    "ideal": 0.0
+   },
+   "tyranny": {
+    "wins": {
+     "plan": 0.0,
+     "status quo": 0.0,
+     "None": 1.0
+    },
+    "ideal": 0.0
+   },
+   "gladiators": {
+    "wins": {
+     "games": 0.0,
+     "no games": 0.0,
+     "None": 1.0
+    },
+    "ideal": 0.0
+   },
+   "veto core": {
+    "wins": {
+     "a": 0.0,
+     "b": 0.0,
+     "c": 0.0,
+     "d": 0.0,
+     "None": 1.0
+    },
+    "ideal": 0.0
+   },
+   "weak centrist": {
+    "wins": {
+     "left": 0.0,
+     "centre": 0.0,
+     "right": 0.0,
+     "None": 1.0
+    },
+    "ideal": 0.0
+   },
+   "anscombe": {
+    "issues_to_majority": 0.0,
+    "voters_losing_most": 0.0
+   },
+   "discursive": 0.0,
+   "film_night": 0.0,
+   "districts": 0.0,
+   "olson": 0.0,
+   "flooding": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "approval": {
+   "tennessee": {
+    "wins": {
+     "Memphis": 0.0,
+     "Nashville": 1.0,
+     "Chattanooga": 0.0,
+     "Knoxville": 0.0,
+     "None": 0.0
+    },
+    "ideal": 1.0
+   },
+   "burlington": {
+    "wins": {
+     "Kiss": 0.0,
+     "Montroll": 1.0,
+     "Wright": 0.0,
+     "None": 0.0
+    },
+    "ideal": 1.0
+   },
+   "spoiler": {
+    "wins": {
+     "park A": 0.5049999952316284,
+     "park B": 0.4950000047683716,
+     "road": 0.0,
+     "None": 0.0
+    },
+    "ideal": 1.0
+   },
+   "compromise": {
+    "wins": {
+     "left": 0.0,
+     "middle": 1.0,
+     "right": 0.0,
+     "None": 0.0
+    },
+    "ideal": 1.0
+   },
+   "tyranny": {
+    "wins": {
+     "plan": 1.0,
+     "status quo": 0.0,
+     "None": 0.0
+    },
+    "ideal": 0.0
+   },
+   "gladiators": {
+    "wins": {
+     "games": 1.0,
+     "no games": 0.0,
+     "None": 0.0
+    },
+    "ideal": 0.0
+   },
+   "veto core": {
+    "wins": {
+     "a": 0.0,
+     "b": 1.0,
+     "c": 0.0,
+     "d": 0.0,
+     "None": 0.0
+    },
+    "ideal": 1.0
+   },
+   "weak centrist": {
+    "wins": {
+     "left": 1.0,
+     "centre": 0.0,
+     "right": 0.0,
+     "None": 0.0
+    },
+    "ideal": 1.0
+   },
+   "anscombe": {
+    "issues_to_majority": 1.0,
+    "voters_losing_most": 0.599998950958252
+   },
+   "discursive": 0.0,
+   "film_night": 0.0,
+   "districts": 0.0,
+   "olson": 0.0,
+   "flooding": [
+    0.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "score": {
+   "tennessee": {
+    "wins": {
+     "Memphis": 0.0,
+     "Nashville": 1.0,
+     "Chattanooga": 0.0,
+     "Knoxville": 0.0,
+     "None": 0.0
+    },
+    "ideal": 1.0
+   },
+   "burlington": {
+    "wins": {
+     "Kiss": 0.0,
+     "Montroll": 1.0,
+     "Wright": 0.0,
+     "None": 0.0
+    },
+    "ideal": 1.0
+   },
+   "spoiler": {
+    "wins": {
+     "park A": 1.0,
+     "park B": 0.0,
+     "road": 0.0,
+     "None": 0.0
+    },
+    "ideal": 1.0
+   },
+   "compromise": {
+    "wins": {
+     "left": 0.0,
+     "middle": 1.0,
+     "right": 0.0,
+     "None": 0.0
+    },
+    "ideal": 1.0
+   },
+   "tyranny": {
+    "wins": {
+     "plan": 1.0,
+     "status quo": 0.0,
+     "None": 0.0
+    },
+    "ideal": 0.0
+   },
+   "gladiators": {
+    "wins": {
+     "games": 1.0,
+     "no games": 0.0,
+     "None": 0.0
+    },
+    "ideal": 0.0
+   },
+   "veto core": {
+    "wins": {
+     "a": 0.0,
+     "b": 1.0,
+     "c": 0.0,
+     "d": 0.0,
+     "None": 0.0
+    },
+    "ideal": 1.0
+   },
+   "weak centrist": {
+    "wins": {
+     "left": 1.0,
+     "centre": 0.0,
+     "right": 0.0,
+     "None": 0.0
+    },
+    "ideal": 1.0
+   },
+   "anscombe": {
+    "issues_to_majority": 1.0,
+    "voters_losing_most": 0.599998950958252
+   },
+   "discursive": 0.0,
+   "film_night": 0.0,
+   "districts": 0.0,
+   "olson": 0.0,
+   "flooding": [
+    0.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "star": {
+   "tennessee": {
+    "wins": {
+     "Memphis": 0.0,
+     "Nashville": 1.0,
+     "Chattanooga": 0.0,
+     "Knoxville": 0.0,
+     "None": 0.0
+    },
+    "ideal": 1.0
+   },
+   "burlington": {
+    "wins": {
+     "Kiss": 0.0,
+     "Montroll": 1.0,
+     "Wright": 0.0,
+     "None": 0.0
+    },
+    "ideal": 1.0
+   },
+   "spoiler": {
+    "wins": {
+     "park A": 1.0,
+     "park B": 0.0,
+     "road": 0.0,
+     "None": 0.0
+    },
+    "ideal": 1.0
+   },
+   "compromise": {
+    "wins": {
+     "left": 1.0,
+     "middle": 0.0,
+     "right": 0.0,
+     "None": 0.0
+    },
+    "ideal": 0.0
+   },
+   "tyranny": {
+    "wins": {
+     "plan": 1.0,
+     "status quo": 0.0,
+     "None": 0.0
+    },
+    "ideal": 0.0
+   },
+   "gladiators": {
+    "wins": {
+     "games": 1.0,
+     "no games": 0.0,
+     "None": 0.0
+    },
+    "ideal": 0.0
+   },
+   "veto core": {
+    "wins": {
+     "a": 1.0,
+     "b": 0.0,
+     "c": 0.0,
+     "d": 0.0,
+     "None": 0.0
+    },
+    "ideal": 0.0
+   },
+   "weak centrist": {
+    "wins": {
+     "left": 0.0,
+     "centre": 0.0,
+     "right": 1.0,
+     "None": 0.0
+    },
+    "ideal": 1.0
+   },
+   "anscombe": {
+    "issues_to_majority": 1.0,
+    "voters_losing_most": 0.599998950958252
+   },
+   "discursive": 0.0,
+   "film_night": 0.0,
+   "districts": 0.0,
+   "olson": 0.0,
+   "flooding": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "judgement": {
+   "tennessee": {
+    "wins": {
+     "Memphis": 0.0,
+     "Nashville": 0.0,
+     "Chattanooga": 1.0,
+     "Knoxville": 0.0,
+     "None": 0.0
+    },
+    "ideal": 0.0
+   },
+   "burlington": {
+    "wins": {
+     "Kiss": 0.0,
+     "Montroll": 1.0,
+     "Wright": 0.0,
+     "None": 0.0
+    },
+    "ideal": 1.0
+   },
+   "spoiler": {
+    "wins": {
+     "park A": 1.0,
+     "park B": 0.0,
+     "road": 0.0,
+     "None": 0.0
+    },
+    "ideal": 1.0
+   },
+   "compromise": {
+    "wins": {
+     "left": 1.0,
+     "middle": 0.0,
+     "right": 0.0,
+     "None": 0.0
+    },
+    "ideal": 0.0
+   },
+   "tyranny": {
+    "wins": {
+     "plan": 1.0,
+     "status quo": 0.0,
+     "None": 0.0
+    },
+    "ideal": 0.0
+   },
+   "gladiators": {
+    "wins": {
+     "games": 1.0,
+     "no games": 0.0,
+     "None": 0.0
+    },
+    "ideal": 0.0
+   },
+   "veto core": {
+    "wins": {
+     "a": 1.0,
+     "b": 0.0,
+     "c": 0.0,
+     "d": 0.0,
+     "None": 0.0
+    },
+    "ideal": 0.0
+   },
+   "weak centrist": {
+    "wins": {
+     "left": 0.0,
+     "centre": 1.0,
+     "right": 0.0,
+     "None": 0.0
+    },
+    "ideal": 0.0
+   },
+   "anscombe": {
+    "issues_to_majority": 1.0,
+    "voters_losing_most": 0.599998950958252
+   },
+   "discursive": 0.0,
+   "film_night": 0.0,
+   "districts": 0.0,
+   "olson": 0.0,
+   "flooding": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "borda": {
+   "tennessee": {
+    "wins": {
+     "Memphis": 0.0,
+     "Nashville": 1.0,
+     "Chattanooga": 0.0,
+     "Knoxville": 0.0,
+     "None": 0.0
+    },
+    "ideal": 1.0
+   },
+   "burlington": {
+    "wins": {
+     "Kiss": 0.0,
+     "Montroll": 1.0,
+     "Wright": 0.0,
+     "None": 0.0
+    },
+    "ideal": 1.0
+   },
+   "spoiler": {
+    "wins": {
+     "park A": 0.0,
+     "park B": 1.0,
+     "road": 0.0,
+     "None": 0.0
+    },
+    "ideal": 1.0
+   },
+   "compromise": {
+    "wins": {
+     "left": 1.0,
+     "middle": 0.0,
+     "right": 0.0,
+     "None": 0.0
+    },
+    "ideal": 0.0
+   },
+   "tyranny": {
+    "wins": {
+     "plan": 1.0,
+     "status quo": 0.0,
+     "None": 0.0
+    },
+    "ideal": 0.0
+   },
+   "gladiators": {
+    "wins": {
+     "games": 1.0,
+     "no games": 0.0,
+     "None": 0.0
+    },
+    "ideal": 0.0
+   },
+   "veto core": {
+    "wins": {
+     "a": 0.0,
+     "b": 1.0,
+     "c": 0.0,
+     "d": 0.0,
+     "None": 0.0
+    },
+    "ideal": 1.0
+   },
+   "weak centrist": {
+    "wins": {
+     "left": 0.0,
+     "centre": 1.0,
+     "right": 0.0,
+     "None": 0.0
+    },
+    "ideal": 0.0
+   },
+   "anscombe": {
+    "issues_to_majority": 1.0,
+    "voters_losing_most": 0.599998950958252
+   },
+   "discursive": 0.0,
+   "film_night": 0.0,
+   "districts": 0.0,
+   "olson": 0.0,
+   "flooding": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "hare": {
+   "tennessee": {
+    "wins": {
+     "Memphis": 0.0,
+     "Nashville": 0.0,
+     "Chattanooga": 0.0,
+     "Knoxville": 1.0,
+     "None": 0.0
+    },
+    "ideal": 0.0
+   },
+   "burlington": {
+    "wins": {
+     "Kiss": 1.0,
+     "Montroll": 0.0,
+     "Wright": 0.0,
+     "None": 0.0
+    },
+    "ideal": 0.0
+   },
+   "spoiler": {
+    "wins": {
+     "park A": 1.0,
+     "park B": 0.0,
+     "road": 0.0,
+     "None": 0.0
+    },
+    "ideal": 1.0
+   },
+   "compromise": {
+    "wins": {
+     "left": 1.0,
+     "middle": 0.0,
+     "right": 0.0,
+     "None": 0.0
+    },
+    "ideal": 0.0
+   },
+   "tyranny": {
+    "wins": {
+     "plan": 1.0,
+     "status quo": 0.0,
+     "None": 0.0
+    },
+    "ideal": 0.0
+   },
+   "gladiators": {
+    "wins": {
+     "games": 1.0,
+     "no games": 0.0,
+     "None": 0.0
+    },
+    "ideal": 0.0
+   },
+   "veto core": {
+    "wins": {
+     "a": 1.0,
+     "b": 0.0,
+     "c": 0.0,
+     "d": 0.0,
+     "None": 0.0
+    },
+    "ideal": 0.0
+   },
+   "weak centrist": {
+    "wins": {
+     "left": 0.0,
+     "centre": 0.0,
+     "right": 1.0,
+     "None": 0.0
+    },
+    "ideal": 1.0
+   },
+   "anscombe": {
+    "issues_to_majority": 1.0,
+    "voters_losing_most": 0.599998950958252
+   },
+   "discursive": 0.0,
+   "film_night": 0.0,
+   "districts": 0.0,
+   "olson": 0.0,
+   "flooding": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "condorcet": {
+   "tennessee": {
+    "wins": {
+     "Memphis": 0.0,
+     "Nashville": 1.0,
+     "Chattanooga": 0.0,
+     "Knoxville": 0.0,
+     "None": 0.0
+    },
+    "ideal": 1.0
+   },
+   "burlington": {
+    "wins": {
+     "Kiss": 0.0,
+     "Montroll": 1.0,
+     "Wright": 0.0,
+     "None": 0.0
+    },
+    "ideal": 1.0
+   },
+   "spoiler": {
+    "wins": {
+     "park A": 0.0,
+     "park B": 1.0,
+     "road": 0.0,
+     "None": 0.0
+    },
+    "ideal": 1.0
+   },
+   "compromise": {
+    "wins": {
+     "left": 1.0,
+     "middle": 0.0,
+     "right": 0.0,
+     "None": 0.0
+    },
+    "ideal": 0.0
+   },
+   "tyranny": {
+    "wins": {
+     "plan": 1.0,
+     "status quo": 0.0,
+     "None": 0.0
+    },
+    "ideal": 0.0
+   },
+   "gladiators": {
+    "wins": {
+     "games": 1.0,
+     "no games": 0.0,
+     "None": 0.0
+    },
+    "ideal": 0.0
+   },
+   "veto core": {
+    "wins": {
+     "a": 1.0,
+     "b": 0.0,
+     "c": 0.0,
+     "d": 0.0,
+     "None": 0.0
+    },
+    "ideal": 0.0
+   },
+   "weak centrist": {
+    "wins": {
+     "left": 0.0,
+     "centre": 1.0,
+     "right": 0.0,
+     "None": 0.0
+    },
+    "ideal": 0.0
+   },
+   "anscombe": {
+    "issues_to_majority": 1.0,
+    "voters_losing_most": 0.599998950958252
+   },
+   "discursive": 0.0,
+   "film_night": 0.0,
+   "districts": 0.0,
+   "olson": 0.0,
+   "flooding": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "lottery": {
+   "tennessee": {
+    "wins": {
+     "Memphis": 0.4050000011920929,
+     "Nashville": 0.2549999952316284,
+     "Chattanooga": 0.17499999701976776,
+     "Knoxville": 0.16500000655651093,
+     "None": 0.0
+    },
+    "ideal": 0.2549999952316284
+   },
+   "burlington": {
+    "wins": {
+     "Kiss": 0.4050000011920929,
+     "Montroll": 0.27000001072883606,
+     "Wright": 0.32499998807907104,
+     "None": 0.0
+    },
+    "ideal": 0.27000001072883606
+   },
+   "spoiler": {
+    "wins": {
+     "park A": 0.27000001072883606,
+     "park B": 0.25999999046325684,
+     "road": 0.4699999988079071,
+     "None": 0.0
+    },
+    "ideal": 0.5300000011920929
+   },
+   "compromise": {
+    "wins": {
+     "left": 0.5049999952316284,
+     "middle": 0.0,
+     "right": 0.4950000047683716,
+     "None": 0.0
+    },
+    "ideal": 0.0
+   },
+   "tyranny": {
+    "wins": {
+     "plan": 0.6000000238418579,
+     "status quo": 0.4000000059604645,
+     "None": 0.0
+    },
+    "ideal": 0.4000000059604645
+   },
+   "gladiators": {
+    "wins": {
+     "games": 0.9700000286102295,
+     "no games": 0.029999999329447746,
+     "None": 0.0
+    },
+    "ideal": 0.029999999329447746
+   },
+   "veto core": {
+    "wins": {
+     "a": 0.6549999713897705,
+     "b": 0.3449999988079071,
+     "c": 0.0,
+     "d": 0.0,
+     "None": 0.0
+    },
+    "ideal": 0.3449999988079071
+   },
+   "weak centrist": {
+    "wins": {
+     "left": 0.4699999988079071,
+     "centre": 0.05000000074505806,
+     "right": 0.47999998927116394,
+     "None": 0.0
+    },
+    "ideal": 0.949999988079071
+   },
+   "anscombe": {
+    "issues_to_majority": 0.618333101272583,
+    "voters_losing_most": 0.4619998037815094
+   },
+   "discursive": 0.5199999809265137,
+   "film_night": 0.34166663885116577,
+   "districts": 0.0,
+   "olson": 0.0,
+   "flooding": [
+    0.6000000238418579,
+    0.6000000238418579,
+    0.6000000238418579,
+    0.6000000238418579
+   ]
+  },
+  "perpetual": {
+   "tennessee": {
+    "wins": {
+     "Memphis": 0.0,
+     "Nashville": 1.0,
+     "Chattanooga": 0.0,
+     "Knoxville": 0.0,
+     "None": 0.0
+    },
+    "ideal": 1.0
+   },
+   "burlington": {
+    "wins": {
+     "Kiss": 0.0,
+     "Montroll": 1.0,
+     "Wright": 0.0,
+     "None": 0.0
+    },
+    "ideal": 1.0
+   },
+   "spoiler": {
+    "wins": {
+     "park A": 0.5049999952316284,
+     "park B": 0.4950000047683716,
+     "road": 0.0,
+     "None": 0.0
+    },
+    "ideal": 1.0
+   },
+   "compromise": {
+    "wins": {
+     "left": 0.0,
+     "middle": 1.0,
+     "right": 0.0,
+     "None": 0.0
+    },
+    "ideal": 1.0
+   },
+   "tyranny": {
+    "wins": {
+     "plan": 1.0,
+     "status quo": 0.0,
+     "None": 0.0
+    },
+    "ideal": 0.0
+   },
+   "gladiators": {
+    "wins": {
+     "games": 1.0,
+     "no games": 0.0,
+     "None": 0.0
+    },
+    "ideal": 0.0
+   },
+   "veto core": {
+    "wins": {
+     "a": 0.0,
+     "b": 1.0,
+     "c": 0.0,
+     "d": 0.0,
+     "None": 0.0
+    },
+    "ideal": 1.0
+   },
+   "weak centrist": {
+    "wins": {
+     "left": 1.0,
+     "centre": 0.0,
+     "right": 0.0,
+     "None": 0.0
+    },
+    "ideal": 1.0
+   },
+   "anscombe": {
+    "issues_to_majority": 1.0,
+    "voters_losing_most": 0.599998950958252
+   },
+   "discursive": 0.0,
+   "film_night": 0.333333283662796,
+   "districts": 0.0,
+   "olson": 0.0,
+   "flooding": [
+    0.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "cumulative": {
+   "tennessee": {
+    "wins": {
+     "Memphis": 0.0,
+     "Nashville": 0.3199999928474426,
+     "Chattanooga": 0.33500000834465027,
+     "Knoxville": 0.3449999988079071,
+     "None": 0.0
+    },
+    "ideal": 0.3199999928474426
+   },
+   "burlington": {
+    "wins": {
+     "Kiss": 0.0,
+     "Montroll": 1.0,
+     "Wright": 0.0,
+     "None": 0.0
+    },
+    "ideal": 1.0
+   },
+   "spoiler": {
+    "wins": {
+     "park A": 0.5,
+     "park B": 0.5,
+     "road": 0.0,
+     "None": 0.0
+    },
+    "ideal": 1.0
+   },
+   "compromise": {
+    "wins": {
+     "left": 0.0,
+     "middle": 1.0,
+     "right": 0.0,
+     "None": 0.0
+    },
+    "ideal": 1.0
+   },
+   "tyranny": {
+    "wins": {
+     "plan": 1.0,
+     "status quo": 0.0,
+     "None": 0.0
+    },
+    "ideal": 0.0
+   },
+   "gladiators": {
+    "wins": {
+     "games": 1.0,
+     "no games": 0.0,
+     "None": 0.0
+    },
+    "ideal": 0.0
+   },
+   "veto core": {
+    "wins": {
+     "a": 1.0,
+     "b": 0.0,
+     "c": 0.0,
+     "d": 0.0,
+     "None": 0.0
+    },
+    "ideal": 0.0
+   },
+   "weak centrist": {
+    "wins": {
+     "left": 1.0,
+     "centre": 0.0,
+     "right": 0.0,
+     "None": 0.0
+    },
+    "ideal": 1.0
+   },
+   "anscombe": {
+    "issues_to_majority": 0.33333292603492737,
+    "voters_losing_most": 0.0
+   },
+   "discursive": 0.0,
+   "film_night": 0.0,
+   "districts": 1.0,
+   "olson": 0.0,
+   "flooding": [
+    0.0,
+    0.699999988079071,
+    0.7200000286102295,
+    0.800000011920929
+   ]
+  },
+  "panel": {
+   "tennessee": {
+    "wins": {
+     "Memphis": 0.32499998807907104,
+     "Nashville": 0.4099999964237213,
+     "Chattanooga": 0.1899999976158142,
+     "Knoxville": 0.07500000298023224,
+     "None": 0.0
+    },
+    "ideal": 0.4099999964237213
+   },
+   "burlington": {
+    "wins": {
+     "Kiss": 0.2750000059604645,
+     "Montroll": 0.36500000953674316,
+     "Wright": 0.3499999940395355,
+     "None": 0.009999999776482582
+    },
+    "ideal": 0.36500000953674316
+   },
+   "spoiler": {
+    "wins": {
+     "park A": 0.14499999582767487,
+     "park B": 0.4050000011920929,
+     "road": 0.44999998807907104,
+     "None": 0.0
+    },
+    "ideal": 0.5499999970197678
+   },
+   "compromise": {
+    "wins": {
+     "left": 0.28999999165534973,
+     "middle": 0.41999998688697815,
+     "right": 0.28999999165534973,
+     "None": 0.0
+    },
+    "ideal": 0.41999998688697815
+   },
+   "tyranny": {
+    "wins": {
+     "plan": 0.6299999952316284,
+     "status quo": 0.3700000047683716,
+     "None": 0.0
+    },
+    "ideal": 0.3700000047683716
+   },
+   "gladiators": {
+    "wins": {
+     "games": 1.0,
+     "no games": 0.0,
+     "None": 0.0
+    },
+    "ideal": 0.0
+   },
+   "veto core": {
+    "wins": {
+     "a": 0.25,
+     "b": 0.75,
+     "c": 0.0,
+     "d": 0.0,
+     "None": 0.0
+    },
+    "ideal": 0.75
+   },
+   "weak centrist": {
+    "wins": {
+     "left": 0.45500001311302185,
+     "centre": 0.0949999988079071,
+     "right": 0.44999998807907104,
+     "None": 0.0
+    },
+    "ideal": 0.9050000011920929
+   },
+   "anscombe": {
+    "issues_to_majority": 0.7133331894874573,
+    "voters_losing_most": 0.33100005984306335
+   },
+   "discursive": 0.0,
+   "film_night": 0.0,
+   "districts": 1.7999999523162842,
+   "olson": 1.0,
+   "flooding": [
+    0.6399999856948853,
+    0.6399999856948853,
+    0.6399999856948853,
+    0.6399999856948853
+   ]
+  },
+  "liquid": {
+   "tennessee": {
+    "wins": {
+     "Memphis": 1.0,
+     "Nashville": 0.0,
+     "Chattanooga": 0.0,
+     "Knoxville": 0.0,
+     "None": 0.0
+    },
+    "ideal": 0.0
+   },
+   "burlington": {
+    "wins": {
+     "Kiss": 0.0,
+     "Montroll": 0.0,
+     "Wright": 1.0,
+     "None": 0.0
+    },
+    "ideal": 0.0
+   },
+   "spoiler": {
+    "wins": {
+     "park A": 0.0,
+     "park B": 0.0,
+     "road": 1.0,
+     "None": 0.0
+    },
+    "ideal": 0.0
+   },
+   "compromise": {
+    "wins": {
+     "left": 1.0,
+     "middle": 0.0,
+     "right": 0.0,
+     "None": 0.0
+    },
+    "ideal": 0.0
+   },
+   "tyranny": {
+    "wins": {
+     "plan": 1.0,
+     "status quo": 0.0,
+     "None": 0.0
+    },
+    "ideal": 0.0
+   },
+   "gladiators": {
+    "wins": {
+     "games": 1.0,
+     "no games": 0.0,
+     "None": 0.0
+    },
+    "ideal": 0.0
+   },
+   "veto core": {
+    "wins": {
+     "a": 1.0,
+     "b": 0.0,
+     "c": 0.0,
+     "d": 0.0,
+     "None": 0.0
+    },
+    "ideal": 0.0
+   },
+   "weak centrist": {
+    "wins": {
+     "left": 1.0,
+     "centre": 0.0,
+     "right": 0.0,
+     "None": 0.0
+    },
+    "ideal": 1.0
+   },
+   "anscombe": {
+    "issues_to_majority": 1.0,
+    "voters_losing_most": 0.599998950958252
+   },
+   "discursive": 0.0,
+   "film_night": 0.0,
+   "districts": 0.0,
+   "olson": 0.0,
+   "flooding": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "plutocracy": {
+   "tennessee": {
+    "wins": {
+     "Memphis": 1.0,
+     "Nashville": 0.0,
+     "Chattanooga": 0.0,
+     "Knoxville": 0.0,
+     "None": 0.0
+    },
+    "ideal": 0.0
+   },
+   "burlington": {
+    "wins": {
+     "Kiss": 0.0,
+     "Montroll": 0.0,
+     "Wright": 1.0,
+     "None": 0.0
+    },
+    "ideal": 0.0
+   },
+   "spoiler": {
+    "wins": {
+     "park A": 0.0,
+     "park B": 0.0,
+     "road": 1.0,
+     "None": 0.0
+    },
+    "ideal": 0.0
+   },
+   "compromise": {
+    "wins": {
+     "left": 1.0,
+     "middle": 0.0,
+     "right": 0.0,
+     "None": 0.0
+    },
+    "ideal": 0.0
+   },
+   "tyranny": {
+    "wins": {
+     "plan": 1.0,
+     "status quo": 0.0,
+     "None": 0.0
+    },
+    "ideal": 0.0
+   },
+   "gladiators": {
+    "wins": {
+     "games": 1.0,
+     "no games": 0.0,
+     "None": 0.0
+    },
+    "ideal": 0.0
+   },
+   "veto core": {
+    "wins": {
+     "a": 1.0,
+     "b": 0.0,
+     "c": 0.0,
+     "d": 0.0,
+     "None": 0.0
+    },
+    "ideal": 0.0
+   },
+   "weak centrist": {
+    "wins": {
+     "left": 1.0,
+     "centre": 0.0,
+     "right": 0.0,
+     "None": 0.0
+    },
+    "ideal": 1.0
+   },
+   "anscombe": {
+    "issues_to_majority": 1.0,
+    "voters_losing_most": 0.599998950958252
+   },
+   "discursive": 0.0,
+   "film_night": 0.0,
+   "districts": 0.0,
+   "olson": 0.0,
+   "flooding": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "dictator": {
+   "tennessee": {
+    "wins": {
+     "Memphis": 0.4099999964237213,
+     "Nashville": 0.2849999964237213,
+     "Chattanooga": 0.11999999731779099,
+     "Knoxville": 0.1850000023841858,
+     "None": 0.0
+    },
+    "ideal": 0.2849999964237213
+   },
+   "burlington": {
+    "wins": {
+     "Kiss": 0.3149999976158142,
+     "Montroll": 0.3149999976158142,
+     "Wright": 0.3700000047683716,
+     "None": 0.0
+    },
+    "ideal": 0.3149999976158142
+   },
+   "spoiler": {
+    "wins": {
+     "park A": 0.26499998569488525,
+     "park B": 0.3050000071525574,
+     "road": 0.4300000071525574,
+     "None": 0.0
+    },
+    "ideal": 0.5699999928474426
+   },
+   "compromise": {
+    "wins": {
+     "left": 0.5049999952316284,
+     "middle": 0.0,
+     "right": 0.4950000047683716,
+     "None": 0.0
+    },
+    "ideal": 0.0
+   },
+   "tyranny": {
+    "wins": {
+     "plan": 0.6399999856948853,
+     "status quo": 0.36000001430511475,
+     "None": 0.0
+    },
+    "ideal": 0.36000001430511475
+   },
+   "gladiators": {
+    "wins": {
+     "games": 0.9800000190734863,
+     "no games": 0.019999999552965164,
+     "None": 0.0
+    },
+    "ideal": 0.019999999552965164
+   },
+   "veto core": {
+    "wins": {
+     "a": 0.675000011920929,
+     "b": 0.32499998807907104,
+     "c": 0.0,
+     "d": 0.0,
+     "None": 0.0
+    },
+    "ideal": 0.32499998807907104
+   },
+   "weak centrist": {
+    "wins": {
+     "left": 0.4650000035762787,
+     "centre": 0.05999999865889549,
+     "right": 0.4749999940395355,
+     "None": 0.0
+    },
+    "ideal": 0.9399999976158142
+   },
+   "anscombe": {
+    "issues_to_majority": 0.593333899974823,
+    "voters_losing_most": 0.7220008373260498
+   },
+   "discursive": 1.0,
+   "film_night": 0.3499999940395355,
+   "districts": 1.899999976158142,
+   "olson": 1.0,
+   "flooding": [
+    0.6200000047683716,
+    0.6200000047683716,
+    0.6200000047683716,
+    0.6200000047683716
+   ]
+  },
+  "equal_shares": {
+   "tennessee": {
+    "wins": {
+     "Memphis": 0.0,
+     "Nashville": 1.0,
+     "Chattanooga": 0.0,
+     "Knoxville": 0.0,
+     "None": 0.0
+    },
+    "ideal": 1.0
+   },
+   "burlington": {
+    "wins": {
+     "Kiss": 0.0,
+     "Montroll": 1.0,
+     "Wright": 0.0,
+     "None": 0.0
+    },
+    "ideal": 1.0
+   },
+   "spoiler": {
+    "wins": {
+     "park A": 0.5049999952316284,
+     "park B": 0.4950000047683716,
+     "road": 0.0,
+     "None": 0.0
+    },
+    "ideal": 1.0
+   },
+   "compromise": {
+    "wins": {
+     "left": 0.0,
+     "middle": 1.0,
+     "right": 0.0,
+     "None": 0.0
+    },
+    "ideal": 1.0
+   },
+   "tyranny": {
+    "wins": {
+     "plan": 1.0,
+     "status quo": 0.0,
+     "None": 0.0
+    },
+    "ideal": 0.0
+   },
+   "gladiators": {
+    "wins": {
+     "games": 1.0,
+     "no games": 0.0,
+     "None": 0.0
+    },
+    "ideal": 0.0
+   },
+   "veto core": {
+    "wins": {
+     "a": 0.0,
+     "b": 1.0,
+     "c": 0.0,
+     "d": 0.0,
+     "None": 0.0
+    },
+    "ideal": 1.0
+   },
+   "weak centrist": {
+    "wins": {
+     "left": 1.0,
+     "centre": 0.0,
+     "right": 0.0,
+     "None": 0.0
+    },
+    "ideal": 1.0
+   },
+   "anscombe": {
+    "issues_to_majority": 1.0,
+    "voters_losing_most": 0.599998950958252
+   },
+   "discursive": 0.0,
+   "film_night": 0.0,
+   "districts": 2.0,
+   "olson": 0.0,
+   "flooding": [
+    0.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "conviction": {
+   "tennessee": {
+    "wins": {
+     "Memphis": 0.0,
+     "Nashville": 0.4950000047683716,
+     "Chattanooga": 0.5049999952316284,
+     "Knoxville": 0.0,
+     "None": 0.0
+    },
+    "ideal": 0.4950000047683716
+   },
+   "burlington": {
+    "wins": {
+     "Kiss": 0.0,
+     "Montroll": 1.0,
+     "Wright": 0.0,
+     "None": 0.0
+    },
+    "ideal": 1.0
+   },
+   "spoiler": {
+    "wins": {
+     "park A": 0.0,
+     "park B": 1.0,
+     "road": 0.0,
+     "None": 0.0
+    },
+    "ideal": 1.0
+   },
+   "compromise": {
+    "wins": {
+     "left": 0.0,
+     "middle": 1.0,
+     "right": 0.0,
+     "None": 0.0
+    },
+    "ideal": 1.0
+   },
+   "tyranny": {
+    "wins": {
+     "plan": 1.0,
+     "status quo": 0.0,
+     "None": 0.0
+    },
+    "ideal": 0.0
+   },
+   "gladiators": {
+    "wins": {
+     "games": 1.0,
+     "no games": 0.0,
+     "None": 0.0
+    },
+    "ideal": 0.0
+   },
+   "veto core": {
+    "wins": {
+     "a": 0.0,
+     "b": 0.48500001430511475,
+     "c": 0.5149999856948853,
+     "d": 0.0,
+     "None": 0.0
+    },
+    "ideal": 0.48500001430511475
+   },
+   "weak centrist": {
+    "wins": {
+     "left": 0.0,
+     "centre": 1.0,
+     "right": 0.0,
+     "None": 0.0
+    },
+    "ideal": 0.0
+   },
+   "anscombe": {
+    "issues_to_majority": 1.0,
+    "voters_losing_most": 0.599998950958252
+   },
+   "discursive": 0.0,
+   "film_night": 0.333333283662796,
+   "districts": 1.0,
+   "olson": 0.0,
+   "flooding": [
+    0.0,
+    0.0,
+    1.0,
+    1.0
+   ]
+  },
+  "futarchy": {
+   "tennessee": {
+    "wins": {
+     "Memphis": 0.0,
+     "Nashville": 1.0,
+     "Chattanooga": 0.0,
+     "Knoxville": 0.0,
+     "None": 0.0
+    },
+    "ideal": 1.0
+   },
+   "burlington": {
+    "wins": {
+     "Kiss": 0.0,
+     "Montroll": 1.0,
+     "Wright": 0.0,
+     "None": 0.0
+    },
+    "ideal": 1.0
+   },
+   "spoiler": {
+    "wins": {
+     "park A": 0.5,
+     "park B": 0.5,
+     "road": 0.0,
+     "None": 0.0
+    },
+    "ideal": 1.0
+   },
+   "compromise": {
+    "wins": {
+     "left": 1.0,
+     "middle": 0.0,
+     "right": 0.0,
+     "None": 0.0
+    },
+    "ideal": 0.0
+   },
+   "tyranny": {
+    "wins": {
+     "plan": 0.0,
+     "status quo": 1.0,
+     "None": 0.0
+    },
+    "ideal": 1.0
+   },
+   "gladiators": {
+    "wins": {
+     "games": 1.0,
+     "no games": 0.0,
+     "None": 0.0
+    },
+    "ideal": 0.0
+   },
+   "veto core": {
+    "wins": {
+     "a": 0.5,
+     "b": 0.5,
+     "c": 0.0,
+     "d": 0.0,
+     "None": 0.0
+    },
+    "ideal": 0.5
+   },
+   "weak centrist": {
+    "wins": {
+     "left": 1.0,
+     "centre": 0.0,
+     "right": 0.0,
+     "None": 0.0
+    },
+    "ideal": 1.0
+   },
+   "anscombe": {
+    "issues_to_majority": 1.0,
+    "voters_losing_most": 0.599998950958252
+   },
+   "discursive": 0.0,
+   "film_night": 0.0,
+   "districts": 0.0,
+   "olson": 0.0,
+   "flooding": [
+    0.0,
+    0.0,
+    1.0,
+    1.0
+   ]
+  },
+  "bicameral": {
+   "tennessee": {
+    "wins": {
+     "Memphis": 0.32499998807907104,
+     "Nashville": 0.2199999988079071,
+     "Chattanooga": 0.23000000417232513,
+     "Knoxville": 0.22499999403953552,
+     "None": 0.0
+    },
+    "ideal": 0.2199999988079071
+   },
+   "burlington": {
+    "wins": {
+     "Kiss": 0.07000000029802322,
+     "Montroll": 0.08500000089406967,
+     "Wright": 0.8450000286102295,
+     "None": 0.0
+    },
+    "ideal": 0.08500000089406967
+   },
+   "spoiler": {
+    "wins": {
+     "park A": 0.550000011920929,
+     "park B": 0.0,
+     "road": 0.44999998807907104,
+     "None": 0.0
+    },
+    "ideal": 0.550000011920929
+   },
+   "compromise": {
+    "wins": {
+     "left": 0.49000000953674316,
+     "middle": 0.0,
+     "right": 0.5099999904632568,
+     "None": 0.0
+    },
+    "ideal": 0.0
+   },
+   "tyranny": {
+    "wins": {
+     "plan": 0.6299999952316284,
+     "status quo": 0.3700000047683716,
+     "None": 0.0
+    },
+    "ideal": 0.3700000047683716
+   },
+   "gladiators": {
+    "wins": {
+     "games": 1.0,
+     "no games": 0.0,
+     "None": 0.0
+    },
+    "ideal": 0.0
+   },
+   "veto core": {
+    "wins": {
+     "a": 0.9800000190734863,
+     "b": 0.019999999552965164,
+     "c": 0.0,
+     "d": 0.0,
+     "None": 0.0
+    },
+    "ideal": 0.019999999552965164
+   },
+   "weak centrist": {
+    "wins": {
+     "left": 0.5149999856948853,
+     "centre": 0.0,
+     "right": 0.48500001430511475,
+     "None": 0.0
+    },
+    "ideal": 1.0
+   },
+   "anscombe": {
+    "issues_to_majority": 0.0,
+    "voters_losing_most": 0.40000081062316895
+   },
+   "discursive": 1.0,
+   "film_night": 0.0,
+   "districts": 0.0,
+   "olson": 0.0,
+   "flooding": [
+    0.6399999856948853,
+    0.6499999761581421,
+    0.6399999856948853,
+    0.6399999856948853
+   ]
+  },
+  "double_majority": {
+   "tennessee": {
+    "wins": {
+     "Memphis": 1.0,
+     "Nashville": 0.0,
+     "Chattanooga": 0.0,
+     "Knoxville": 0.0,
+     "None": 0.0
+    },
+    "ideal": 0.0
+   },
+   "burlington": {
+    "wins": {
+     "Kiss": 0.0,
+     "Montroll": 0.0,
+     "Wright": 1.0,
+     "None": 0.0
+    },
+    "ideal": 0.0
+   },
+   "spoiler": {
+    "wins": {
+     "park A": 0.0,
+     "park B": 0.0,
+     "road": 1.0,
+     "None": 0.0
+    },
+    "ideal": 0.0
+   },
+   "compromise": {
+    "wins": {
+     "left": 0.0,
+     "middle": 0.0,
+     "right": 0.0,
+     "None": 1.0
+    },
+    "ideal": 0.0
+   },
+   "tyranny": {
+    "wins": {
+     "plan": 1.0,
+     "status quo": 0.0,
+     "None": 0.0
+    },
+    "ideal": 0.0
+   },
+   "gladiators": {
+    "wins": {
+     "games": 1.0,
+     "no games": 0.0,
+     "None": 0.0
+    },
+    "ideal": 0.0
+   },
+   "veto core": {
+    "wins": {
+     "a": 1.0,
+     "b": 0.0,
+     "c": 0.0,
+     "d": 0.0,
+     "None": 0.0
+    },
+    "ideal": 0.0
+   },
+   "weak centrist": {
+    "wins": {
+     "left": 0.0,
+     "centre": 0.0,
+     "right": 0.0,
+     "None": 1.0
+    },
+    "ideal": 0.0
+   },
+   "anscombe": {
+    "issues_to_majority": 1.0,
+    "voters_losing_most": 0.599998950958252
+   },
+   "discursive": 0.0,
+   "film_night": 0.0,
+   "districts": 0.0,
+   "olson": 0.0,
+   "flooding": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "consensus": {
+   "tennessee": {
+    "wins": {
+     "Memphis": 1.0,
+     "Nashville": 0.0,
+     "Chattanooga": 0.0,
+     "Knoxville": 0.0,
+     "None": 0.0
+    },
+    "ideal": 0.0
+   },
+   "burlington": {
+    "wins": {
+     "Kiss": 0.0,
+     "Montroll": 0.0,
+     "Wright": 1.0,
+     "None": 0.0
+    },
+    "ideal": 0.0
+   },
+   "spoiler": {
+    "wins": {
+     "park A": 0.0,
+     "park B": 0.0,
+     "road": 1.0,
+     "None": 0.0
+    },
+    "ideal": 0.0
+   },
+   "compromise": {
+    "wins": {
+     "left": 1.0,
+     "middle": 0.0,
+     "right": 0.0,
+     "None": 0.0
+    },
+    "ideal": 0.0
+   },
+   "tyranny": {
+    "wins": {
+     "plan": 0.0,
+     "status quo": 1.0,
+     "None": 0.0
+    },
+    "ideal": 1.0
+   },
+   "gladiators": {
+    "wins": {
+     "games": 0.0,
+     "no games": 1.0,
+     "None": 0.0
+    },
+    "ideal": 1.0
+   },
+   "veto core": {
+    "wins": {
+     "a": 1.0,
+     "b": 0.0,
+     "c": 0.0,
+     "d": 0.0,
+     "None": 0.0
+    },
+    "ideal": 0.0
+   },
+   "weak centrist": {
+    "wins": {
+     "left": 1.0,
+     "centre": 0.0,
+     "right": 0.0,
+     "None": 0.0
+    },
+    "ideal": 1.0
+   },
+   "anscombe": {
+    "issues_to_majority": 1.0,
+    "voters_losing_most": 0.599998950958252
+   },
+   "discursive": 0.0,
+   "film_night": 0.0,
+   "districts": 0.0,
+   "olson": 0.0,
+   "flooding": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "veto": {
+   "tennessee": {
+    "wins": {
+     "Memphis": 0.0,
+     "Nashville": 1.0,
+     "Chattanooga": 0.0,
+     "Knoxville": 0.0,
+     "None": 0.0
+    },
+    "ideal": 1.0
+   },
+   "burlington": {
+    "wins": {
+     "Kiss": 0.0,
+     "Montroll": 1.0,
+     "Wright": 0.0,
+     "None": 0.0
+    },
+    "ideal": 1.0
+   },
+   "spoiler": {
+    "wins": {
+     "park A": 0.0,
+     "park B": 1.0,
+     "road": 0.0,
+     "None": 0.0
+    },
+    "ideal": 1.0
+   },
+   "compromise": {
+    "wins": {
+     "left": 0.0,
+     "middle": 1.0,
+     "right": 0.0,
+     "None": 0.0
+    },
+    "ideal": 1.0
+   },
+   "tyranny": {
+    "wins": {
+     "plan": 1.0,
+     "status quo": 0.0,
+     "None": 0.0
+    },
+    "ideal": 0.0
+   },
+   "gladiators": {
+    "wins": {
+     "games": 1.0,
+     "no games": 0.0,
+     "None": 0.0
+    },
+    "ideal": 0.0
+   },
+   "veto core": {
+    "wins": {
+     "a": 0.0,
+     "b": 1.0,
+     "c": 0.0,
+     "d": 0.0,
+     "None": 0.0
+    },
+    "ideal": 1.0
+   },
+   "weak centrist": {
+    "wins": {
+     "left": 0.0,
+     "centre": 1.0,
+     "right": 0.0,
+     "None": 0.0
+    },
+    "ideal": 0.0
+   },
+   "anscombe": {
+    "issues_to_majority": 1.0,
+    "voters_losing_most": 0.599998950958252
+   },
+   "discursive": 0.0,
+   "film_night": 0.0,
+   "districts": 0.0,
+   "olson": 0.0,
+   "flooding": [
+    0.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "plurality_veto": {
+   "tennessee": {
+    "wins": {
+     "Memphis": 0.0,
+     "Nashville": 1.0,
+     "Chattanooga": 0.0,
+     "Knoxville": 0.0,
+     "None": 0.0
+    },
+    "ideal": 1.0
+   },
+   "burlington": {
+    "wins": {
+     "Kiss": 0.0,
+     "Montroll": 1.0,
+     "Wright": 0.0,
+     "None": 0.0
+    },
+    "ideal": 1.0
+   },
+   "spoiler": {
+    "wins": {
+     "park A": 0.0,
+     "park B": 1.0,
+     "road": 0.0,
+     "None": 0.0
+    },
+    "ideal": 1.0
+   },
+   "compromise": {
+    "wins": {
+     "left": 1.0,
+     "middle": 0.0,
+     "right": 0.0,
+     "None": 0.0
+    },
+    "ideal": 0.0
+   },
+   "tyranny": {
+    "wins": {
+     "plan": 1.0,
+     "status quo": 0.0,
+     "None": 0.0
+    },
+    "ideal": 0.0
+   },
+   "gladiators": {
+    "wins": {
+     "games": 1.0,
+     "no games": 0.0,
+     "None": 0.0
+    },
+    "ideal": 0.0
+   },
+   "veto core": {
+    "wins": {
+     "a": 1.0,
+     "b": 0.0,
+     "c": 0.0,
+     "d": 0.0,
+     "None": 0.0
+    },
+    "ideal": 0.0
+   },
+   "weak centrist": {
+    "wins": {
+     "left": 0.0,
+     "centre": 1.0,
+     "right": 0.0,
+     "None": 0.0
+    },
+    "ideal": 0.0
+   },
+   "anscombe": {
+    "issues_to_majority": 1.0,
+    "voters_losing_most": 0.599998950958252
+   },
+   "discursive": 0.0,
+   "film_night": 0.0,
+   "districts": 0.0,
+   "olson": 0.0,
+   "flooding": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "split_cycle": {
+   "tennessee": {
+    "wins": {
+     "Memphis": 0.0,
+     "Nashville": 1.0,
+     "Chattanooga": 0.0,
+     "Knoxville": 0.0,
+     "None": 0.0
+    },
+    "ideal": 1.0
+   },
+   "burlington": {
+    "wins": {
+     "Kiss": 0.0,
+     "Montroll": 1.0,
+     "Wright": 0.0,
+     "None": 0.0
+    },
+    "ideal": 1.0
+   },
+   "spoiler": {
+    "wins": {
+     "park A": 0.0,
+     "park B": 1.0,
+     "road": 0.0,
+     "None": 0.0
+    },
+    "ideal": 1.0
+   },
+   "compromise": {
+    "wins": {
+     "left": 1.0,
+     "middle": 0.0,
+     "right": 0.0,
+     "None": 0.0
+    },
+    "ideal": 0.0
+   },
+   "tyranny": {
+    "wins": {
+     "plan": 1.0,
+     "status quo": 0.0,
+     "None": 0.0
+    },
+    "ideal": 0.0
+   },
+   "gladiators": {
+    "wins": {
+     "games": 1.0,
+     "no games": 0.0,
+     "None": 0.0
+    },
+    "ideal": 0.0
+   },
+   "veto core": {
+    "wins": {
+     "a": 1.0,
+     "b": 0.0,
+     "c": 0.0,
+     "d": 0.0,
+     "None": 0.0
+    },
+    "ideal": 0.0
+   },
+   "weak centrist": {
+    "wins": {
+     "left": 0.0,
+     "centre": 1.0,
+     "right": 0.0,
+     "None": 0.0
+    },
+    "ideal": 0.0
+   },
+   "anscombe": {
+    "issues_to_majority": 1.0,
+    "voters_losing_most": 0.599998950958252
+   },
+   "discursive": 0.0,
+   "film_night": 0.0,
+   "districts": 0.0,
+   "olson": 0.0,
+   "flooding": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  }
+ }
+}

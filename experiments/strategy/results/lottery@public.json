@@ -1,0 +1,76 @@
+{
+ "name": "lottery@public",
+ "code": "a7bf9e5c47fe11d3",
+ "quick": false,
+ "result": {
+  "spatial": {
+   "5": {
+    "honest": 0.3703184425830841,
+    "strategic": 0.3703184425830841,
+    "change": -3.483525023995071e-09,
+    "change_se": 5.01908870020884e-09,
+    "moved": 0.0,
+    "lying": 0.0,
+    "restless": 0.0,
+    "forks": 0.0,
+    "condorcet_honest": 0.35208333333333336,
+    "condorcet_strategic": 0.35208333333333336,
+    "floor_honest": -0.9944919943809509,
+    "floor_strategic": -0.9944919943809509,
+    "better_off": 0.0,
+    "worse_off": 0.0,
+    "decided": 1.0
+   },
+   "20": {
+    "honest": 0.3703184425830841,
+    "strategic": 0.3703184425830841,
+    "change": -3.483525023995071e-09,
+    "change_se": 5.01908870020884e-09,
+    "moved": 0.0,
+    "lying": 0.0,
+    "restless": 0.0,
+    "forks": 0.0,
+    "condorcet_honest": 0.35208333333333336,
+    "condorcet_strategic": 0.35208333333333336,
+    "floor_honest": -0.9944919943809509,
+    "floor_strategic": -0.9944919943809509,
+    "better_off": 0.0,
+    "worse_off": 0.0,
+    "decided": 1.0
+   }
+  },
+  "polarised": {
+   "20": {
+    "honest": 0.6527705192565918,
+    "strategic": 0.6527705192565918,
+    "change": 9.219514041092225e-09,
+    "change_se": 6.179095457525818e-09,
+    "moved": 0.0,
+    "lying": 0.0,
+    "restless": 0.0,
+    "forks": 0.0,
+    "condorcet_honest": 0.54375,
+    "condorcet_strategic": 0.54375,
+    "floor_honest": -0.7601406574249268,
+    "floor_strategic": -0.7601406574249268,
+    "better_off": 0.006435643564356435,
+    "worse_off": 0.004455445544554455,
+    "decided": 1.0
+   }
+  }
+ },
+ "seconds": 86.2,
+ "provenance": {
+  "utc": "2026-12-26T15:05:55+00:00",
+  "python": "3.12.16",
+  "jax": "0.12.2",
+  "host": "bigbox",
+  "platform": "cpu",
+  "polity": {
+   "branch": "explore-mechanisms",
+   "commit": "f9e8e7c",
+   "uncommitted_files": 10
+  }
+ },
+ "moved_from": "25695697a5d839ff"
+}

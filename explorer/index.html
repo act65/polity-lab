@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Polity mechanism explorer</title>
+<meta name="claude:search" content="An explorer for thousands of voting and governance rules, each scored on 82 simulated properties. Weigh what matters to rank the rules, compare up to three on a spider chart, plot any two properties against each other, and see what each design choice does on average. Stone and black with a table-led layout.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--panel:light-dark(#fff,#191919);--ink:light-dark(#191919,#efefef);--soft:light-dark(#5c5955,#a8a39c);--line:light-dark(#d3cfc8,#3a3733);--dot:light-dark(#b9b4ab,#5a5650);--accent:light-dark(#c8371e,#ef6a50);--s0:light-dark(#257de0,#338ced);--s1:light-dark(#f47230,#e76624);--s2:light-dark(#00b894,#00a888)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+main{max-width:1320px;margin:auto;padding:28px max(16px,3vw) 60px}
+h1{font-size:clamp(30px,4.4vw,46px);line-height:1.05;margin:0 0 8px;text-wrap:balance}h2{font-size:22px;line-height:1.2;margin:0 0 4px}p{margin:0 0 12px;max-width:70ch}.soft{color:var(--soft);font-size:14px}
+section{background:var(--panel);padding:20px;margin-top:16px}
+.two{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px}.two section{margin-top:0}.two{margin-top:16px}
+@media(max-width:900px){.two{grid-template-columns:minmax(0,1fr)}}
+select,input[type=search],button{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1px solid var(--soft);border-radius:3px;min-height:44px;padding:6px 10px;max-width:100%}
+button{cursor:pointer}button:hover{background:var(--bg)}:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
+label{font-size:14px;color:var(--soft);display:grid;gap:2px}label.row{display:flex;align-items:center;gap:8px;min-height:44px}input[type=checkbox]{width:20px;height:20px;accent-color:var(--ink)}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:10px 0}
+#filters{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin:12px 0}#filters select{width:100%}
+svg{display:block;width:100%}svg text{font-family:inherit;fill:var(--ink)}
+.axis{display:grid;grid-template-columns:minmax(0,1fr) 112px 44px;gap:6px;margin-bottom:6px}.axis select{width:100%}
+#picks{display:grid;gap:6px;margin:10px 0}.pick{display:flex;gap:10px;align-items:center}.pick b{overflow-wrap:anywhere}.pick span{flex:1}.key{flex:none!important;width:16px;height:16px;border-radius:50%}
+ol{list-style:none;margin:0;padding:0}ol button{display:grid;grid-template-columns:34px minmax(0,1fr) 90px 44px;gap:10px;align-items:center;width:100%;text-align:left;border:0;border-top:1px solid var(--line);border-radius:0;padding:6px 0}
+ol i{font-style:normal;color:var(--soft);font-size:14px}ol small{display:block;color:var(--soft);font-size:13px;overflow-wrap:anywhere}.track{height:8px;background:var(--bg)}.track div{height:100%;background:var(--ink);border-radius:0 4px 4px 0}ol .num{text-align:right;font-variant-numeric:tabular-nums}
+#tip{position:fixed;z-index:9;pointer-events:none;background:var(--ink);color:var(--panel);padding:8px 10px;font-size:14px;max-width:280px;border-radius:3px}#tip[hidden]{display:none}#tip b{overflow-wrap:anywhere}
+canvas{display:block;width:100%;height:420px;touch-action:manipulation;cursor:crosshair}
+#slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:22px 28px;margin-top:14px}h3{font-size:16px;margin:0 0 6px}
+.eff{display:grid;grid-template-columns:112px minmax(0,1fr) 54px;gap:8px;font-size:14px;align-items:center;min-height:24px}.eff .num{text-align:right;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto;max-height:620px;overflow-y:auto}table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:right;padding:6px 8px;border-top:1px solid var(--line);vertical-align:top;font-variant-numeric:tabular-nums}th:first-child,td:first-child{text-align:left}thead th{position:sticky;top:0;background:var(--panel);border:0;overflow-wrap:anywhere}td small{display:block;color:var(--soft);font-size:13px}.group td{font-weight:700;padding-top:16px}
+@media(max-width:600px){section{padding:16px}td small{display:none}}
+</style></head><body><main>
+<h1 id="title">Which rule would you choose?</h1>
+<p id="intro">Loading the results…</p>
+
+<section><h2>Which rules to look at</h2><div id="filters"></div>
+<div class="bar"><label class="row"><input type="checkbox" id="merge" checked> Show rules with identical numbers once</label><label class="row"><input type="checkbox" id="named"> Only rules with a name</label><button id="reset">Clear filters</button><span class="soft" id="count" role="status"></span></div></section>
+
+<div class="two">
+<section><h2>Compare up to three</h2><p class="soft" id="radarnote"></p><div id="picks"></div><svg id="radar" role="img" aria-label="Spider chart of the chosen rules; every number is in the table below"></svg></section>
+<section><h2>What do you care about?</h2><p class="soft">These are the spokes. Weigh them, and the ranking follows.</p>
+<div class="bar"><label>Start from<select id="preset"></select></label><label>Scale<select id="scale"><option value="rank">Rank among all rules</option><option value="value">Worst to best value</option></select></label></div>
+<div id="axes"></div><button id="add">Add a spoke</button></section>
+</div>
+
+<div class="two">
+<section><h2>Best match for those weights</h2><div class="bar"><label>Find a rule<input type="search" id="find" placeholder="veto, jury, quadratic…"></label></div><p class="soft">Press a rule to put it on the chart.</p><ol id="list"></ol><button id="more">Show more</button></section>
+<section><h2>One property against another</h2><div class="bar"><label>Across<select id="px"></select></label><label>Up<select id="py"></select></label></div><canvas id="plot" role="img" aria-label="Scatter plot of all the rules that pass the filters"></canvas><p class="soft" id="plotnote"></p></section>
+</div>
+
+<section><h2>What each design choice does</h2><div class="bar"><label>Property<select id="peff"></select></label></div><p class="soft" id="effnote"></p><div id="slots"></div></section>
+
+<section><h2>Every number for the chosen rules</h2><p class="soft">± is the typical standard error of a number in that row. A dash means that the question makes no sense for the rule, usually because it never decides.</p><div class="scroll"><table id="all"></table></div></section>
+
+<section><h2>Read this before you pick a constitution</h2>
+<p>Everything here is simulated: made-up populations of 31 to 101 people, all of them honest voters, with default settings (a jury of 5, a panel of 3, a house of 5). Rules that depend on people being honest look better here than they would in life. A rule that hardly ever decides is also hard to capture, so check “Decides at all”.</p>
+<p>Not measured: legitimacy, whether people understand the rule, deliberation, who sets the agenda, secret ballots, and strategy.</p></section>
+<div id="tip" hidden></div></main>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';')
+const SLOTS=['voters','weight','cost','ballot','count','budget','check']
+const WORDS={voters:'Who votes',weight:'Weight of a vote',cost:'Price of a vote',ballot:'Ballot',count:'Count',budget:'Budget',check:'Check'}
+const PRE={'A bit of everything':['spatial.efficiency','polarised.worst_decile','capture.bribes','gaming.manipulable','power.equality','minority.region_30','purse.small_camps_money','change.follow','issues16.efficiency','turnout.turnout_10'],
+'Hard to capture':['capture.bribes','capture.recruits','fakes.fakes','fakes.rich_many','grip.grip_early_10','grip.grip_late_10','propaganda.swayed','issues16.bribes','spatial.decided'],
+'Fair to minorities':['minority.region_10','minority.region_30','turns.per_head','lifetime.lifetime_floor','lifetime.same_losers','purse.small_camps_money','polarised.core','turns.intensity_efficiency'],
+'Best outcomes':['spatial.efficiency','impartial.efficiency','polarised.efficiency','jury.accuracy','fog.fog_3','options16.efficiency','change.track','purse.budget_efficiency'],
+'Copes with scale':['options16.efficiency','issues16.efficiency','issues16.bribes','complex.efficiency','complex.settled','turnout.turnout_10','work.bits','fog.fog_3'],
+'Well behaved':['gaming.manipulable','gaming.lie_gain','clones.moved','sanity.monotone','sanity.pareto','sanity.irrelevant','change.churn','power.equality']}
+let P=[],M=[],at={},S={},view=[],scored=[],shown=9
+const st={f:{},merge:true,named:false,axes:PRE['A bit of everything'].map(k=>[k,1]),scale:'rank',picks:[null,null,null],px:'purse.small_camps_money',py:'purse.budget_efficiency',peff:'capture.bribes',preset:'A bit of everything'}
+const KEY='polity-explorer-1'
+const fmt=x=>x==null?'–':Math.abs(x)>=100?x.toFixed(0):Math.abs(x)>=10?x.toFixed(1):x.toFixed(2)
+const plain=m=>m.slots.filter((s,i)=>!(i==1&&s=='one'||i==2&&s=='free'||i==6&&s=='none')).join(', ').replace(/_/g,' ')
+const title=m=>m.name?m.name.replace(/_/g,' '):plain(m)
+const full=m=>SLOTS.map((s,i)=>`${s} ${m.slots[i]}`).join(' · ').replace(/_/g,' ')
+const good=(k,x)=>x==null?null:P[at[k]].better=='down'?-x:P[at[k]].better=='one'?-Math.abs(x-1):x
+function scores(k){           // {rank,value}: 0 worst .. 1 best, over the distinct rules
+  if(S[k])return S[k]
+  const j=at[k],g=M.map(m=>good(k,m.v[j])),own=M.map((m,i)=>m.same==m.id?g[i]:null).filter(x=>x!=null).sort((a,b)=>a-b),n=own.length
+  const lo=(x)=>{let a=0,b=n;while(a<b){const c=a+b>>1;own[c]<x?a=c+1:b=c}return a},hi=x=>{let a=0,b=n;while(a<b){const c=a+b>>1;own[c]<=x?a=c+1:b=c}return a}
+  const a=own[0],z=own[n-1]
+  return S[k]={rank:g.map(x=>x==null?null:Math.min(1,(lo(x)+hi(x))/2/n)),value:g.map(x=>x==null?null:z>a?(x-a)/(z-a):.5)}
+}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch{}}
+const options=(sel,only)=>{const g={};P.forEach(p=>{if(!only||p.better)(g[p.group]??=[]).push(p)});return Object.entries(g).map(([n,ps])=>`<optgroup label="${esc(n)}">${ps.map(p=>`<option value="${p.key}"${p.key==sel?' selected':''}>${esc(p.label)}</option>`).join('')}</optgroup>`).join('')}
+
+function pass(){
+  const byNamed=new Set(M.filter(m=>m.name).map(m=>m.id))
+  const seen=new Set
+  view=[]
+  M.forEach((m,i)=>{
+    if(SLOTS.some((s,j)=>st.f[s]&&m.slots[j]!=st.f[s])||st.named&&!byNamed.has(m.id))return
+    if(st.merge&&!st.named){if(seen.has(m.same))return;seen.add(m.same)}
+    view.push(i)})
+  $('count').textContent=`${view.length.toLocaleString()} rules shown`
+}
+function rank(){
+  const ax=st.axes.filter(a=>a[1]>0).map(([k,w])=>[scores(k)[st.scale],w]),W=ax.reduce((s,a)=>s+a[1],0)
+  // where a rule has no number, it scores nothing: it doesn't decide
+  scored=view.map(i=>[i,W?ax.reduce((s,[v,w])=>s+w*(v[i]??0),0)/W:0]).sort((a,b)=>b[1]-a[1])
+}
+function list(){
+  const q=$('find').value.trim().toLowerCase().split(/[\s,]+/).filter(Boolean)
+  const hit=scored.map((x,r)=>[...x,r+1]).filter(([i])=>{const t=(M[i].id+' '+(M[i].name||'')).toLowerCase().replace(/_/g,' ');return q.every(w=>t.includes(w.replace(/_/g,' ')))})
+  $('list').innerHTML=hit.slice(0,shown).map(([i,s,r])=>`<li><button data-i="${i}"><i>${r}</i><span>${esc(title(M[i]))}${M[i].name?`<small>${esc(plain(M[i]))}</small>`:''}</span><span class="track"><div style="width:${100*s}%"></div></span><span class="num">${(100*s).toFixed(0)}</span></button></li>`).join('')||'<li class="soft">No rule matches. Clear a filter or the search.</li>'
+  $('more').hidden=hit.length<=shown
+}
+function picks(){
+  $('picks').innerHTML=st.picks.map((id,s)=>{const m=M[at['m:'+id]];return m?`<div class="pick"><span class="key" style="background:var(--s${s})"></span><span><b>${esc(title(m))}</b><br><small class="soft">${esc(full(m))}</small></span><button data-s="${s}" aria-label="Remove ${esc(title(m))}">Remove</button></div>`:''}).join('')||'<p class="soft">Nothing chosen yet. Press a rule in the ranking, or a dot in the plot.</p>'
+}
+function toggle(i){
+  const id=M[i].id,h=st.picks.indexOf(id)
+  if(h>=0)st.picks[h]=null
+  else{let s=st.picks.indexOf(null);if(s<0)s=2;st.picks[s]=id}
+  picks();radar();plot();table();save()
+}
+function wrap(t,n){const o=[''];for(const w of t.split(' ')){if((o.at(-1)+' '+w).trim().length>n&&o.at(-1))o.push(w);else o[o.length-1]=(o.at(-1)+' '+w).trim()}return o}
+function radar(){
+  const w=$('radar').clientWidth||400,n=st.axes.length,small=w<460,pad=small?84:120,R=Math.max(70,Math.min(200,(w-2*pad)/2)),H=2*R+110,cx=w/2,cy=H/2
+  const pt=(j,r)=>{const a=2*Math.PI*j/n-Math.PI/2;return[cx+R*r*Math.cos(a),cy+R*r*Math.sin(a)]},poly=r=>st.axes.map((_,j)=>pt(j,r).map(x=>x.toFixed(1)).join()).join(' ')
+  let h=[.25,.5,.75,1].map(r=>`<polygon points="${poly(r)}" fill="none" stroke="var(--line)"/>`).join('')
+  st.axes.forEach(([k],j)=>{const[x,y]=pt(j,1),[lx,ly]=pt(j,1+14/R),c=Math.cos(2*Math.PI*j/n-Math.PI/2),L=wrap(P[at[k]].label,small?12:17)
+    h+=`<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="var(--line)"/>`
+    const s=Math.sin(2*Math.PI*j/n-Math.PI/2),y0=ly+(s-1)/2*15*(L.length-1)+4+s*3
+    h+=L.map((t,q)=>`<text x="${lx}" y="${y0+q*15}" font-size="13" text-anchor="${Math.abs(c)<.15?'middle':c>0?'start':'end'}">${esc(t)}</text>`).join('')})
+  st.picks.forEach((id,s)=>{const i=at['m:'+id];if(i==null)return
+    const v=st.axes.map(([k])=>scores(k)[st.scale][i])
+    h+=`<polygon points="${v.map((x,j)=>pt(j,x??0).join()).join(' ')}" fill="var(--s${s})" fill-opacity=".1" stroke="var(--s${s})" stroke-width="2" stroke-linejoin="round"/>`
+    h+=v.map((x,j)=>{const[a,b]=pt(j,x??0);return`<circle cx="${a}" cy="${b}" r="5" fill="var(--s${s})" stroke="var(--panel)" stroke-width="2"/><circle cx="${a}" cy="${b}" r="14" fill="transparent" data-t="${i},${st.axes[j][0]}"/>`}).join('')})
+  $('radar').setAttribute('height',H);$('radar').innerHTML=h
+  $('radarnote').textContent=st.scale=='rank'?'Further out is better: the edge beats every other rule, halfway is the middle of the field.':'Further out is better: from the worst value any rule has to the best.'
+}
+function axes(){
+  $('axes').innerHTML=st.axes.map(([k,w],j)=>`<div class="axis"><select id="ax${j}" data-j="${j}" aria-label="Spoke ${j+1}">${options(k,true)}</select><select id="aw${j}" data-w="${j}" aria-label="Weight of ${esc(P[at[k]].label)}">${['Ignore','Matters','Matters ×2','Matters ×3'].map((t,q)=>`<option value="${q}"${q==w?' selected':''}>${t}</option>`).join('')}</select><button data-x="${j}" aria-label="Remove ${esc(P[at[k]].label)}">×</button></div>`).join('')
+  $('add').hidden=st.axes.length>=12;$('preset').innerHTML=(PRE[st.preset]?'':'<option selected>Your own</option>')+Object.keys(PRE).map(n=>`<option${n==st.preset?' selected':''}>${n}</option>`).join('');$('scale').value=st.scale
+}
+let dots=[]
+function plot(){
+  const c=$('plot'),w=c.clientWidth,h=c.clientHeight,d=devicePixelRatio||1,g=c.getContext('2d'),css=getComputedStyle(document.documentElement)
+  const probe=document.createElement('i');document.body.append(probe);const col=v=>{probe.style.color=`var(${v})`;return getComputedStyle(probe).color}
+  const ink=col('--soft'),line=col('--line'),dot=col('--dot'),pan=col('--panel'),sc=[0,1,2].map(s=>col('--s'+s)),black=col('--ink');probe.remove()
+  c.width=w*d;c.height=h*d;g.scale(d,d);g.clearRect(0,0,w,h);g.font='13px "Schibsted Grotesk",sans-serif'
+  const a=at[st.px],b=at[st.py],pts=view.filter(i=>M[i].v[a]!=null&&M[i].v[b]!=null),chosen=st.picks.map(id=>at['m:'+id])
+  const span=j=>{let l=1/0,u=-1/0;for(const i of [...pts,...chosen.filter(i=>i!=null)]){const x=M[i].v[j];if(x!=null){l=Math.min(l,x);u=Math.max(u,x)}}if(!(u>l)){l=(isFinite(l)?l:0)-.5;u=l+1}const p=(u-l)*.04;return[l-p,u+p]}
+  const[xl,xu]=span(a),[yl,yu]=span(b),L=50,T=26,X=x=>L+(x-xl)/(xu-xl)*(w-L-12),Y=y=>h-42-(y-yl)/(yu-yl)*(h-42-T)
+  const ticks=(l,u)=>{const r=(u-l)/4,e=10**Math.floor(Math.log10(r)),s=[1,2,5,10].map(q=>q*e).find(q=>q>=r),o=[];for(let t=Math.ceil(l/s)*s;t<=u;t+=s)o.push(+t.toFixed(6));return o}
+  g.strokeStyle=line;g.fillStyle=ink;g.lineWidth=1
+  g.textAlign='center';for(const t of ticks(xl,xu)){g.beginPath();g.moveTo(X(t),T);g.lineTo(X(t),h-42);g.stroke();g.fillText(t,X(t),h-26)}
+  g.textAlign='right';for(const t of ticks(yl,yu)){g.beginPath();g.moveTo(L,Y(t));g.lineTo(w-12,Y(t));g.stroke();g.fillText(t,L-6,Y(t)+4)}
+  g.fillStyle=black;g.fillText(P[a].label+' →',w-12,h-7);g.textAlign='left';g.fillText('↑ '+P[b].label,4,14)
+  g.fillStyle=dot;g.globalAlpha=.75;dots=pts.map(i=>[X(M[i].v[a]),Y(M[i].v[b]),i])
+  for(const[x,y]of dots){g.beginPath();g.arc(x,y,4,0,7);g.fill()}g.globalAlpha=1
+  chosen.forEach((i,s)=>{if(i==null||M[i].v[a]==null||M[i].v[b]==null)return;const x=X(M[i].v[a]),y=Y(M[i].v[b]);g.beginPath();g.arc(x,y,7,0,7);g.fillStyle=sc[s];g.fill();g.strokeStyle=pan;g.lineWidth=2;g.stroke()
+    const t=title(M[i]).slice(0,28),r=x>w*.6;g.font='600 13px "Schibsted Grotesk",sans-serif';g.textAlign=r?'right':'left';g.lineWidth=4;g.strokeText(t,x+(r?-11:11),y+4+s*3);g.fillStyle=black;g.fillText(t,x+(r?-11:11),y+4+s*3)})
+  $('plotnote').textContent=`Each dot is a rule that passes the filters; many can sit on one spot. Press one to put it on the spider chart. ${P[a].label}: ${P[a].text} ${P[b].label}: ${P[b].text}`
+}
+function effects(){
+  const j=at[st.peff],p=P[j],rows=view.filter(i=>M[i].v[j]!=null),G=SLOTS.map((_,s)=>{const o={};for(const i of rows)(o[M[i].slots[s]]??=[]).push(M[i].v[j]);return Object.entries(o).map(([k,x])=>[k,x.reduce((a,b)=>a+b,0)/x.length,x.length]).sort((a,b)=>b[1]-a[1])})
+  const all=G.flat().map(x=>x[1]),top=Math.max(0,...all),low=Math.min(0,...all),W=top-low||1
+  $('slots').innerHTML=G.map((g,s)=>`<div><h3>${WORDS[SLOTS[s]]}</h3>${g.map(([k,x,n])=>`<div class="eff" title="${n} rules"><span>${esc(k.replace(/_/g,' '))}</span><span style="position:relative;height:12px;background:var(--bg)"><span style="position:absolute;height:100%;left:${100*(Math.min(0,x)-low)/W}%;width:${100*Math.abs(x)/W}%;background:var(--s0);border-radius:0 4px 4px 0"></span></span><span class="num">${fmt(x)}</span></div>`).join('')}</div>`).join('')
+  $('effnote').textContent=`${p.text} ${p.better=='up'?'Higher is better.':p.better=='down'?'Lower is better.':p.better=='one'?'Closest to 1 is best.':''} Bars are plain averages over the rules that pass the filters. Not every combination is legal, so options come with different company: filter the other slots for a fairer comparison.`
+}
+function table(){
+  const c=st.picks.map(id=>at['m:'+id]).map((i,s)=>[i,s]).filter(x=>x[0]!=null);let g=''
+  $('all').innerHTML=`<thead><tr><th>Property</th>${c.map(([i,s])=>`<th><span class="key" style="display:inline-block;width:12px;height:12px;background:var(--s${s})"></span> ${esc(title(M[i]))}</th>`).join('')}<th>±</th></tr></thead><tbody>${[...P.keys()].sort((a,b)=>ORDER.indexOf(P[a].group)-ORDER.indexOf(P[b].group)||a-b).map(j=>{const p=P[j],n=p.group!=g?(g=p.group,`<tr class="group"><td colspan="${c.length+2}">${esc(g)}</td></tr>`):'';return n+`<tr><td>${esc(p.label)}${p.better=='down'?' ↓':p.better=='up'?' ↑':''}<small>${esc(p.text)}</small></td>${c.map(([i])=>`<td>${fmt(M[i].v[j])}</td>`).join('')}<td>${p.noise<.005?'<0.01':fmt(p.noise)}</td></tr>`}).join('')}</tbody>`
+}
+let ORDER=[]
+function tip(e,h){const t=$('tip');if(!h){t.hidden=true;return}t.innerHTML=h;t.hidden=false;const r=t.getBoundingClientRect();t.style.left=Math.max(8,Math.min(innerWidth-r.width-8,e.clientX+14))+'px';t.style.top=(e.clientY+r.height+20>innerHeight?e.clientY-r.height-12:e.clientY+16)+'px'}
+function everything(){pass();rank();list();picks();radar();plot();effects();table();save()}
+function near(e){const r=$('plot').getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;let b=null,d=196;for(const p of dots){const q=(p[0]-x)**2+(p[1]-y)**2;if(q<d){d=q;b=p}}return b&&b[2]}
+
+async function start(){
+  const get=async f=>{const r=await fetch(f);if(!r.ok)throw Error(f+' '+r.status);return r.json()}
+  ;[P,M]=await Promise.all([get('properties.json'),get('mechanisms.json')])
+  P.forEach((p,j)=>at[p.key]=j);M.forEach((m,i)=>at['m:'+m.id]=i);ORDER=[...new Set(P.map(p=>p.group))]
+  const id=n=>M.find(m=>m.name==n)?.id??null
+  st.picks=[id('direct_qv'),id('sortition'),id('direct_majority')]
+  try{const o=JSON.parse(localStorage.getItem(KEY));if(o){Object.assign(st,o);st.axes=st.axes.filter(a=>at[a[0]]!=null);st.picks=st.picks.map(p=>at['m:'+p]!=null?p:null)}}catch{}
+  const apart=new Set(M.map(m=>m.same)).size
+  $('intro').textContent=`${M.length.toLocaleString()} ways for a group to decide, from majority rule to juries, markets and vetoes, each simulated and scored on ${P.length} properties. ${apart.toLocaleString()} of them behave differently.${M.length<3237?' The full set is 3,237: the rest are still being simulated, so ranks will move.':''}`
+  $('filters').innerHTML=SLOTS.map((s,j)=>`<label>${WORDS[s]}<select id="f-${s}"><option value="">Any</option>${[...new Set(M.map(m=>m.slots[j]))].sort().map(o=>`<option value="${o}"${st.f[s]==o?' selected':''}>${o.replace(/_/g,' ')}</option>`).join('')}</select></label>`).join('')
+  $('merge').checked=st.merge;$('named').checked=st.named
+  for(const k of['px','py','peff']){$(k).innerHTML=options(st[k]);$(k).onchange=e=>{st[k]=e.target.value;k=='peff'?effects():plot();save()}}
+  $('filters').onchange=e=>{st.f[e.target.id.slice(2)]=e.target.value;shown=9;everything()}
+  $('merge').onchange=e=>{st.merge=e.target.checked;everything()};$('named').onchange=e=>{st.named=e.target.checked;everything()}
+  $('reset').onclick=()=>{st.f={};st.named=false;$('named').checked=false;SLOTS.forEach(s=>$('f-'+s).value='');everything()}
+  $('preset').onchange=e=>{if(!PRE[e.target.value])return;st.preset=e.target.value;st.axes=PRE[st.preset].map(k=>[k,1]);axes();everything()}
+  $('scale').onchange=e=>{st.scale=e.target.value;rank();list();radar();save()}
+  $('axes').onchange=e=>{const{j,w}=e.target.dataset;if(j!=null){st.axes[j][0]=e.target.value;st.preset=''}else st.axes[w][1]=+e.target.value;axes();everything();$(e.target.id)?.focus()}
+  $('axes').onclick=e=>{const x=e.target.dataset.x;if(x!=null&&st.axes.length>3){st.axes.splice(x,1);st.preset='';axes();everything()}}
+  $('add').onclick=()=>{const p=P.find(p=>p.better&&!st.axes.some(a=>a[0]==p.key));st.axes.push([p.key,1]);st.preset='';axes();everything()}
+  $('find').oninput=()=>{shown=9;list()};$('more').onclick=()=>{shown+=40;list()}
+  $('list').onclick=e=>{const b=e.target.closest('button');if(b)toggle(+b.dataset.i)}
+  $('picks').onclick=e=>{const s=e.target.dataset.s;if(s!=null)toggle(at['m:'+st.picks[s]])}
+  $('plot').onpointermove=e=>{const i=near(e);tip(e,i!=null&&`<b>${esc(title(M[i]))}</b><br>${esc(P[at[st.px]].label)}: ${fmt(M[i].v[at[st.px]])}<br>${esc(P[at[st.py]].label)}: ${fmt(M[i].v[at[st.py]])}`)}
+  $('plot').onpointerleave=e=>tip(e);$('plot').onclick=e=>{const i=near(e);if(i!=null)toggle(i)}
+  $('radar').onpointermove=e=>{const d=e.target.dataset?.t;if(!d)return tip(e);const[i,k]=d.split(',');tip(e,`<b>${esc(title(M[i]))}</b><br>${esc(P[at[k]].label)}: ${fmt(M[i].v[at[k]])}<br>${esc(P[at[k]].text)}`)}
+  $('radar').onpointerleave=e=>tip(e)
+  axes();everything()
+  const ro=new ResizeObserver(()=>{radar();plot()});ro.observe($('radar').parentElement);ro.observe($('plot').parentElement)
+  new MutationObserver(plot).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});matchMedia('(prefers-color-scheme:dark)').addEventListener('change',plot);document.fonts?.ready.then(plot)
+}
+start().catch(e=>{$('intro').textContent='The results could not be loaded ('+e.message+'). From a copy of the repository, serve this folder (python -m http.server) and open it over http.'})
+}
+</script></body></html>

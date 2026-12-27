@@ -1,0 +1,76 @@
+{
+ "name": "autocracy@public",
+ "code": "a7bf9e5c47fe11d3",
+ "quick": false,
+ "result": {
+  "spatial": {
+   "5": {
+    "honest": 0.0,
+    "strategic": 0.0,
+    "change": 0.0,
+    "change_se": 0.0,
+    "moved": 0.0,
+    "lying": 0.0,
+    "restless": 0.0,
+    "forks": 0.0,
+    "condorcet_honest": 0.0,
+    "condorcet_strategic": 0.0,
+    "floor_honest": 0.0,
+    "floor_strategic": 0.0,
+    "better_off": 0.0,
+    "worse_off": 0.0,
+    "decided": 0.0
+   },
+   "20": {
+    "honest": 0.0,
+    "strategic": 0.0,
+    "change": 0.0,
+    "change_se": 0.0,
+    "moved": 0.0,
+    "lying": 0.0,
+    "restless": 0.0,
+    "forks": 0.0,
+    "condorcet_honest": 0.0,
+    "condorcet_strategic": 0.0,
+    "floor_honest": 0.0,
+    "floor_strategic": 0.0,
+    "better_off": 0.0,
+    "worse_off": 0.0,
+    "decided": 0.0
+   }
+  },
+  "polarised": {
+   "20": {
+    "honest": 0.0,
+    "strategic": 0.0,
+    "change": 0.0,
+    "change_se": 0.0,
+    "moved": 0.0,
+    "lying": 0.0,
+    "restless": 0.0,
+    "forks": 0.0,
+    "condorcet_honest": 0.0,
+    "condorcet_strategic": 0.0,
+    "floor_honest": 0.0,
+    "floor_strategic": 0.0,
+    "better_off": 0.0,
+    "worse_off": 0.0,
+    "decided": 0.0
+   }
+  }
+ },
+ "seconds": 37.3,
+ "provenance": {
+  "utc": "2026-12-26T15:04:16+00:00",
+  "python": "3.12.16",
+  "jax": "0.12.2",
+  "host": "bigbox",
+  "platform": "cpu",
+  "polity": {
+   "branch": "explore-mechanisms",
+   "commit": "f9e8e7c",
+   "uncommitted_files": 10
+  }
+ },
+ "moved_from": "25695697a5d839ff"
+}

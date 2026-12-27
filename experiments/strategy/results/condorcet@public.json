@@ -1,0 +1,76 @@
+{
+ "name": "condorcet@public",
+ "code": "a7bf9e5c47fe11d3",
+ "quick": false,
+ "result": {
+  "spatial": {
+   "5": {
+    "honest": 0.9862962961196899,
+    "strategic": 0.9862962961196899,
+    "change": 4.257641794680467e-09,
+    "change_se": 8.43559266883176e-09,
+    "moved": 0.0,
+    "lying": 0.00047442244224422443,
+    "restless": 0.0007936507936507937,
+    "forks": 0.0,
+    "condorcet_honest": 1.0,
+    "condorcet_strategic": 1.0,
+    "floor_honest": -0.48109170794487,
+    "floor_strategic": -0.4810916781425476,
+    "better_off": 0.026072607260726074,
+    "worse_off": 0.024092409240924092,
+    "decided": 1.0
+   },
+   "20": {
+    "honest": 0.9862962961196899,
+    "strategic": 0.9808338284492493,
+    "change": -0.0054624187760055065,
+    "change_se": 0.0032196135725826025,
+    "moved": 0.03958333333333333,
+    "lying": 0.016254125412541256,
+    "restless": 0.03611111111111111,
+    "forks": 0.05416666666666667,
+    "condorcet_honest": 1.0,
+    "condorcet_strategic": 0.9604166666666667,
+    "floor_honest": -0.48109170794487,
+    "floor_strategic": -0.5011911988258362,
+    "better_off": 0.07062706270627063,
+    "worse_off": 0.07920792079207921,
+    "decided": 1.0
+   }
+  },
+  "polarised": {
+   "20": {
+    "honest": 0.9707680344581604,
+    "strategic": 0.9684436917304993,
+    "change": -0.0023242742754518986,
+    "change_se": 0.0023048243019729853,
+    "moved": 0.010416666666666666,
+    "lying": 0.0024133663366336633,
+    "restless": 0.004166666666666667,
+    "forks": 0.0125,
+    "condorcet_honest": 1.0,
+    "condorcet_strategic": 0.9895833333333334,
+    "floor_honest": -0.5615778565406799,
+    "floor_strategic": -0.5738655924797058,
+    "better_off": 0.06881188118811882,
+    "worse_off": 0.058085808580858087,
+    "decided": 1.0
+   }
+  }
+ },
+ "seconds": 144.4,
+ "provenance": {
+  "utc": "2026-12-26T15:06:50+00:00",
+  "python": "3.12.16",
+  "jax": "0.12.2",
+  "host": "bigbox",
+  "platform": "cpu",
+  "polity": {
+   "branch": "explore-mechanisms",
+   "commit": "f9e8e7c",
+   "uncommitted_files": 10
+  }
+ },
+ "moved_from": "25695697a5d839ff"
+}

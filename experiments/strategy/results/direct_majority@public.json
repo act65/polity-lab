@@ -1,0 +1,76 @@
+{
+ "name": "direct_majority@public",
+ "code": "a7bf9e5c47fe11d3",
+ "quick": false,
+ "result": {
+  "spatial": {
+   "5": {
+    "honest": 0.8268097043037415,
+    "strategic": 0.9079763889312744,
+    "change": 0.08116672188043594,
+    "change_se": 0.030788693577051163,
+    "moved": 0.175,
+    "lying": 0.057982673267326736,
+    "restless": 0.08809523809523807,
+    "forks": 0.058333333333333334,
+    "condorcet_honest": 0.6,
+    "condorcet_strategic": 0.7145833333333333,
+    "floor_honest": -0.8340761065483093,
+    "floor_strategic": -0.7120253443717957,
+    "better_off": 0.16617161716171616,
+    "worse_off": 0.13762376237623763,
+    "decided": 1.0
+   },
+   "20": {
+    "honest": 0.8268097043037415,
+    "strategic": 0.9055494666099548,
+    "change": 0.07873973250389099,
+    "change_se": 0.030536770820617676,
+    "moved": 0.22682291666666668,
+    "lying": 0.08622112211221122,
+    "restless": 0.18333333333333332,
+    "forks": 0.1546875,
+    "condorcet_honest": 0.6,
+    "condorcet_strategic": 0.7505208333333333,
+    "floor_honest": -0.8340761065483093,
+    "floor_strategic": -0.6951732635498047,
+    "better_off": 0.2273927392739274,
+    "worse_off": 0.20511551155115512,
+    "decided": 1.0
+   }
+  },
+  "polarised": {
+   "20": {
+    "honest": 0.9362163543701172,
+    "strategic": 0.9546047449111938,
+    "change": 0.018388373777270317,
+    "change_se": 0.011525066569447517,
+    "moved": 0.04739583333333333,
+    "lying": 0.013943894389438945,
+    "restless": 0.04444444444444444,
+    "forks": 0.021875,
+    "condorcet_honest": 0.9229166666666667,
+    "condorcet_strategic": 0.9390625,
+    "floor_honest": -0.6304658055305481,
+    "floor_strategic": -0.6004496812820435,
+    "better_off": 0.10627062706270628,
+    "worse_off": 0.08465346534653466,
+    "decided": 1.0
+   }
+  }
+ },
+ "seconds": 72.1,
+ "provenance": {
+  "utc": "2026-12-26T15:04:10+00:00",
+  "python": "3.12.16",
+  "jax": "0.12.2",
+  "host": "bigbox",
+  "platform": "cpu",
+  "polity": {
+   "branch": "explore-mechanisms",
+   "commit": "f9e8e7c",
+   "uncommitted_files": 10
+  }
+ },
+ "moved_from": "25695697a5d839ff"
+}

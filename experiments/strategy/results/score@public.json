@@ -1,0 +1,76 @@
+{
+ "name": "score@public",
+ "code": "a7bf9e5c47fe11d3",
+ "quick": false,
+ "result": {
+  "spatial": {
+   "5": {
+    "honest": 0.9996280670166016,
+    "strategic": 0.9740381836891174,
+    "change": -0.025589844211935997,
+    "change_se": 0.005647948011755943,
+    "moved": 0.19166666666666668,
+    "lying": 0.17085396039603962,
+    "restless": 0.21825396825396826,
+    "forks": 0.15104166666666666,
+    "condorcet_honest": 0.8833333333333333,
+    "condorcet_strategic": 0.85625,
+    "floor_honest": -0.40770044922828674,
+    "floor_strategic": -0.49004268646240234,
+    "better_off": 0.19356435643564357,
+    "worse_off": 0.20825082508250825,
+    "decided": 1.0
+   },
+   "20": {
+    "honest": 0.9996280670166016,
+    "strategic": 0.9348894953727722,
+    "change": -0.06473855674266815,
+    "change_se": 0.01149011217057705,
+    "moved": 0.26666666666666666,
+    "lying": 0.25915841584158417,
+    "restless": 0.31666666666666665,
+    "forks": 0.2791666666666667,
+    "condorcet_honest": 0.8833333333333333,
+    "condorcet_strategic": 0.7479166666666667,
+    "floor_honest": -0.40770044922828674,
+    "floor_strategic": -0.5454365611076355,
+    "better_off": 0.27046204620462044,
+    "worse_off": 0.3232673267326733,
+    "decided": 1.0
+   }
+  },
+  "polarised": {
+   "20": {
+    "honest": 0.9999999403953552,
+    "strategic": 0.9713617563247681,
+    "change": -0.02863810397684574,
+    "change_se": 0.00912565179169178,
+    "moved": 0.10520833333333333,
+    "lying": 0.10472359735973598,
+    "restless": 0.14583333333333334,
+    "forks": 0.078125,
+    "condorcet_honest": 0.9,
+    "condorcet_strategic": 0.9447916666666667,
+    "floor_honest": -0.46370065212249756,
+    "floor_strategic": -0.5509059429168701,
+    "better_off": 0.1495049504950495,
+    "worse_off": 0.14570957095709572,
+    "decided": 1.0
+   }
+  }
+ },
+ "seconds": 100.3,
+ "provenance": {
+  "utc": "2026-12-26T15:05:20+00:00",
+  "python": "3.12.16",
+  "jax": "0.12.2",
+  "host": "bigbox",
+  "platform": "cpu",
+  "polity": {
+   "branch": "explore-mechanisms",
+   "commit": "f9e8e7c",
+   "uncommitted_files": 10
+  }
+ },
+ "moved_from": "25695697a5d839ff"
+}

@@ -1,0 +1,76 @@
+{
+ "name": "veto@public",
+ "code": "a7bf9e5c47fe11d3",
+ "quick": false,
+ "result": {
+  "spatial": {
+   "5": {
+    "honest": 0.979259729385376,
+    "strategic": 0.9290345311164856,
+    "change": -0.05022512748837471,
+    "change_se": 0.021274682134389877,
+    "moved": 0.12708333333333333,
+    "lying": 0.05965346534653465,
+    "restless": 0.09722222222222222,
+    "forks": 0.0875,
+    "condorcet_honest": 0.8666666666666667,
+    "condorcet_strategic": 0.7770833333333333,
+    "floor_honest": -0.3618473410606384,
+    "floor_strategic": -0.38420382142066956,
+    "better_off": 0.10198019801980197,
+    "worse_off": 0.12755775577557757,
+    "decided": 1.0
+   },
+   "20": {
+    "honest": 0.979259729385376,
+    "strategic": 0.8942380547523499,
+    "change": -0.08502165973186493,
+    "change_se": 0.021748796105384827,
+    "moved": 0.22291666666666668,
+    "lying": 0.11159240924092409,
+    "restless": 0.19583333333333333,
+    "forks": 0.2125,
+    "condorcet_honest": 0.8666666666666667,
+    "condorcet_strategic": 0.7125,
+    "floor_honest": -0.3618473410606384,
+    "floor_strategic": -0.44909027218818665,
+    "better_off": 0.17574257425742573,
+    "worse_off": 0.250990099009901,
+    "decided": 1.0
+   }
+  },
+  "polarised": {
+   "20": {
+    "honest": 0.9693504571914673,
+    "strategic": 0.8953805565834045,
+    "change": -0.07396991550922394,
+    "change_se": 0.022140495479106903,
+    "moved": 0.19375,
+    "lying": 0.05841584158415842,
+    "restless": 0.10277777777777777,
+    "forks": 0.09583333333333334,
+    "condorcet_honest": 0.8166666666666667,
+    "condorcet_strategic": 0.6770833333333334,
+    "floor_honest": -0.4044792652130127,
+    "floor_strategic": -0.40636083483695984,
+    "better_off": 0.1476897689768977,
+    "worse_off": 0.19966996699669967,
+    "decided": 1.0
+   }
+  }
+ },
+ "seconds": 103.7,
+ "provenance": {
+  "utc": "2026-12-26T15:08:24+00:00",
+  "python": "3.12.16",
+  "jax": "0.12.2",
+  "host": "bigbox",
+  "platform": "cpu",
+  "polity": {
+   "branch": "explore-mechanisms",
+   "commit": "f9e8e7c",
+   "uncommitted_files": 10
+  }
+ },
+ "moved_from": "25695697a5d839ff"
+}

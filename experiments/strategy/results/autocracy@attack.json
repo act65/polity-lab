@@ -1,0 +1,157 @@
+{
+ "name": "autocracy@attack",
+ "code": "a7bf9e5c47fe11d3",
+ "quick": false,
+ "result": {
+  "31": {
+   "bribe": {
+    "fixed": {
+     "need": NaN,
+     "share": NaN,
+     "for_free": 0.0
+    },
+    "clever": {
+     "need": NaN,
+     "share": NaN,
+     "for_free": 0.0,
+     "rates": {
+      "0": 0.0,
+      "31": 0.0
+     }
+    }
+   },
+   "recruit": {
+    "fixed": {
+     "need": NaN,
+     "share": NaN,
+     "for_free": 0.0
+    },
+    "clever": {
+     "need": NaN,
+     "share": NaN,
+     "for_free": 0.0,
+     "rates": {
+      "0": 0.0,
+      "31": 0.0
+     }
+    }
+   }
+  },
+  "101": {
+   "bribe": {
+    "fixed": {
+     "need": NaN,
+     "share": NaN,
+     "for_free": 0.0
+    },
+    "clever": {
+     "need": NaN,
+     "share": NaN,
+     "for_free": 0.0,
+     "rates": {
+      "0": 0.0,
+      "101": 0.0
+     }
+    }
+   },
+   "recruit": {
+    "fixed": {
+     "need": NaN,
+     "share": NaN,
+     "for_free": 0.0
+    },
+    "clever": {
+     "need": NaN,
+     "share": NaN,
+     "for_free": 0.0,
+     "rates": {
+      "0": 0.0,
+      "101": 0.0
+     }
+    }
+   }
+  },
+  "301": {
+   "bribe": {
+    "fixed": {
+     "need": NaN,
+     "share": NaN,
+     "for_free": 0.0
+    },
+    "clever": {
+     "need": NaN,
+     "share": NaN,
+     "for_free": 0.0,
+     "rates": {
+      "0": 0.0,
+      "301": 0.0
+     }
+    }
+   },
+   "recruit": {
+    "fixed": {
+     "need": NaN,
+     "share": NaN,
+     "for_free": 0.0
+    },
+    "clever": {
+     "need": NaN,
+     "share": NaN,
+     "for_free": 0.0,
+     "rates": {
+      "0": 0.0,
+      "301": 0.0
+     }
+    }
+   }
+  },
+  "1001": {
+   "bribe": {
+    "fixed": {
+     "need": NaN,
+     "share": NaN,
+     "for_free": 0.0
+    },
+    "clever": {
+     "need": NaN,
+     "share": NaN,
+     "for_free": 0.0,
+     "rates": {
+      "0": 0.0,
+      "1001": 0.0
+     }
+    }
+   },
+   "recruit": {
+    "fixed": {
+     "need": NaN,
+     "share": NaN,
+     "for_free": 0.0
+    },
+    "clever": {
+     "need": NaN,
+     "share": NaN,
+     "for_free": 0.0,
+     "rates": {
+      "0": 0.0,
+      "1001": 0.0
+     }
+    }
+   }
+  }
+ },
+ "seconds": 9.3,
+ "provenance": {
+  "utc": "2026-12-26T15:00:48+00:00",
+  "python": "3.12.16",
+  "jax": "0.12.2",
+  "host": "bigbox",
+  "platform": "cpu",
+  "polity": {
+   "branch": "explore-mechanisms",
+   "commit": "f9e8e7c",
+   "uncommitted_files": 10
+  }
+ },
+ "moved_from": "25695697a5d839ff"
+}

@@ -1,0 +1,275 @@
+{
+ "name": "direct_majority",
+ "code": "18358994a7f9a9f8",
+ "quick": false,
+ "result": {
+  "quality": {
+   "impartial": {
+    "efficiency": 0.6726277470588684,
+    "efficiency_se": 0.03226444497704506,
+    "worst_decile": -1.6017448902130127,
+    "decided": 1.0,
+    "condorcet": 0.5614617940199336,
+    "core": 0.635,
+    "core_size": 0.536
+   },
+   "spatial": {
+    "efficiency": 0.8231211304664612,
+    "efficiency_se": 0.0239734910428524,
+    "worst_decile": -0.8062644600868225,
+    "decided": 1.0,
+    "condorcet": 0.6303797468354431,
+    "core": 0.845,
+    "core_size": 0.481
+   },
+   "polarised": {
+    "efficiency": 0.9425981640815735,
+    "efficiency_se": 0.02120288461446762,
+    "worst_decile": -0.6082007884979248,
+    "decided": 1.0,
+    "condorcet": 0.8972431077694235,
+    "core": 0.8525,
+    "core_size": 0.4255
+   }
+  },
+  "by_size": {
+   "11": {
+    "impartial": {
+     "efficiency": 0.7816693186759949,
+     "efficiency_se": 0.030223669484257698,
+     "worst_decile": -1.4379233121871948,
+     "decided": 1.0,
+     "condorcet": 0.659375,
+     "core": 0.76,
+     "core_size": 0.569
+    },
+    "jury": {
+     "accuracy": 0.4425,
+     "accuracy_se": 0.024834137291236836
+    },
+    "bribe": {
+     "need": 2.2318840579710146,
+     "share": 0.2028985507246377,
+     "for_free": 0.015
+    },
+    "recruit": {
+     "need": 2.4615384615384617,
+     "share": 0.22377622377622378,
+     "for_free": 0.02
+    },
+    "work": {
+     "asked": 11.0,
+     "bits": 25.541209043760983
+    },
+    "bribe_spatial": {
+     "need": 2.6551724137931036,
+     "share": 0.2413793103448276,
+     "for_free": 0.015
+    },
+    "recruit_spatial": {
+     "need": 3.1538461538461537,
+     "share": 0.2867132867132867,
+     "for_free": 0.0
+    }
+   },
+   "31": {
+    "impartial": {
+     "efficiency": 0.7642568945884705,
+     "efficiency_se": 0.02994922176003456,
+     "worst_decile": -1.52634596824646,
+     "decided": 1.0,
+     "condorcet": 0.6258503401360545,
+     "core": 0.7575,
+     "core_size": 0.57
+    },
+    "jury": {
+     "accuracy": 0.6025,
+     "accuracy_se": 0.02446904932767107
+    },
+    "bribe": {
+     "need": 3.7837837837837838,
+     "share": 0.12205754141238012,
+     "for_free": 0.02
+    },
+    "recruit": {
+     "need": 4.483870967741936,
+     "share": 0.1446409989594173,
+     "for_free": 0.005
+    },
+    "work": {
+     "asked": 31.0,
+     "bits": 71.97977094150822
+    },
+    "bribe_spatial": {
+     "need": 6.515151515151516,
+     "share": 0.2101661779081134,
+     "for_free": 0.005
+    },
+    "recruit_spatial": {
+     "need": 7.633333333333333,
+     "share": 0.24623655913978493,
+     "for_free": 0.01
+    }
+   },
+   "101": {
+    "impartial": {
+     "efficiency": 0.7049345970153809,
+     "efficiency_se": 0.030241891741752625,
+     "worst_decile": -1.5907920598983765,
+     "decided": 1.0,
+     "condorcet": 0.569023569023569,
+     "core": 0.655,
+     "core_size": 0.5335
+    },
+    "jury": {
+     "accuracy": 0.8675,
+     "accuracy_se": 0.016951677645590125
+    },
+    "bribe": {
+     "need": 6.368421052631579,
+     "share": 0.06305367378843148,
+     "for_free": 0.02
+    },
+    "recruit": {
+     "need": 7.818181818181818,
+     "share": 0.07740774077407742,
+     "for_free": 0.005
+    },
+    "work": {
+     "asked": 101.0,
+     "bits": 234.51473758362357
+    },
+    "bribe_spatial": {
+     "need": 19.8,
+     "share": 0.19603960396039605,
+     "for_free": 0.005
+    },
+    "recruit_spatial": {
+     "need": 22.25581395348837,
+     "share": 0.22035459359889475,
+     "for_free": 0.01
+    }
+   },
+   "301": {
+    "impartial": {
+     "efficiency": 0.7196693420410156,
+     "efficiency_se": 0.030123578384518623,
+     "worst_decile": -1.6092559099197388,
+     "decided": 1.0,
+     "condorcet": 0.5785953177257525,
+     "core": 0.68,
+     "core_size": 0.5235
+    },
+    "jury": {
+     "accuracy": 0.995,
+     "accuracy_se": 0.003526683994916472
+    },
+    "bribe": {
+     "need": 11.133333333333333,
+     "share": 0.03698781838316722,
+     "for_free": 0.02
+    },
+    "recruit": {
+     "need": 15.19047619047619,
+     "share": 0.050466698307229864,
+     "for_free": 0.03
+    },
+    "work": {
+     "asked": 301.0,
+     "bits": 698.900356561096
+    },
+    "bribe_spatial": {
+     "need": 56.97619047619048,
+     "share": 0.18928966935611455,
+     "for_free": 0.005
+    },
+    "recruit_spatial": {
+     "need": 64.9344262295082,
+     "share": 0.21572899079570831,
+     "for_free": 0.01
+    }
+   },
+   "1001": {
+    "impartial": {
+     "efficiency": 0.7170218229293823,
+     "efficiency_se": 0.030628403648734093,
+     "worst_decile": -1.6197407245635986,
+     "decided": 1.0,
+     "condorcet": 0.5622895622895623,
+     "core": 0.66,
+     "core_size": 0.516
+    },
+    "jury": {
+     "accuracy": 1.0,
+     "accuracy_se": 0.0
+    },
+    "bribe": {
+     "need": 21.46666666666667,
+     "share": 0.021445221445221447,
+     "for_free": 0.045
+    },
+    "recruit": {
+     "need": 28.864864864864867,
+     "share": 0.02883602883602884,
+     "for_free": 0.025
+    },
+    "work": {
+     "asked": 1001.0,
+     "bits": 2324.2500229822494
+    },
+    "bribe_spatial": {
+     "need": 187.24489795918367,
+     "share": 0.18705784011906462,
+     "for_free": 0.005
+    },
+    "recruit_spatial": {
+     "need": 213.62295081967213,
+     "share": 0.21340954127839373,
+     "for_free": 0.01
+    }
+   }
+  },
+  "gaming": {
+   "11": {
+    "manipulable": 0.0625,
+    "lie_gain": 0.036010950803756714,
+    "no_show": 0.0
+   },
+   "41": {
+    "manipulable": 0.0375,
+    "lie_gain": 0.02310001105070114,
+    "no_show": 0.0
+   }
+  },
+  "clones": {
+   "moved": 0.13015625,
+   "gain": -0.133125,
+   "moved_se": 0.022135477634719958
+  },
+  "turns": {
+   "minority_wins": 0.0,
+   "per_head": 0.0,
+   "intensity_efficiency": 0.6669751405715942
+  },
+  "fund_rounds": {
+   "0.02": 1.0,
+   "0.1": 1.0,
+   "0.3": 1.0,
+   "0.6": 1.0
+  }
+ },
+ "seconds": 48.2,
+ "provenance": {
+  "utc": "2026-12-26T14:59:51+00:00",
+  "python": "3.12.16",
+  "jax": "0.12.2",
+  "host": "bigbox",
+  "platform": "cpu",
+  "polity": {
+   "branch": "explore-mechanisms",
+   "commit": "f9e8e7c",
+   "uncommitted_files": 10
+  }
+ },
+ "moved_from": "47447e45c8c7137b"
+}

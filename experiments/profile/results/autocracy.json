@@ -1,0 +1,275 @@
+{
+ "name": "autocracy",
+ "code": "18358994a7f9a9f8",
+ "quick": false,
+ "result": {
+  "quality": {
+   "impartial": {
+    "efficiency": 0.0,
+    "efficiency_se": 0.0,
+    "worst_decile": 0.0,
+    "decided": 0.0,
+    "condorcet": 0.0,
+    "core": NaN,
+    "core_size": 0.536
+   },
+   "spatial": {
+    "efficiency": 0.0,
+    "efficiency_se": 0.0,
+    "worst_decile": 0.0,
+    "decided": 0.0,
+    "condorcet": 0.0,
+    "core": NaN,
+    "core_size": 0.481
+   },
+   "polarised": {
+    "efficiency": 0.0,
+    "efficiency_se": 0.0,
+    "worst_decile": 0.0,
+    "decided": 0.0,
+    "condorcet": 0.0,
+    "core": NaN,
+    "core_size": 0.4255
+   }
+  },
+  "by_size": {
+   "11": {
+    "impartial": {
+     "efficiency": 0.0,
+     "efficiency_se": 0.0,
+     "worst_decile": 0.0,
+     "decided": 0.0,
+     "condorcet": 0.0,
+     "core": NaN,
+     "core_size": 0.569
+    },
+    "jury": {
+     "accuracy": 0.0,
+     "accuracy_se": 0.0
+    },
+    "bribe": {
+     "need": NaN,
+     "share": NaN,
+     "for_free": 0.0
+    },
+    "recruit": {
+     "need": NaN,
+     "share": NaN,
+     "for_free": 0.0
+    },
+    "work": {
+     "asked": 0.0,
+     "bits": 0.0
+    },
+    "bribe_spatial": {
+     "need": NaN,
+     "share": NaN,
+     "for_free": 0.0
+    },
+    "recruit_spatial": {
+     "need": NaN,
+     "share": NaN,
+     "for_free": 0.0
+    }
+   },
+   "31": {
+    "impartial": {
+     "efficiency": 0.0,
+     "efficiency_se": 0.0,
+     "worst_decile": 0.0,
+     "decided": 0.0,
+     "condorcet": 0.0,
+     "core": NaN,
+     "core_size": 0.57
+    },
+    "jury": {
+     "accuracy": 0.0,
+     "accuracy_se": 0.0
+    },
+    "bribe": {
+     "need": NaN,
+     "share": NaN,
+     "for_free": 0.0
+    },
+    "recruit": {
+     "need": NaN,
+     "share": NaN,
+     "for_free": 0.0
+    },
+    "work": {
+     "asked": 0.0,
+     "bits": 0.0
+    },
+    "bribe_spatial": {
+     "need": NaN,
+     "share": NaN,
+     "for_free": 0.0
+    },
+    "recruit_spatial": {
+     "need": NaN,
+     "share": NaN,
+     "for_free": 0.0
+    }
+   },
+   "101": {
+    "impartial": {
+     "efficiency": 0.0,
+     "efficiency_se": 0.0,
+     "worst_decile": 0.0,
+     "decided": 0.0,
+     "condorcet": 0.0,
+     "core": NaN,
+     "core_size": 0.5335
+    },
+    "jury": {
+     "accuracy": 0.0,
+     "accuracy_se": 0.0
+    },
+    "bribe": {
+     "need": NaN,
+     "share": NaN,
+     "for_free": 0.0
+    },
+    "recruit": {
+     "need": NaN,
+     "share": NaN,
+     "for_free": 0.0
+    },
+    "work": {
+     "asked": 0.0,
+     "bits": 0.0
+    },
+    "bribe_spatial": {
+     "need": NaN,
+     "share": NaN,
+     "for_free": 0.0
+    },
+    "recruit_spatial": {
+     "need": NaN,
+     "share": NaN,
+     "for_free": 0.0
+    }
+   },
+   "301": {
+    "impartial": {
+     "efficiency": 0.0,
+     "efficiency_se": 0.0,
+     "worst_decile": 0.0,
+     "decided": 0.0,
+     "condorcet": 0.0,
+     "core": NaN,
+     "core_size": 0.5235
+    },
+    "jury": {
+     "accuracy": 0.0,
+     "accuracy_se": 0.0
+    },
+    "bribe": {
+     "need": NaN,
+     "share": NaN,
+     "for_free": 0.0
+    },
+    "recruit": {
+     "need": NaN,
+     "share": NaN,
+     "for_free": 0.0
+    },
+    "work": {
+     "asked": 0.0,
+     "bits": 0.0
+    },
+    "bribe_spatial": {
+     "need": NaN,
+     "share": NaN,
+     "for_free": 0.0
+    },
+    "recruit_spatial": {
+     "need": NaN,
+     "share": NaN,
+     "for_free": 0.0
+    }
+   },
+   "1001": {
+    "impartial": {
+     "efficiency": 0.0,
+     "efficiency_se": 0.0,
+     "worst_decile": 0.0,
+     "decided": 0.0,
+     "condorcet": 0.0,
+     "core": NaN,
+     "core_size": 0.516
+    },
+    "jury": {
+     "accuracy": 0.0,
+     "accuracy_se": 0.0
+    },
+    "bribe": {
+     "need": NaN,
+     "share": NaN,
+     "for_free": 0.0
+    },
+    "recruit": {
+     "need": NaN,
+     "share": NaN,
+     "for_free": 0.0
+    },
+    "work": {
+     "asked": 0.0,
+     "bits": 0.0
+    },
+    "bribe_spatial": {
+     "need": NaN,
+     "share": NaN,
+     "for_free": 0.0
+    },
+    "recruit_spatial": {
+     "need": NaN,
+     "share": NaN,
+     "for_free": 0.0
+    }
+   }
+  },
+  "gaming": {
+   "11": {
+    "manipulable": 0.0,
+    "lie_gain": 0.0,
+    "no_show": 0.0
+   },
+   "41": {
+    "manipulable": 0.0,
+    "lie_gain": 0.0,
+    "no_show": 0.0
+   }
+  },
+  "clones": {
+   "moved": 0.0,
+   "gain": 0.0,
+   "moved_se": 0.0
+  },
+  "turns": {
+   "minority_wins": NaN,
+   "per_head": NaN,
+   "intensity_efficiency": 0.0
+  },
+  "fund_rounds": {
+   "0.02": Infinity,
+   "0.1": Infinity,
+   "0.3": Infinity,
+   "0.6": Infinity
+  }
+ },
+ "seconds": 49.5,
+ "provenance": {
+  "utc": "2026-12-26T14:59:52+00:00",
+  "python": "3.12.16",
+  "jax": "0.12.2",
+  "host": "bigbox",
+  "platform": "cpu",
+  "polity": {
+   "branch": "explore-mechanisms",
+   "commit": "f9e8e7c",
+   "uncommitted_files": 10
+  }
+ },
+ "moved_from": "47447e45c8c7137b"
+}

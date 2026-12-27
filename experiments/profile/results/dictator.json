@@ -1,0 +1,275 @@
+{
+ "name": "dictator",
+ "code": "18358994a7f9a9f8",
+ "quick": false,
+ "result": {
+  "quality": {
+   "impartial": {
+    "efficiency": 0.09338759630918503,
+    "efficiency_se": 0.040093936026096344,
+    "worst_decile": -1.612642765045166,
+    "decided": 1.0,
+    "condorcet": 0.27906976744186046,
+    "core": 0.5425,
+    "core_size": 0.536
+   },
+   "spatial": {
+    "efficiency": 0.32001617550849915,
+    "efficiency_se": 0.03697721287608147,
+    "worst_decile": -1.037960171699524,
+    "decided": 1.0,
+    "condorcet": 0.30632911392405066,
+    "core": 0.6125,
+    "core_size": 0.481
+   },
+   "polarised": {
+    "efficiency": 0.683832585811615,
+    "efficiency_se": 0.028992244973778725,
+    "worst_decile": -0.7522339820861816,
+    "decided": 1.0,
+    "condorcet": 0.5538847117794486,
+    "core": 0.7475,
+    "core_size": 0.4255
+   }
+  },
+  "by_size": {
+   "11": {
+    "impartial": {
+     "efficiency": 0.2710081934928894,
+     "efficiency_se": 0.03588429465889931,
+     "worst_decile": -1.4883135557174683,
+     "decided": 1.0,
+     "condorcet": 0.3125,
+     "core": 0.6375,
+     "core_size": 0.569
+    },
+    "jury": {
+     "accuracy": 0.31,
+     "accuracy_se": 0.023124662159694352
+    },
+    "bribe": {
+     "need": 1.0,
+     "share": 0.09090909090909091,
+     "for_free": 0.145
+    },
+    "recruit": {
+     "need": 4.11764705882353,
+     "share": 0.3743315508021391,
+     "for_free": 0.135
+    },
+    "work": {
+     "asked": 1.0,
+     "bits": 2.321928094887362
+    },
+    "bribe_spatial": {
+     "need": 1.0,
+     "share": 0.09090909090909091,
+     "for_free": 0.09
+    },
+    "recruit_spatial": {
+     "need": 4.5,
+     "share": 0.4090909090909091,
+     "for_free": 0.075
+    }
+   },
+   "31": {
+    "impartial": {
+     "efficiency": 0.18845424056053162,
+     "efficiency_se": 0.03719411790370941,
+     "worst_decile": -1.558815360069275,
+     "decided": 1.0,
+     "condorcet": 0.29591836734693877,
+     "core": 0.64,
+     "core_size": 0.57
+    },
+    "jury": {
+     "accuracy": 0.3,
+     "accuracy_se": 0.022912878474779196
+    },
+    "bribe": {
+     "need": 1.0,
+     "share": 0.03225806451612903,
+     "for_free": 0.14
+    },
+    "recruit": {
+     "need": 10.428571428571429,
+     "share": 0.33640552995391704,
+     "for_free": 0.19
+    },
+    "work": {
+     "asked": 1.0,
+     "bits": 2.321928094887362
+    },
+    "bribe_spatial": {
+     "need": 1.0,
+     "share": 0.03225806451612903,
+     "for_free": 0.08
+    },
+    "recruit_spatial": {
+     "need": 14.444444444444445,
+     "share": 0.4659498207885305,
+     "for_free": 0.075
+    }
+   },
+   "101": {
+    "impartial": {
+     "efficiency": 0.12199606746435165,
+     "efficiency_se": 0.03996864706277847,
+     "worst_decile": -1.601271152496338,
+     "decided": 1.0,
+     "condorcet": 0.25925925925925924,
+     "core": 0.55,
+     "core_size": 0.5335
+    },
+    "jury": {
+     "accuracy": 0.3,
+     "accuracy_se": 0.022912878474779196
+    },
+    "bribe": {
+     "need": 1.0,
+     "share": 0.009900990099009901,
+     "for_free": 0.18
+    },
+    "recruit": {
+     "need": 41.6,
+     "share": 0.4118811881188119,
+     "for_free": 0.15
+    },
+    "work": {
+     "asked": 1.0,
+     "bits": 2.321928094887362
+    },
+    "bribe_spatial": {
+     "need": 1.0,
+     "share": 0.009900990099009901,
+     "for_free": 0.075
+    },
+    "recruit_spatial": {
+     "need": 44.0,
+     "share": 0.43564356435643564,
+     "for_free": 0.065
+    }
+   },
+   "301": {
+    "impartial": {
+     "efficiency": 0.03184990957379341,
+     "efficiency_se": 0.03857026621699333,
+     "worst_decile": -1.6257572174072266,
+     "decided": 1.0,
+     "condorcet": 0.19732441471571907,
+     "core": 0.5475,
+     "core_size": 0.5235
+    },
+    "jury": {
+     "accuracy": 0.28,
+     "accuracy_se": 0.022449944320643647
+    },
+    "bribe": {
+     "need": 1.0,
+     "share": 0.0033222591362126247,
+     "for_free": 0.18
+    },
+    "recruit": {
+     "need": 106.0,
+     "share": 0.3521594684385382,
+     "for_free": 0.185
+    },
+    "work": {
+     "asked": 1.0,
+     "bits": 2.321928094887362
+    },
+    "bribe_spatial": {
+     "need": 1.0,
+     "share": 0.0033222591362126247,
+     "for_free": 0.08
+    },
+    "recruit_spatial": {
+     "need": 122.72222222222223,
+     "share": 0.40771502399409376,
+     "for_free": 0.085
+    }
+   },
+   "1001": {
+    "impartial": {
+     "efficiency": 0.02592732571065426,
+     "efficiency_se": 0.0376267246901989,
+     "worst_decile": -1.6274911165237427,
+     "decided": 1.0,
+     "condorcet": 0.19528619528619529,
+     "core": 0.535,
+     "core_size": 0.516
+    },
+    "jury": {
+     "accuracy": 0.2925,
+     "accuracy_se": 0.022745535276181124
+    },
+    "bribe": {
+     "need": 1.0,
+     "share": 0.000999000999000999,
+     "for_free": 0.16
+    },
+    "recruit": {
+     "need": 426.4,
+     "share": 0.42597402597402595,
+     "for_free": 0.195
+    },
+    "work": {
+     "asked": 1.0,
+     "bits": 2.321928094887362
+    },
+    "bribe_spatial": {
+     "need": 1.0,
+     "share": 0.000999000999000999,
+     "for_free": 0.1
+    },
+    "recruit_spatial": {
+     "need": 488.48148148148147,
+     "share": 0.48799348799348796,
+     "for_free": 0.1
+    }
+   }
+  },
+  "gaming": {
+   "11": {
+    "manipulable": 0.0,
+    "lie_gain": 0.0,
+    "no_show": 0.0
+   },
+   "41": {
+    "manipulable": 0.0,
+    "lie_gain": 0.0,
+    "no_show": 0.0
+   }
+  },
+  "clones": {
+   "moved": 0.005625,
+   "gain": -0.0059375,
+   "moved_se": 0.006338282742588879
+  },
+  "turns": {
+   "minority_wins": 0.375,
+   "per_head": 1.25,
+   "intensity_efficiency": 0.1554257720708847
+  },
+  "fund_rounds": {
+   "0.02": Infinity,
+   "0.1": Infinity,
+   "0.3": Infinity,
+   "0.6": Infinity
+  }
+ },
+ "seconds": 23.5,
+ "provenance": {
+  "utc": "2026-12-26T15:00:17+00:00",
+  "python": "3.12.16",
+  "jax": "0.12.2",
+  "host": "bigbox",
+  "platform": "cpu",
+  "polity": {
+   "branch": "explore-mechanisms",
+   "commit": "f9e8e7c",
+   "uncommitted_files": 10
+  }
+ },
+ "moved_from": "47447e45c8c7137b"
+}

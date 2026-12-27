@@ -1,0 +1,143 @@
+{
+ "name": "liquid",
+ "code": "4f85e8790884f332",
+ "quick": false,
+ "result": {
+  "agenda": {
+   "30": {
+    "1": {
+     "efficiency": 0.804497982248602,
+     "decided": 1.0,
+     "neglected": 0.0,
+     "bribes": 1.5714285714285714
+    },
+    "4": {
+     "efficiency": 0.7858693826506596,
+     "decided": 1.0,
+     "neglected": 0.0,
+     "bribes": 1.3928571428571428
+    },
+    "16": {
+     "efficiency": 0.6730096963950676,
+     "decided": 0.99375,
+     "neglected": 0.11125,
+     "bribes": 1.0
+    }
+   },
+   "100": {
+    "1": {
+     "efficiency": 0.8613070787192646,
+     "decided": 1.0,
+     "neglected": 0.0,
+     "bribes": 4.428571428571429
+    },
+    "4": {
+     "efficiency": 0.7818869715177883,
+     "decided": 1.0,
+     "neglected": 0.0,
+     "bribes": 4.111111111111112
+    },
+    "16": {
+     "efficiency": 0.7370391444194463,
+     "decided": 1.0,
+     "neglected": 0.06,
+     "bribes": 1.6
+    }
+   },
+   "300": {
+    "1": {
+     "efficiency": 0.9341769291624492,
+     "decided": 1.0,
+     "neglected": 0.0,
+     "bribes": 12.25
+    },
+    "4": {
+     "efficiency": 0.8807161890975232,
+     "decided": 1.0,
+     "neglected": 0.0,
+     "bribes": 11.499999999999998
+    },
+    "16": {
+     "efficiency": 0.834139878790033,
+     "decided": 1.0,
+     "neglected": 0.045,
+     "bribes": 4.0
+    }
+   },
+   "1000": {
+    "1": {
+     "efficiency": 0.8761125921343027,
+     "decided": 1.0,
+     "neglected": 0.0,
+     "bribes": 35.0
+    },
+    "4": {
+     "efficiency": 0.866113062726604,
+     "decided": 1.0,
+     "neglected": 0.0,
+     "bribes": 30.0
+    },
+    "16": {
+     "efficiency": 0.8557888246348977,
+     "decided": 1.0,
+     "neglected": 0.03125,
+     "bribes": 13.818181818181818
+    }
+   }
+  },
+  "options": {
+   "2": {
+    "efficiency": 0.9886936545372009,
+    "se": 0.032766569405794144
+   },
+   "4": {
+    "efficiency": 0.8201335072517395,
+    "se": 0.025459259748458862
+   },
+   "8": {
+    "efficiency": 0.6676139831542969,
+    "se": 0.02530699409544468
+   },
+   "16": {
+    "efficiency": 0.5627412796020508,
+    "se": 0.02473471872508526
+   }
+  },
+  "links": {
+   "0": {
+    "efficiency": 0.9559528107411324,
+    "settled": 0.99
+   },
+   "1": {
+    "efficiency": 0.5460015849758645,
+    "settled": 0.54
+   },
+   "2": {
+    "efficiency": 0.5964085985620529,
+    "settled": 0.66
+   },
+   "3": {
+    "efficiency": 0.6563198219141325,
+    "settled": 0.75
+   },
+   "5": {
+    "efficiency": 0.48682431702493345,
+    "settled": 0.74
+   }
+  }
+ },
+ "seconds": 20.0,
+ "provenance": {
+  "utc": "2026-12-26T14:58:37+00:00",
+  "python": "3.12.16",
+  "jax": "0.12.2",
+  "host": "bigbox",
+  "platform": "cpu",
+  "polity": {
+   "branch": "explore-mechanisms",
+   "commit": "f9e8e7c",
+   "uncommitted_files": 10
+  }
+ },
+ "moved_from": "aaaea0f2ee96f56b"
+}

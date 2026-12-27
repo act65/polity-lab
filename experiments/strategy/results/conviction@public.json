@@ -1,0 +1,76 @@
+{
+ "name": "conviction@public",
+ "code": "a7bf9e5c47fe11d3",
+ "quick": false,
+ "result": {
+  "spatial": {
+   "5": {
+    "honest": 0.9759948253631592,
+    "strategic": 0.9847923517227173,
+    "change": 0.008797572925686836,
+    "change_se": 0.007178633473813534,
+    "moved": 0.11796875,
+    "lying": 0.06254125412541255,
+    "restless": 0.10515873015873016,
+    "forks": 0.0625,
+    "condorcet_honest": 0.8,
+    "condorcet_strategic": 0.8497395833333333,
+    "floor_honest": -0.3381367325782776,
+    "floor_strategic": -0.3892289102077484,
+    "better_off": 0.1353135313531353,
+    "worse_off": 0.13415841584158417,
+    "decided": 1.0
+   },
+   "20": {
+    "honest": 0.9759948253631592,
+    "strategic": 0.9695683121681213,
+    "change": -0.006426361855119467,
+    "change_se": 0.011102873831987381,
+    "moved": 0.1875,
+    "lying": 0.11150990099009901,
+    "restless": 0.18888888888888886,
+    "forks": 0.18229166666666666,
+    "condorcet_honest": 0.8,
+    "condorcet_strategic": 0.8270833333333333,
+    "floor_honest": -0.3381367325782776,
+    "floor_strategic": -0.4248332679271698,
+    "better_off": 0.18102310231023103,
+    "worse_off": 0.18514851485148515,
+    "decided": 1.0
+   }
+  },
+  "polarised": {
+   "20": {
+    "honest": 0.9512354731559753,
+    "strategic": 0.9882910847663879,
+    "change": 0.03705565258860588,
+    "change_se": 0.013714736327528954,
+    "moved": 0.19375,
+    "lying": 0.0671410891089109,
+    "restless": 0.12638888888888888,
+    "forks": 0.0921875,
+    "condorcet_honest": 0.7145833333333333,
+    "condorcet_strategic": 0.8908854166666667,
+    "floor_honest": -0.3814062476158142,
+    "floor_strategic": -0.482322633266449,
+    "better_off": 0.2193069306930693,
+    "worse_off": 0.15693069306930693,
+    "decided": 1.0
+   }
+  }
+ },
+ "seconds": 108.4,
+ "provenance": {
+  "utc": "2026-12-26T15:08:04+00:00",
+  "python": "3.12.16",
+  "jax": "0.12.2",
+  "host": "bigbox",
+  "platform": "cpu",
+  "polity": {
+   "branch": "explore-mechanisms",
+   "commit": "f9e8e7c",
+   "uncommitted_files": 10
+  }
+ },
+ "moved_from": "25695697a5d839ff"
+}

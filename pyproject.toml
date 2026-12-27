@@ -1,0 +1,19 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "polity-lab"
+version = "0.1.0"
+description = "What do collective decision mechanisms do? Properties, benchmarks and scaling experiments for polity."
+requires-python = ">=3.11"
+dependencies = ["polity", "jax>=0.4.30", "numpy>=1.24"]
+
+[project.optional-dependencies]
+test = ["pytest>=7", "pytest-xdist"]
+
+[tool.uv.sources]
+polity = { path = "../polity", editable = true }
+
+[tool.hatch.build.targets.wheel]
+packages = ["polity_lab"]

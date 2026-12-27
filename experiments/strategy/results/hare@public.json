@@ -1,0 +1,76 @@
+{
+ "name": "hare@public",
+ "code": "a7bf9e5c47fe11d3",
+ "quick": false,
+ "result": {
+  "spatial": {
+   "5": {
+    "honest": 0.9372497200965881,
+    "strategic": 0.9660710096359253,
+    "change": 0.028821274638175964,
+    "change_se": 0.016409646719694138,
+    "moved": 0.13515625,
+    "lying": 0.02852722772277228,
+    "restless": 0.06349206349206349,
+    "forks": 0.0265625,
+    "condorcet_honest": 0.7833333333333333,
+    "condorcet_strategic": 0.90390625,
+    "floor_honest": -0.6002221703529358,
+    "floor_strategic": -0.5145977735519409,
+    "better_off": 0.12805280528052806,
+    "worse_off": 0.10511551155115512,
+    "decided": 1.0
+   },
+   "20": {
+    "honest": 0.9372497200965881,
+    "strategic": 0.9567528367042542,
+    "change": 0.01950310356914997,
+    "change_se": 0.011199834756553173,
+    "moved": 0.14817708333333332,
+    "lying": 0.03875825082508251,
+    "restless": 0.08888888888888888,
+    "forks": 0.0578125,
+    "condorcet_honest": 0.7833333333333333,
+    "condorcet_strategic": 0.90859375,
+    "floor_honest": -0.6002221703529358,
+    "floor_strategic": -0.5256824493408203,
+    "better_off": 0.12425742574257426,
+    "worse_off": 0.10808580858085809,
+    "decided": 1.0
+   }
+  },
+  "polarised": {
+   "20": {
+    "honest": 0.9528006315231323,
+    "strategic": 0.9707680344581604,
+    "change": 0.01796741411089897,
+    "change_se": 0.010514196939766407,
+    "moved": 0.05,
+    "lying": 0.013882013201320133,
+    "restless": 0.006944444444444444,
+    "forks": 0.0,
+    "condorcet_honest": 0.95,
+    "condorcet_strategic": 1.0,
+    "floor_honest": -0.6159325838088989,
+    "floor_strategic": -0.5615779161453247,
+    "better_off": 0.08795379537953796,
+    "worse_off": 0.07095709570957096,
+    "decided": 1.0
+   }
+  }
+ },
+ "seconds": 137.1,
+ "provenance": {
+  "utc": "2026-12-26T15:06:42+00:00",
+  "python": "3.12.16",
+  "jax": "0.12.2",
+  "host": "bigbox",
+  "platform": "cpu",
+  "polity": {
+   "branch": "explore-mechanisms",
+   "commit": "f9e8e7c",
+   "uncommitted_files": 10
+  }
+ },
+ "moved_from": "25695697a5d839ff"
+}

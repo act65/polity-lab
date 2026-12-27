@@ -1,0 +1,76 @@
+{
+ "name": "mmp@public",
+ "code": "a7bf9e5c47fe11d3",
+ "quick": false,
+ "result": {
+  "spatial": {
+   "5": {
+    "honest": 0.8038899898529053,
+    "strategic": 0.8742848634719849,
+    "change": 0.07039489597082138,
+    "change_se": 0.025674914941191673,
+    "moved": 0.16276041666666666,
+    "lying": 0.04662489686468647,
+    "restless": 0.08015873015873015,
+    "forks": 0.07239583333333334,
+    "condorcet_honest": 0.575,
+    "condorcet_strategic": 0.6760416666666667,
+    "floor_honest": -0.8660304546356201,
+    "floor_strategic": -0.7570958137512207,
+    "better_off": 0.2127062706270627,
+    "worse_off": 0.17392739273927393,
+    "decided": 1.0
+   },
+   "20": {
+    "honest": 0.8038899898529053,
+    "strategic": 0.8762752413749695,
+    "change": 0.07238515466451645,
+    "change_se": 0.023699035868048668,
+    "moved": 0.1734375,
+    "lying": 0.08313995462046204,
+    "restless": 0.21666666666666667,
+    "forks": 0.11979166666666667,
+    "condorcet_honest": 0.575,
+    "condorcet_strategic": 0.7,
+    "floor_honest": -0.8660304546356201,
+    "floor_strategic": -0.7306966781616211,
+    "better_off": 0.2311881188118812,
+    "worse_off": 0.19603960396039605,
+    "decided": 1.0
+   }
+  },
+  "polarised": {
+   "20": {
+    "honest": 0.9368159174919128,
+    "strategic": 0.9493650794029236,
+    "change": 0.012549093924462795,
+    "change_se": 0.0064416080713272095,
+    "moved": 0.029166666666666667,
+    "lying": 0.01802805280528053,
+    "restless": 0.05972222222222222,
+    "forks": 0.034375,
+    "condorcet_honest": 0.925,
+    "condorcet_strategic": 0.9419270833333333,
+    "floor_honest": -0.6385368704795837,
+    "floor_strategic": -0.6141712069511414,
+    "better_off": 0.11551155115511551,
+    "worse_off": 0.09075907590759076,
+    "decided": 1.0
+   }
+  }
+ },
+ "seconds": 162.1,
+ "provenance": {
+  "utc": "2026-12-26T15:06:18+00:00",
+  "python": "3.12.16",
+  "jax": "0.12.2",
+  "host": "bigbox",
+  "platform": "cpu",
+  "polity": {
+   "branch": "explore-mechanisms",
+   "commit": "f9e8e7c",
+   "uncommitted_files": 10
+  }
+ },
+ "moved_from": "25695697a5d839ff"
+}

@@ -1,0 +1,143 @@
+{
+ "name": "dictator",
+ "code": "4f85e8790884f332",
+ "quick": false,
+ "result": {
+  "agenda": {
+   "30": {
+    "1": {
+     "efficiency": 0.599553768257066,
+     "decided": 1.0,
+     "neglected": 1.0,
+     "bribes": 1.0
+    },
+    "4": {
+     "efficiency": 0.4718384033972171,
+     "decided": 1.0,
+     "neglected": 1.0,
+     "bribes": 1.0
+    },
+    "16": {
+     "efficiency": 0.4004874821442665,
+     "decided": 0.75,
+     "neglected": 1.0,
+     "bribes": 1.0
+    }
+   },
+   "100": {
+    "1": {
+     "efficiency": 0.3156585269439356,
+     "decided": 1.0,
+     "neglected": 1.0,
+     "bribes": 1.0
+    },
+    "4": {
+     "efficiency": 0.36925245233378956,
+     "decided": 1.0,
+     "neglected": 1.0,
+     "bribes": 1.0
+    },
+    "16": {
+     "efficiency": 0.310412713125701,
+     "decided": 0.75,
+     "neglected": 1.0,
+     "bribes": 1.0
+    }
+   },
+   "300": {
+    "1": {
+     "efficiency": 0.35577828346573387,
+     "decided": 1.0,
+     "neglected": 1.0,
+     "bribes": 1.0
+    },
+    "4": {
+     "efficiency": 0.5067649668864264,
+     "decided": 1.0,
+     "neglected": 1.0,
+     "bribes": 1.0
+    },
+    "16": {
+     "efficiency": 0.373443408070435,
+     "decided": 0.75,
+     "neglected": 1.0,
+     "bribes": 1.0
+    }
+   },
+   "1000": {
+    "1": {
+     "efficiency": 0.3530344097687538,
+     "decided": 1.0,
+     "neglected": 1.0,
+     "bribes": 1.0
+    },
+    "4": {
+     "efficiency": 0.40129684943569516,
+     "decided": 1.0,
+     "neglected": 1.0,
+     "bribes": 1.0
+    },
+    "16": {
+     "efficiency": 0.2850575290388529,
+     "decided": 0.75,
+     "neglected": 1.0,
+     "bribes": 1.0
+    }
+   }
+  },
+  "options": {
+   "2": {
+    "efficiency": 0.5733069181442261,
+    "se": 0.05192050337791443
+   },
+   "4": {
+    "efficiency": 0.38520076870918274,
+    "se": 0.03830403834581375
+   },
+   "8": {
+    "efficiency": 0.29958298802375793,
+    "se": 0.035055771470069885
+   },
+   "16": {
+    "efficiency": 0.22269709408283234,
+    "se": 0.034451790153980255
+   }
+  },
+  "links": {
+   "0": {
+    "efficiency": 0.8170797097971142,
+    "settled": 1.0
+   },
+   "1": {
+    "efficiency": 0.5225457091248181,
+    "settled": 0.6
+   },
+   "2": {
+    "efficiency": 0.47236334076296005,
+    "settled": 0.58
+   },
+   "3": {
+    "efficiency": 0.4436868579232531,
+    "settled": 0.65
+   },
+   "5": {
+    "efficiency": 0.3387873200639938,
+    "settled": 0.73
+   }
+  }
+ },
+ "seconds": 13.4,
+ "provenance": {
+  "utc": "2026-12-26T14:58:31+00:00",
+  "python": "3.12.16",
+  "jax": "0.12.2",
+  "host": "bigbox",
+  "platform": "cpu",
+  "polity": {
+   "branch": "explore-mechanisms",
+   "commit": "f9e8e7c",
+   "uncommitted_files": 10
+  }
+ },
+ "moved_from": "aaaea0f2ee96f56b"
+}
