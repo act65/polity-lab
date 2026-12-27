@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>What the properties mean</title>
+<meta name="description" content="Every property that polity-lab measures: what it asks, how it is defined, a worked example, and how thousands of rules score.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="common.css">
+<style>
+svg{display:block;width:100%}html{scroll-padding-top:16px}em{font-style:normal;font-weight:700}
+.page{display:grid;grid-template-columns:230px minmax(0,1fr);gap:28px;margin-top:16px;align-items:start}
+#toc{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow-y:auto;font-size:14px}#toc a:not([hidden]){display:block;padding:4px 0;color:var(--soft);text-decoration:none}#toc a:hover{color:var(--ink);text-decoration:underline}#toc b{display:block;margin:14px 0 2px;font-size:15px}
+#find{width:100%}
+@media(max-width:900px){.page{grid-template-columns:minmax(0,1fr)}#toc{position:static;max-height:none}#toc div{display:none}}
+#body>h2{font-size:28px;margin:44px 0 0}#body>h2:first-child{margin-top:0}
+article{background:var(--panel);padding:22px;margin-top:14px}h3{font-size:21px;line-height:1.2;margin:0 0 6px}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 32px}@media(max-width:700px){.cols{grid-template-columns:minmax(0,1fr)}article{padding:16px}}
+h4{font-size:14px;margin:12px 0 2px}.cols p{font-size:15px;margin:0}sub{line-height:0}
+.dist{border-top:1px solid var(--line);margin-top:16px;padding-top:12px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:6px 28px}@media(max-width:700px){.dist{grid-template-columns:minmax(0,1fr)}}
+.dist b{display:block}.dist p{font-size:14px;color:var(--soft);margin:2px 0}.dist svg{height:96px;overflow:visible}.dist svg text{font-size:13px;fill:var(--soft)}
+table{border-collapse:collapse;font-size:15px}th,td{text-align:right;padding:5px 12px 5px 0;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}th:first-child,td:first-child{text-align:left}thead th{border:0;font-weight:600}.win{font-weight:700}
+.wide{overflow-x:auto}.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:14px}@media(max-width:700px){.three{grid-template-columns:minmax(0,1fr)}}.three svg{max-width:240px;aspect-ratio:1}.three p{font-size:15px;margin:6px 0 0}
+#town{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:start}@media(max-width:800px){#town{grid-template-columns:minmax(0,1fr)}}
+</style></head><body><main>
+<nav aria-label="Pages"><a href="./">Compare the rules</a><a href="properties.html" aria-current="page">What the properties mean</a><a href="https://github.com/act65/polity-lab">Code and findings</a></nav>
+<h1>What makes a good way to decide?</h1>
+<p>No single number says. These are the 82 that every rule in the explorer is scored on: the question each one asks, how it is defined, an example you can check by hand, and how all the rules do on it.</p>
+
+<section><h2>One small town, used throughout</h2>
+<p>Ten people choose between a pool, a park and a road. Here is what each option is worth to them. Choose a way to count, and see what the first few properties say about the result.</p>
+<div id="town"><div class="wide"><table><thead><tr><th>Voters</th><th>Pool</th><th>Park</th><th>Road</th></tr></thead><tbody>
+<tr><td>4 people</td><td>0</td><td>−1</td><td>+1</td></tr><tr><td>3 people</td><td>0</td><td>+1</td><td>−1</td></tr><tr><td>3 people</td><td>+1</td><td>0</td><td>−1</td></tr>
+<tr><td>Average</td><td>+0.3</td><td>−0.1</td><td>−0.2</td></tr></tbody></table></div>
+<div><label>Way to count<select id="rule"></select></label><div class="wide" id="result" role="status"></div></div></div></section>
+
+<section><h2>Where the voters come from</h2>
+<p>Every election is simulated. Voter <i>i</i> has a number <i>v<sub>i</sub>(x)</i> for what option <i>x</i> is worth to them, scaled to average 0 with a standard deviation of 1. So everybody counts as caring equally: an ethical choice, dropped only where it says so. Voters are honest unless the property is about lying.</p>
+<div class="three" id="worlds"></div>
+<p class="soft" style="margin-top:14px">𝔼 is an average and P a probability, over electorates and over any dice the rule itself throws. Each number is the mean over four sets of electorates, the same ones for every rule.</p></section>
+
+<div class="page"><aside id="toc"><label>Find a property<input type="search" id="find" placeholder="bribes, minority…"></label><div id="links"></div></aside><div id="body"><p id="wait">Loading the definitions…</p></div></div>
+
+<section><h2>More examples, and what isn't here</h2>
+<p><a href="https://github.com/act65/polity-lab/blob/main/experiments/scenarios/SUMMARY.md">Famous paradoxes and thought experiments</a>, from Burlington's mayor to the tyranny of the majority, under every rule with a name. <a href="https://github.com/act65/polity-lab/blob/main/PROPERTIES.md">The formal definitions in one document</a>, with those of the experiments on strategy and size.</p>
+<p>Nothing here measures whether people can understand the rule, trust it or check the count; legitimacy; deliberation; who sets the agenda; or secrecy. A rule that looks good here has passed some tests, not all of them.</p></section>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';')
+const fmt=x=>x==null?'–':Math.abs(x)>=100?x.toFixed(0):Math.abs(x)>=10?x.toFixed(1):x.toFixed(2).replace('-','−')
+const nice=s=>s.replace(/_/g,' ')
+
+// ---- the town: [people, worth of pool, park, road]
+const T=[[4,0,-1,1],[3,0,1,-1],[3,1,0,-1]],O=['Pool','Park','Road']
+const beats=(a,b)=>T.reduce((s,[n,...v])=>s+(v[a]>v[b]?n:0),0)
+const RULES={'Name your favourite (plurality)':[()=>O.map((_,x)=>T.reduce((s,[n,...v])=>s+(v[x]==1?n:0),0)),'votes'],
+'Rank them: 2, 1 and 0 points (Borda)':[()=>O.map((_,x)=>T.reduce((s,[n,...v])=>s+n*(v[x]+1),0)),'points'],
+'Head to head (Condorcet)':[()=>O.map((_,x)=>O.filter((_,y)=>y!=x&&beats(x,y)>5).length),'duels won']}
+$('rule').innerHTML=Object.keys(RULES).map(r=>`<option>${r}</option>`).join('')
+function town(){
+  const[f,unit]=RULES[$('rule').value],s=f(),w=s.indexOf(Math.max(...s)),avg=O.map((_,x)=>T.reduce((t,[n,...v])=>t+n*v[x],0)/10)
+  const all=T.flatMap(([n,...v])=>Array(n).fill(v[w])),hate=T.reduce((t,[n,...v])=>t+(v[w]==-1?n:0),0),may=Math.ceil(3*hate/10)-1
+  $('result').innerHTML=`<p style="margin:12px 0 8px"><b>${O[w]} wins.</b> ${O.map((o,x)=>`${o} ${s[x]}`).join(', ')} (${unit}).</p><table><tbody>${[['Welfare: average worth / the best on offer',fmt(avg[w]/Math.max(...avg))],['The worst-off tenth get',fmt(Math.min(...all))],['Beats every rival head to head',[0,1,2].every(x=>x==w||beats(w,x)>5)?'yes':'no'],['Could a group refuse it?',may>0?`yes, the ${hate} who put it last`:'no']].map(r=>`<tr><td>${r[0]}</td><td class="win">${r[1]}</td></tr>`).join('')}</tbody></table>`
+}
+$('rule').onchange=town;town()
+
+// ---- the three kinds of electorate, drawn from a fixed seed
+{let z=7;const u=()=>(z=z*16807%2147483647)/2147483647,g=()=>Math.sqrt(-2*Math.log(u()))*Math.cos(6.2832*u())
+const dot=(x,y,c,r=3.2)=>`<circle cx="${(120+x*38).toFixed(1)}" cy="${(120+y*38).toFixed(1)}" r="${r}" fill="${c}"/>`,opt=()=>[0,1,2,3,4].map(()=>{const x=120+g()*40,y=120+g()*40;return`<rect x="${x-6}" y="${y-6}" width="12" height="12" fill="var(--accent)" stroke="var(--panel)" stroke-width="2"/>`}).join('')
+const N=[...Array(101).keys()],svg=(b,l)=>`<svg viewBox="0 0 240 240" role="img" aria-label="${l}" style="background:var(--bg)">${b}</svg>`
+$('worlds').innerHTML=[[svg(N.map(()=>dot(g(),g(),'var(--ink)')).join('')+opt(),'Voters as dots and options as squares, scattered over one plane'),'Ordinary politics','Voters (dots) and options (squares) are points in a plane, and nearer is better. Neighbours mostly agree.'],
+[svg(N.map(i=>i<35?dot(-1.5+g()*.5,.8+g()*.5,'var(--s1)'):dot(1+g()*.55,-.5+g()*.55,'var(--s0)')).join(''),'Two separate clusters of dots, one larger than the other'),'Two camps','65% and 35% of the people, each camp with tastes of its own and a little variety inside.'],
+[svg(N.map(()=>{const x=(u()-.5)*5.6,y=(u()-.5)*5.6,a=6.2832*u();return`<path d="M${120+x*38} ${120+y*38}l${(11*Math.cos(a)).toFixed(1)} ${(11*Math.sin(a)).toFixed(1)}" stroke="var(--ink)" stroke-width="2" stroke-linecap="round"/>`}).join(''),'Short strokes pointing in all directions'),'No common ground','Every value is drawn at random, and nobody has anything in common with anybody. The hardest case for a majority.']].map(([s,h,p])=>`<div>${s}<p><b>${h}.</b> ${p}</p></div>`).join('')}
+
+async function start(){
+  const get=async f=>{const r=await fetch(f);if(!r.ok)throw Error(f+' '+r.status);return r.json()}
+  const[D,P,M]=await Promise.all(['definitions.json','properties.json','mechanisms.json'].map(get)),at={},own=M.filter(m=>m.same==m.id),named=M.filter(m=>m.name)
+  P.forEach((p,j)=>at[p.key]=j)
+  const groups=[...new Set(P.map(p=>p.group))],where=d=>P[at[d.keys[0]]].group
+  const col=j=>own.map(m=>m.v[j])
+  // rank correlation over the rules that behave differently, a missing number counting as the middle
+  const R=P.map((_,j)=>{const x=col(j),ok=x.filter(v=>v!=null).sort((a,b)=>a-b),mid=ok[ok.length>>1],y=x.map(v=>v??mid),o=[...y.keys()].sort((a,b)=>y[a]-y[b]),r=Array(y.length);for(let a=0;a<o.length;){let b=a;while(b<o.length&&y[o[b]]==y[o[a]])b++;for(let c=a;c<b;c++)r[o[c]]=(a+b-1)/2;a=b}const m=(r.length-1)/2,s=Math.hypot(...r.map(v=>v-m))||1;return r.map(v=>(v-m)/s)})
+  const like=j=>P.map((_,i)=>[i,i==j?0:R[i].reduce((s,v,q)=>s+v*R[j][q],0)]).filter(x=>Math.abs(x[1])>.8).sort((a,b)=>Math.abs(b[1])-Math.abs(a[1])).slice(0,3)
+  const list=ms=>ms.map(([m,x])=>`${esc(nice(m.name))} ${fmt(x)}`).join(', ')
+  function dist(k){
+    const j=at[k],p=P[j],x=col(j).filter(v=>v!=null),lo=Math.min(...x),hi=Math.max(...x),B=48,W=480,h=Array(B).fill(0),pos=v=>hi>lo?(v-lo)/(hi-lo)*W:W/2
+    for(const v of x)h[Math.min(B-1,Math.floor(pos(v)/W*B))]++
+    const top=Math.max(...h),bars=h.map((n,i)=>n?`<rect x="${i*W/B+1}" y="${70-Math.max(2,66*Math.sqrt(n/top))}" width="${W/B-2}" height="${Math.max(2,66*Math.sqrt(n/top))}" fill="var(--s0)"><title>${n} rules from ${fmt(lo+(hi-lo)*i/B)} to ${fmt(lo+(hi-lo)*(i+1)/B)}</title></rect>`:'').join('')
+    const goal=p.better=='one'&&lo<1&&hi>1?`<path d="M${pos(1)} 0V74" stroke="var(--ink)" stroke-width="2"/>`:''
+    const good=v=>p.better=='down'?-v:p.better=='one'?-Math.abs(v-1):v,ns=named.filter(m=>m.v[j]!=null&&m.name!='autocracy').map(m=>[m,m.v[j]]).sort((a,b)=>good(b[1])-good(a[1]))
+    const sim=like(j),a=p.better?'Best':'Highest',b=p.better?'Worst':'Lowest',s=x.slice().sort((a,b)=>a-b)
+    return`<div class="dist" id="${k}"><div><b>${esc(p.label)}</b><p>${{up:'Higher is better.',down:'Lower is better.',one:'Closest to 1 is best.'}[p.better]||'Neither end is simply better.'} Half of all rules score below ${fmt(s[s.length>>1])}.</p><p><a href="./?show=${k}">See it in the explorer</a></p></div><div><svg viewBox="0 0 ${W} 96" preserveAspectRatio="none" role="img" aria-label="How ${x.length} rules score on ${esc(p.label)}, from ${fmt(lo)} to ${fmt(hi)}">${bars}${goal}<path d="M0 70.5H${W}" stroke="var(--soft)"/></svg><p style="display:flex;justify-content:space-between;margin-top:-22px"><span>${fmt(lo)}</span><span>${fmt(hi)}</span></p><p>${a} with a name: ${list(ns.slice(0,3))}. ${b}: ${list(ns.slice(-3).reverse())}.</p>${sim.length?`<p>Moves with: ${sim.map(([i,r])=>`<a href="#${P[i].key}">${esc(P[i].label)}</a>${r<0?' (in reverse)':''}`).join(', ')}.</p>`:''}</div></div>`
+  }
+  const file=c=>c.match(/\w+\.py/)[0]
+  $('body').innerHTML=groups.map((g,i)=>{const ds=D.filter(d=>where(d)==g);return ds.length?`<h2 id="g${i}">${esc(g)}</h2>`+ds.map(d=>`<article id="${d.id}"><h3>${esc(d.title)}</h3><p>${d.what}</p><div class="cols"><div><h4>Definition</h4><p>${d.formula}</p></div><div><h4>Example</h4><p>${d.example}</p></div><div><h4>How it's measured</h4><p>${d.how} <span class="soft"><a href="https://github.com/act65/polity-lab/blob/main/polity_lab/${file(d.code)}">${esc(d.code)}</a></span></p></div>${d.careful?`<div><h4>Careful</h4><p>${d.careful}</p></div>`:''}</div>${d.keys.map(dist).join('')}</article>`).join(''):''}).join('')
+  $('links').innerHTML=groups.map((g,i)=>{const ds=D.filter(d=>where(d)==g);return ds.length?`<b>${esc(g)}</b>`+ds.map(d=>`<a href="#${d.id}">${esc(d.title)}</a>`).join(''):''}).join('')
+  const words=Object.fromEntries(D.map(d=>[d.id,(d.title+d.what+d.keys.map(k=>k+P[at[k]].label).join()).toLowerCase()]))
+  $('find').oninput=()=>{const q=$('find').value.trim().toLowerCase().split(/\s+/)
+    for(const d of D)$(d.id).hidden=!q.every(w=>words[d.id].includes(w))
+    document.querySelectorAll('#links a').forEach(a=>a.hidden=$(a.hash.slice(1)).hidden)
+    groups.forEach((g,i)=>{const h=$('g'+i);if(h)h.hidden=D.filter(d=>where(d)==g).every(d=>$(d.id).hidden)})}
+  const go=()=>{const e=document.getElementById(decodeURIComponent(location.hash.slice(1)));if(e){if(e.closest('article')?.hidden){$('find').value='';$('find').oninput()}e.scrollIntoView()}}
+  addEventListener('hashchange',go);go();document.fonts?.ready.then(go)
+}
+start().catch(e=>{$('body').textContent='The definitions could not be loaded ('+e.message+'). From a copy of the repository, serve this folder (python -m http.server) and open it over http.'})
+}
+</script></body></html>

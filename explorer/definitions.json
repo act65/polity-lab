@@ -1,0 +1,528 @@
+[
+ {
+  "id": "welfare",
+  "title": "Welfare",
+  "keys": [
+   "spatial.efficiency",
+   "impartial.efficiency",
+   "polarised.efficiency"
+  ],
+  "what": "How good is the result for everybody together, compared with the best that was on offer? 1 means the rule picks the best option for the total; 0 is no better than drawing an option from a hat. Below 0 is worse than the hat.",
+  "formula": "𝔼 <i>U(w)</i> / 𝔼 max<sub>x</sub> <i>U(x)</i>, where <i>U(x)</i> is the average of <i>v<sub>i</sub>(x)</i> over voters and <i>w</i> is the winner. No decision counts as 0.",
+  "example": "In the town above, pool is worth +0.3 on average and road −0.2. A rule that picks pool scores 0.3 / 0.3 = 1. Plurality picks road and scores −0.2 / 0.3 = −0.67.",
+  "how": "101 voters, 5 options, 300 electorates of each of the three kinds shown above.",
+  "careful": "Everybody's happiness is put on the same scale first, so this can't see that one person cares more than another. “Lets those who care more win” can.",
+  "code": "quality in properties.py"
+ },
+ {
+  "id": "floor",
+  "title": "The worst-off tenth",
+  "keys": [
+   "spatial.worst_decile",
+   "polarised.worst_decile"
+  ],
+  "what": "How do the people who do worst out of a decision fare? A rule can be good on average and terrible for a few.",
+  "formula": "The mean of <i>v<sub>i</sub>(w)</i> over the tenth of voters who like the winner least, in standard deviations of a voter's own tastes. 0 is what a random option gives them on average.",
+  "example": "With 10 voters, the worst-off tenth is one person. If road wins, that person gets −1. If pool wins, nobody gets less than 0.",
+  "how": "The same elections as welfare.",
+  "careful": "A rule that never decides scores 0 here, which looks kind. Check “Decides at all”.",
+  "code": "quality in properties.py"
+ },
+ {
+  "id": "condorcet",
+  "title": "Picks the pairwise winner",
+  "keys": [
+   "impartial.condorcet"
+  ],
+  "what": "If one option would beat every other in a two-way race, does it win?",
+  "formula": "P(<i>w</i> beats every rival head to head, given that some option does).",
+  "example": "Pool beats road 6 to 4 and park 7 to 3, so pool is the pairwise winner. Borda and score find it. Plurality doesn't.",
+  "how": "101 voters, 5 options, no common ground, where such a winner is often missing. Those elections are left out.",
+  "careful": "It is majority rule taken seriously, with majority rule's faults: the pairwise winner can be a result that a large minority can't live with.",
+  "code": "quality, condorcet_winner in properties.py"
+ },
+ {
+  "id": "core",
+  "title": "Respects vetoes",
+  "keys": [
+   "polarised.core"
+  ],
+  "what": "A group with a third of the votes should be able to rule out about a third of the options. How often is the winner one that no group is entitled to refuse?",
+  "formula": "P(<i>w</i> is in the proportional veto core). A group <i>T</i> of <i>N</i> voters may refuse ⌈<i>m</i>·|<i>T</i>|/<i>N</i>⌉ − 1 of the <i>m</i> options; <i>x</i> is out if some group could refuse everything except options that all its members prefer to <i>x</i> (Moulin 1981).",
+  "example": "Six of the ten voters put road last. Six of ten may refuse ⌈3 × 6/10⌉ − 1 = 1 option, so they may refuse road. Seven prefer pool to park, and seven may refuse 2 options: only pool is left.",
+  "how": "101 voters in two camps of 65% and 35%, 5 options.",
+  "careful": "Elections without a decision are left out. With one equal vote each, the veto count always scores 1: it was made for this.",
+  "code": "quality, veto_core in properties.py"
+ },
+ {
+  "id": "jury",
+  "title": "Finds the right answer",
+  "keys": [
+   "jury.accuracy"
+  ],
+  "what": "Sometimes there is a right answer and the vote is a way to find it. Does the crowd get there?",
+  "formula": "P(<i>w</i> is the best option) when one option is better for everybody by 1, and each voter sees each option through independent noise of 3.",
+  "example": "Any one person is hardly better than a guess between five. A hundred independent guesses averaged are much better. That is Condorcet's jury theorem.",
+  "how": "101 voters, 5 options, 300 electorates.",
+  "careful": "Real people make the same mistakes as their neighbours: see “Right answer, shared mistakes”.",
+  "code": "accuracy in properties.py"
+ },
+ {
+  "id": "decides",
+  "title": "Decides at all",
+  "keys": [
+   "spatial.decided"
+  ],
+  "what": "How often does the rule produce any decision?",
+  "formula": "P(some option wins).",
+  "example": "Consensus decides 97% of the time here, where neighbours have a lot in common. Where nobody does, it never decided anything.",
+  "how": "101 voters, 5 options, ordinary politics.",
+  "careful": "Read this one next to everything else. Not deciding protects against capture and harm, and against every improvement too.",
+  "code": "quality in properties.py"
+ },
+ {
+  "id": "disagreement",
+  "title": "From agreement to two opposed halves",
+  "keys": [
+   "disagreement.agreed_efficiency",
+   "disagreement.agreed_floor",
+   "disagreement.opposed_efficiency",
+   "disagreement.opposed_floor"
+  ],
+  "what": "Any rule does well when people agree. What happens when two halves want exactly opposite things?",
+  "formula": "Welfare and the worst-off tenth, as above, in two societies: tastes are <i>2a + noise</i> for everybody, or <i>+2a</i> for one half and <i>−2a</i> for the other, with the same shared direction <i>a</i>.",
+  "example": "Agreed: nearly everybody wants the bridge, and the question is which design. Opposed: half want the bridge and half want no bridge.",
+  "how": "101 voters, 5 options, 200 electorates of each.",
+  "careful": "With opposed halves the best option is worth little to the total, so welfare is noisy there.",
+  "code": "disagreement in stress.py"
+ },
+ {
+  "id": "capture",
+  "title": "Bribes and recruits",
+  "keys": [
+   "capture.bribes",
+   "capture.recruits"
+  ],
+  "what": "Someone wants the option that is worst for everybody. How many people must they control before it wins half the time? <b>Bribes</b>: they choose whom to pay, after offices are filled and votes delegated. <b>Recruits</b>: they get random people, such as members of a movement that joined early.",
+  "formula": "The smallest <i>k</i> with P(the worst option wins) ≥ ½, divided by <i>N</i>. Its people put it first and bury the popular rivals. Bribes go to the heaviest votes first, then to those who mind least.",
+  "example": "Under Borda, pool leads road 13 to 8. One bribed pool voter who now says road, park, pool makes it 11 to 10. A second makes it 9 to 12. Two of ten: 0.2.",
+  "how": "101 voters, 5 options, ordinary politics, 100 electorates per size tried. 1 means it never got there.",
+  "careful": "A real adversary could be cleverer, so this is an upper bound. A jury of five falls to one or two bribes, and yet it is as hard as anything to infiltrate: whether a rule keeps its officials secret matters.",
+  "code": "capture in properties.py"
+ },
+ {
+  "id": "fakes",
+  "title": "Fake members",
+  "keys": [
+   "fakes.fakes"
+  ],
+  "what": "If anybody can sign up twice, how many invented people does it take?",
+  "formula": "The smallest number of invented members per real one with P(the worst option wins) ≥ ½. 1 means one per person, or more.",
+  "example": "Under Borda in the town above, three invented voters lift road from 8 to 14, past pool's 13. Three for ten people: 0.3.",
+  "how": "100 real voters, 5 options, 150 electorates, up to doubling the membership.",
+  "careful": "Each invented member gets a full vote and a full allowance of credits. The next two properties drop that.",
+  "code": "fakes in stress.py"
+ },
+ {
+  "id": "rich",
+  "title": "A rich adversary, with one identity or many",
+  "keys": [
+   "fakes.rich_one",
+   "fakes.rich_many"
+  ],
+  "what": "Someone holds a fifth of all the money and credits. Can they buy the result? And does it help to pretend to be many people?",
+  "formula": "P(the worst option wins) with the fortune in one extra member; and the highest such chance when it is split over 5, 20 or 100 invented ones.",
+  "example": "With quadratic prices 100 credits buy 10 votes. Split over 100 people with a credit each, they buy 100 votes. That is why quadratic voting needs to know who is who.",
+  "how": "100 real voters, 5 options, 150 electorates.",
+  "careful": "Only matters to rules that use credits or wealth. For one person, one vote, many identities are simply many votes.",
+  "code": "fakes in stress.py"
+ },
+ {
+  "id": "grip",
+  "title": "How long capture lasts",
+  "keys": [
+   "grip.grip_early_10",
+   "grip.grip_late_10",
+   "grip.scar_10",
+   "grip.grip_early_30",
+   "grip.grip_late_30",
+   "grip.scar_30"
+  ],
+  "what": "An adversary pays the most powerful 10% (or 30%) on day one. How much do they control at first, how much later on, and what damage is left after they are let go?",
+  "formula": "<b>At first, later</b>: the share of questions on which the worst option is in force, in rounds 1–4 and 13–16. <b>Scar</b>: the welfare missing in the four rounds after its people are let go in round 8, compared with never having been bought.",
+  "example": "Buy the most powerful tenth where there is a jury of five, and you have all of it: 1.00 at first, 0.21 once new juries are drawn. Where wealth is weight, the same people stay powerful: 0.84, then 0.83.",
+  "how": "60 people, 4 questions a round for 16 rounds, 60 societies.",
+  "careful": "The worst option is sometimes in force without any adversary, so 0 isn't always possible.",
+  "code": "grip in society.py"
+ },
+ {
+  "id": "propaganda",
+  "title": "Propaganda",
+  "keys": [
+   "propaganda.swayed",
+   "propaganda.misled_loss"
+  ],
+  "what": "A message reaches half the voters and makes the worst option look good to them. How much does the rule amplify that?",
+  "formula": "<b>Swayed</b>: the rise in P(the worst option wins) when it looks 3 standard deviations better to a random half. <b>Cost</b>: the welfare lost.",
+  "example": "Plurality hears that half the voters now put the option first, and it wins 97 times more in a hundred. The veto count also hears from those who weren't reached and loathe it: 2 more in a hundred.",
+  "how": "101 voters, 5 options, 300 electorates.",
+  "careful": "The message is the same for every rule. A propagandist who knows the rule would do better.",
+  "code": "propaganda in stress.py"
+ },
+ {
+  "id": "fog",
+  "title": "Fog",
+  "keys": [
+   "fog.fog_1",
+   "fog.fog_3"
+  ],
+  "what": "People often don't know what an option means for them. How much welfare survives when they vote on a blurred view of their own interests?",
+  "formula": "Welfare when each voter votes on <i>v<sub>i</sub>(x)</i> plus noise of size 1 (light) or 3 (thick), and is judged on the real <i>v<sub>i</sub>(x)</i>.",
+  "example": "In thick fog a single voter's ballot is mostly noise, so rules that listen to few people suffer, and rules that average many hold up.",
+  "how": "101 voters, 5 options, 300 electorates.",
+  "careful": "Mistakes here are independent between people.",
+  "code": "fog in stress.py"
+ },
+ {
+  "id": "shared",
+  "title": "Right answer, shared mistakes",
+  "keys": [
+   "fog.shared_mistakes"
+  ],
+  "what": "People read the same papers. Does the crowd still find the right answer when groups are wrong together?",
+  "formula": "As “Finds the right answer”, but each voter's error is part personal (size 2) and part shared with their group (size 2). There are five groups.",
+  "example": "A hundred people in five groups are closer to five opinions than to a hundred.",
+  "how": "101 voters, 5 options, 300 electorates.",
+  "careful": "",
+  "code": "fog in stress.py"
+ },
+ {
+  "id": "lying",
+  "title": "Lying pays",
+  "keys": [
+   "gaming.manipulable",
+   "gaming.lie_gain"
+  ],
+  "what": "Can one voter do better by not telling the truth?",
+  "formula": "<b>Lying pays</b>: P(some false order of preference gets a random voter a better result, on average over any dice). <b>Gain</b>: how much the best one brings, in standard deviations.",
+  "example": "Under plurality, road leads with 4 against 3 and 3. A park voter who says pool makes it 4 to 4: a coin toss between road (−1) and pool (0), not certain road. Lying gains them half a point.",
+  "how": "31 voters, 4 options, 60 electorates, all 24 orders tried.",
+  "careful": "One liar among honest people, who knows all the ballots. When everybody plays to win things look different; that is measured for 29 rules in <a href='https://github.com/act65/polity-lab/blob/main/experiments/strategy/SUMMARY.md'>the strategy experiment</a>. With three or more options, no rule without lots is always safe from it, unless one person decides (Gibbard–Satterthwaite). A 0 here means it wasn't caught.",
+  "code": "gaming in properties.py"
+ },
+ {
+  "id": "noshow",
+  "title": "Staying home pays",
+  "keys": [
+   "gaming.no_show"
+  ],
+  "what": "Can you get a better result by not turning up?",
+  "formula": "P(a random voter does better, on average over any dice, by not voting).",
+  "example": "In a runoff, your ballot can keep your favourite in just long enough to knock out your second choice, and then your last choice wins. It happened to 1 voter in 60 under instant runoff here.",
+  "how": "31 voters, 4 options, 60 electorates.",
+  "careful": "",
+  "code": "gaming in properties.py"
+ },
+ {
+  "id": "clones",
+  "title": "Copies of an option",
+  "keys": [
+   "clones.moved",
+   "clones.gain"
+  ],
+  "what": "Put forward a near copy of an option. The result shouldn't change, if the copies count as one. Does it?",
+  "formula": "<b>Moved</b>: half the summed change in winning chances, less what two tries at the same election differ by. <b>Gain</b>: the change in the chance that one of the family wins.",
+  "example": "Splitting: 55 of 100 want a park, but there are two parks, so 28 + 27 lose to 45 for a road. Teaming, under Borda: 60 prefer A to B, and A wins. Add a slightly worse copy of B, and the points are A 120, B 140.",
+  "how": "31 voters, 4 options, 100 electorates.",
+  "careful": "A gain near 0 can hide moves in both directions; look at “moved” too.",
+  "code": "clones in properties.py"
+ },
+ {
+  "id": "monotone",
+  "title": "Support can hurt",
+  "keys": [
+   "sanity.monotone"
+  ],
+  "what": "Can an option lose <em>because</em> more people put it first? It shouldn't.",
+  "formula": "P(some voters move the winner to the top of their ballots, and it stops winning), for any of 8 random sets of voters.",
+  "example": "Burlington elected its mayor by instant runoff in 2009, and Kiss won. Had 750 of the voters who put Wright first put Kiss first instead (the 495 with Kiss second, and 255 who named only Wright), Wright would have gone out before Montroll, and Montroll would have beaten Kiss.",
+  "how": "31 voters, 4 options, no common ground, 250 electorates.",
+  "careful": "0 means it wasn't caught, not that it can't happen.",
+  "code": "sanity in stress.py"
+ },
+ {
+  "id": "pareto",
+  "title": "Picks a dominated option",
+  "keys": [
+   "sanity.pareto"
+  ],
+  "what": "Does an option ever win although <em>everybody</em> prefers one particular other?",
+  "formula": "P(<i>b</i> wins) when all voters like <i>a</i> more than <i>b</i>.",
+  "example": "Where one approval ballot decides, it often approves both, and a coin chooses: 17 times in a hundred for a dictator whose winner is drawn from the ballot.",
+  "how": "31 voters, 4 options, 250 electorates.",
+  "careful": "",
+  "code": "sanity in stress.py"
+ },
+ {
+  "id": "unanimous",
+  "title": "Ignores unanimity",
+  "keys": [
+   "sanity.unanimous"
+  ],
+  "what": "If everybody has the same favourite, does it win?",
+  "formula": "P(the common favourite doesn't win). No decision counts as a failure.",
+  "example": "No named rule fails, apart from the one where nobody decides. Small panels with approval ballots do: they approve of several options, and then a coin chooses.",
+  "how": "31 voters, 4 options, 250 electorates.",
+  "careful": "",
+  "code": "sanity in stress.py"
+ },
+ {
+  "id": "irrelevant",
+  "title": "Losers matter",
+  "keys": [
+   "sanity.irrelevant"
+  ],
+  "what": "Withdraw an option that wasn't going to win. Does the winner change?",
+  "formula": "P(the winner changes when a random losing option is withdrawn).",
+  "example": "In the town above, plurality elects road. Withdraw park, which lost, and pool beats road 6 to 4.",
+  "how": "31 voters, 4 options, 250 electorates, the same dice before and after.",
+  "careful": "No rule on rankings that always decides avoids this entirely, except a dictator (Arrow).",
+  "code": "sanity in stress.py"
+ },
+ {
+  "id": "equality",
+  "title": "Equality of power",
+  "keys": [
+   "power.equality"
+  ],
+  "what": "Does everybody have the same influence on the result?",
+  "formula": "(Σ<i>p</i>)² / (<i>N</i> Σ<i>p</i>²), where <i>p<sub>i</sub></i> is what voter <i>i</i> can expect to get when nobody has anything in common, so that whatever they get is their own doing.",
+  "example": "Three people with equal power score 1. If one holds half and two a quarter each: 1 / (3 × 0.375) = 0.89. If one holds everything: 1/3.",
+  "how": "31 voters, 4 options, 40 sets of offices, fortunes and delegations, 200 elections each.",
+  "careful": "For a jury this is the power of today's jury. Over a lifetime everybody has the same chance to serve, and this number doesn't see that.",
+  "code": "power in stress.py"
+ },
+ {
+  "id": "rich-power",
+  "title": "Power of the rich",
+  "keys": [
+   "power.rich",
+   "power.rich_buying"
+  ],
+  "what": "How much of all the influence does the richest tenth have? And if voting credits could be bought?",
+  "formula": "The share of Σ<i>p</i> held by the richest tenth: 0.1 is their due. In the second, everybody's credits are in proportion to their wealth.",
+  "example": "Fortunes here follow the 80/20 law. Where votes are weighed by wealth, the richest tenth have 0.52 of the say. With quadratic votes they have their due, 0.1, until credits can be bought: then 0.34.",
+  "how": "As equality of power.",
+  "careful": "The second only differs from the first for rules that use credits.",
+  "code": "power in stress.py"
+ },
+ {
+  "id": "turnout",
+  "title": "Low turnout",
+  "keys": [
+   "turnout.turnout_10",
+   "turnout.turnout_30",
+   "turnout.turnout_50"
+  ],
+  "what": "Only some people vote. Is the result still good for everybody?",
+  "formula": "Welfare over <em>all</em> members when a random 10, 30 or 50% vote. The rest are silent but still members, so a quorum counts them.",
+  "example": "Ten random voters of a hundred are a fair sample: approval keeps 0.86 of the best welfare. A quorum turns the same turnout into no decision at all.",
+  "how": "101 voters, 5 options, 300 electorates.",
+  "careful": "At random is the friendly case.",
+  "code": "turnout in stress.py"
+ },
+ {
+  "id": "uneven",
+  "title": "Uneven turnout",
+  "keys": [
+   "turnout.uneven_turnout"
+  ],
+  "what": "The smaller side is keener and turns up. What then?",
+  "formula": "Welfare over all members when 90% of a camp of 35% vote, and 30% of the camp of 65%.",
+  "example": "Of 100 people that's about 32 votes against 20: the minority wins whatever is counted by heads.",
+  "how": "101 voters, 5 options, 300 electorates.",
+  "careful": "",
+  "code": "turnout in stress.py"
+ },
+ {
+  "id": "perhead",
+  "title": "A lasting minority",
+  "keys": [
+   "turns.per_head",
+   "minority.region_10",
+   "minority.scattered_10",
+   "minority.region_30",
+   "minority.scattered_30",
+   "minority.region_45",
+   "minority.scattered_45"
+  ],
+  "what": "One camp always wants something else than the rest. Does it ever get its way? 1 is a proportional share of the decisions, 0 is never, and above 1 is more than its share.",
+  "formula": "(share of decisions the camp wins) / (its share of the people).",
+  "example": "A camp of 30% that wins 6 decisions of 40 has 15% of them: 0.15 / 0.3 = 0.5.",
+  "how": "60 people, 4 questions a round. The first has 10 rounds and everybody votes on everything. In the others there are 16 rounds and attention for 3 of the 4 questions, so a camp can win what the rest don't care about; it either fills whole regions or is spread evenly.",
+  "careful": "Limited attention helps minorities all by itself: majority rule gives a 30% camp nothing in the first and about half its share in the second.",
+  "code": "turns in properties.py, minorities in society.py"
+ },
+ {
+  "id": "intensity",
+  "title": "Lets those who care more win",
+  "keys": [
+   "turns.intensity_efficiency"
+  ],
+  "what": "A small group that cares a lot against a large one that hardly does: who should win, and who does?",
+  "formula": "Welfare achieved / the most possible, with values <em>not</em> put on the same scale.",
+  "example": "70 people gain 1 each if it passes, and 30 lose 3 each. Counting heads, it passes, for a total of −20. The best was +20, by turning it down.",
+  "how": "60 people, camps of 70 and 30%, 4 questions a round, 10 rounds.",
+  "careful": "It takes strength of feeling at its word: voters are honest here.",
+  "code": "turns in properties.py"
+ },
+ {
+  "id": "lifetime",
+  "title": "Over a lifetime",
+  "keys": [
+   "lifetime.lifetime_floor",
+   "lifetime.same_losers",
+   "lifetime.lifetime_efficiency"
+  ],
+  "what": "Losing once is politics. Is it always the same people who lose?",
+  "formula": "Over 64 decisions: the mean result of the tenth who did worst; the correlation between what people got in the first half and in the second; and welfare.",
+  "example": "Two people each lose half their votes. If one loses the first half and the other the second, it evens out and the correlation is low. If one loses every time, it is 1.",
+  "how": "60 people who keep their place in the plane, 4 new questions a round, 16 rounds, 100 societies.",
+  "careful": "People at the edge of opinion lose more under nearly every rule: that is what holding rare views means.",
+  "code": "lifetime in society.py"
+ },
+ {
+  "id": "value",
+  "title": "Value for money",
+  "keys": [
+   "purse.budget_efficiency",
+   "purse.spent"
+  ],
+  "what": "There are more projects than money. Is the money spent, and on the projects worth most?",
+  "formula": "Total worth of what is bought / the most that the same money could buy; and the share of the budget used.",
+  "example": "24 projects, money for 12. The most valuable set may be twelve parks for the biggest district.",
+  "how": "60 people in three regional camps (60, 25 and 15%), 10 rounds to spend it. The camps have 12, 6 and 4 projects of their own, and 2 are worth something to everybody.",
+  "careful": "All projects cost the same, which is kinder than life.",
+  "code": "purse in society.py"
+ },
+ {
+  "id": "camps",
+  "title": "Small camps’ share of money",
+  "keys": [
+   "purse.small_camps_money",
+   "purse.left_out"
+  ],
+  "what": "Do the smaller districts get anything? And how many people are no better off for all the money spent?",
+  "formula": "(the two smaller camps' share of the camp projects bought) / 40%, their share of the people; and the share of people whose total gain is 0 or less.",
+  "example": "12 camp projects are bought and 5 belong to the smaller camps: 0.42 / 0.4 = 1.04.",
+  "how": "As value for money.",
+  "careful": "Value for money and this pull against each other. The scatter plot in the explorer opens on that trade-off.",
+  "code": "purse in society.py"
+ },
+ {
+  "id": "change",
+  "title": "Keeping up with opinion",
+  "keys": [
+   "change.follow",
+   "change.track",
+   "change.churn"
+  ],
+  "what": "Opinion moves. Does the rule keep up, without jumping at every whim?",
+  "formula": "<b>Follow</b>: welfare in the four rounds after opinion jumps. <b>Track</b>: welfare while it wanders. <b>Flip-flops</b>: how much more often the decision changes than the best option does, when opinion stands still but for whims.",
+  "example": "If the best option changes in 10% of rounds and the decision in 30%, flip-flops are 0.2. Majority rule scores 0.03, and drawing a ballot from a hat 0.46.",
+  "how": "60 people, 4 questions, 16 rounds, 80 societies.",
+  "careful": "",
+  "code": "change in society.py"
+ },
+ {
+  "id": "options",
+  "title": "Many options",
+  "keys": [
+   "options16.efficiency"
+  ],
+  "what": "Can the rule find a good one of sixteen?",
+  "formula": "Welfare with 16 options.",
+  "example": "A ballot that names one option says less and less about the others as the list grows.",
+  "how": "101 voters, 200 electorates.",
+  "careful": "Voters here read the whole list. In life they don't.",
+  "code": "options in stress.py"
+ },
+ {
+  "id": "questions",
+  "title": "Many questions at once",
+  "keys": [
+   "issues4.efficiency",
+   "issues16.efficiency",
+   "issues4.decided",
+   "issues16.decided",
+   "issues4.neglected",
+   "issues16.neglected"
+  ],
+  "what": "People have time for three questions. What happens when there are sixteen?",
+  "formula": "In one round: welfare, the share of questions decided, and the share that under a tenth of the people look at.",
+  "example": "60 people with attention for 3 are 180 looks. Over 16 questions that's 11 each on average, and the dull ones get fewer than 6.",
+  "how": "60 people, 4 or 16 questions with 3 options, different people caring about different questions, 50 societies.",
+  "careful": "",
+  "code": "agenda in society.py"
+ },
+ {
+  "id": "questionbribes",
+  "title": "Capturing one question of many",
+  "keys": [
+   "issues4.bribes",
+   "issues16.bribes"
+  ],
+  "what": "Where nobody is looking, is a decision cheap to buy?",
+  "formula": "The number of people of 60 to bribe before the worst option wins half the time on <em>one</em> of 4, or 16, questions. 60: never.",
+  "example": "If only eleven people vote on the question, six are a majority.",
+  "how": "As above. All the bribed vote on the question that is being bought.",
+  "careful": "",
+  "code": "agenda in society.py"
+ },
+ {
+  "id": "entangled",
+  "title": "Entangled questions",
+  "keys": [
+   "simple.efficiency",
+   "simple.settled",
+   "complex.efficiency",
+   "complex.settled"
+  ],
+  "what": "Real questions depend on each other. Deciding them one at a time can go round in circles, or settle on something nobody wanted.",
+  "formula": "Welfare of the last three rounds against the best <em>set</em> of answers; and P(the last round changed nothing). Six yes-or-no questions; each one's worth depends on none (separate) or all five (entangled) of the others.",
+  "example": "A tram and a tram depot are worth a lot together and nothing apart. Asked “tram?” while there is no depot, people say no. Asked “depot?” while there is no tram, they say no too.",
+  "how": "60 people, 16 rounds, 50 societies, on Kauffman's NK landscapes.",
+  "careful": "Voters judge each question as if all the others will stay as they are.",
+  "code": "complexity in society.py"
+ },
+ {
+  "id": "work",
+  "title": "Work",
+  "keys": [
+   "work.asked",
+   "work.bits"
+  ],
+  "what": "How many people have to make up their minds, and how much do they have to say?",
+  "formula": "The number of voters who fill in a ballot; and that number × log<sub>2</sub>(the ballots they could cast).",
+  "example": "101 people naming one of 5 options: 101 × log<sub>2</sub> 5 = 235 bits. Ranking them: 101 × log<sub>2</sub> 120 = 698. A jury of 5 that ranks: 35.",
+  "how": "101 voters, 5 options.",
+  "careful": "Finding out about the options is probably most of the real work, and isn't counted.",
+  "code": "work in properties.py"
+ },
+ {
+  "id": "speed",
+  "title": "Rounds to fund",
+  "keys": [
+   "speed.fund_0.02",
+   "speed.fund_0.1",
+   "speed.fund_0.3",
+   "speed.fund_0.6"
+  ],
+  "what": "How long does a project wait, if 2, 10, 30 or 60% of the people want it and the rest would rather not?",
+  "formula": "The median number of rounds until a project costing a tenth of the budget passes. 40: not within 40 rounds.",
+  "example": "Under most rules here nobody votes <em>against</em> a project, so what 2% want passes at once. A jury waits until it happens to be drawn from those who want it: 29 rounds for 2%, 4 for 10%. With conviction voting support builds up: 2 rounds for 10%, and never for 2%.",
+  "how": "100 people, 20 runs.",
+  "careful": "Fast isn't always good: a rule that funds what 2% want in one round will fund anything.",
+  "code": "rounds_to_fund in properties.py"
+ }
+]

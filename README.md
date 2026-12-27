@@ -20,7 +20,7 @@ stamping code has changed since.
 | [`experiments/strategy/`](experiments/strategy) | every mechanism against a public that plays to win, and a cleverer adversary → [`SUMMARY.md`](experiments/strategy/SUMMARY.md) |
 | [`experiments/scale/`](experiments/scale) | every named mechanism with more people, questions, options and entanglement → [`SUMMARY.md`](experiments/scale/SUMMARY.md) |
 | [`experiments/sweep/`](experiments/sweep) | every property of every *legal* mechanism, and whether the properties tell them apart → [`SEPARATION.md`](experiments/sweep/SEPARATION.md) |
-| [`explorer/`](explorer) | the sweep as a web page: spider charts, rankings by what you care about, any property against any other. Data: `mechanisms.json`, `properties.json`, written by `experiments/sweep/export.py`. To see it: `python -m http.server -d explorer`, then open http://localhost:8000 |
+| [`explorer/`](explorer) | the website, **https://act65.github.io/polity-lab/**: compare and rank the rules, and [what every property means](https://act65.github.io/polity-lab/properties.html), with examples. To see it locally: `python -m http.server -d explorer`, then open http://localhost:8000 |
 | [`experiments/scenarios/`](experiments/scenarios) | every mechanism on famous paradoxes and thought experiments → [`SUMMARY.md`](experiments/scenarios/SUMMARY.md) |
 
 ```bash
@@ -39,10 +39,14 @@ export JAX_COMPILATION_CACHE_DIR=~/.cache/jax-polity
 export XLA_FLAGS="--xla_cpu_multi_thread_eigen=false intra_op_parallelism_threads=1"
 ```
 
+**The website** is `explorer/` as it is, put online by [a GitHub action](.github/workflows/pages.yml) on every push to `main` that changes it. `experiments/sweep/export.py`
+writes `mechanisms.json` and `properties.json` from the results: run it and commit them. `definitions.json` is written by hand, and
+`tests/test_definitions.py` checks its arithmetic, the numbers it quotes, and that no property is missing.
+
 **To add a mechanism**, name it in `polity.EXTRA` (or `polity.register` a count and name that): every experiment picks it up.
 **To add a worked example**, add a `Case` to `scenarios.py`. **To add a property**, write
 `f(setup, key) -> dict` using `vote.elections` (one election) or `society.run` (many questions, many rounds), add it to `suite.measure`, define it in
-`PROPERTIES.md`, and test it where you know the answer. Keep to the shapes that `suite.py` uses already, and it costs next to nothing.
+`PROPERTIES.md` and `explorer/definitions.json`, and test it where you know the answer. Keep to the shapes that `suite.py` uses already, and it costs next to nothing.
 
 What every mechanism is assumed to be given (sincere voters, equal credits, one party per option, half of the liquid voters delegating
 to a like-minded friend, and so on) is listed at the top of [`polity_lab/vote.py`](polity_lab/vote.py) and [`polity_lab/society.py`](polity_lab/society.py). Results depend on these.

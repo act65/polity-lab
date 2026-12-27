@@ -1,21 +1,10 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Polity mechanism explorer</title>
-<meta name="claude:search" content="An explorer for thousands of voting and governance rules, each scored on 82 simulated properties. Weigh what matters to rank the rules, compare up to three on a spider chart, plot any two properties against each other, and see what each design choice does on average. Stone and black with a table-led layout.">
+<meta name="description" content="Thousands of ways for a group to decide, each simulated and scored on 82 properties. Compare them, rank them by what you care about.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="common.css">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--panel:light-dark(#fff,#191919);--ink:light-dark(#191919,#efefef);--soft:light-dark(#5c5955,#a8a39c);--line:light-dark(#d3cfc8,#3a3733);--dot:light-dark(#b9b4ab,#5a5650);--accent:light-dark(#c8371e,#ef6a50);--s0:light-dark(#257de0,#338ced);--s1:light-dark(#f47230,#e76624);--s2:light-dark(#00b894,#00a888)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
-main{max-width:1320px;margin:auto;padding:28px max(16px,3vw) 60px}
-h1{font-size:clamp(30px,4.4vw,46px);line-height:1.05;margin:0 0 8px;text-wrap:balance}h2{font-size:22px;line-height:1.2;margin:0 0 4px}p{margin:0 0 12px;max-width:70ch}.soft{color:var(--soft);font-size:14px}
-section{background:var(--panel);padding:20px;margin-top:16px}
-.two{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px}.two section{margin-top:0}.two{margin-top:16px}
-@media(max-width:900px){.two{grid-template-columns:minmax(0,1fr)}}
-select,input[type=search],button{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1px solid var(--soft);border-radius:3px;min-height:44px;padding:6px 10px;max-width:100%}
-button{cursor:pointer}button:hover{background:var(--bg)}:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
-label{font-size:14px;color:var(--soft);display:grid;gap:2px}label.row{display:flex;align-items:center;gap:8px;min-height:44px}input[type=checkbox]{width:20px;height:20px;accent-color:var(--ink)}
 .bar{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:10px 0}
 #filters{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin:12px 0}#filters select{width:100%}
 svg{display:block;width:100%}svg text{font-family:inherit;fill:var(--ink)}
@@ -30,6 +19,7 @@ canvas{display:block;width:100%;height:420px;touch-action:manipulation;cursor:cr
 .scroll{overflow-x:auto;max-height:620px;overflow-y:auto}table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:right;padding:6px 8px;border-top:1px solid var(--line);vertical-align:top;font-variant-numeric:tabular-nums}th:first-child,td:first-child{text-align:left}thead th{position:sticky;top:0;background:var(--panel);border:0;overflow-wrap:anywhere}td small{display:block;color:var(--soft);font-size:13px}.group td{font-weight:700;padding-top:16px}
 @media(max-width:600px){section{padding:16px}td small{display:none}}
 </style></head><body><main>
+<nav aria-label="Pages"><a href="./" aria-current="page">Compare the rules</a><a href="properties.html">What the properties mean</a><a href="https://github.com/act65/polity-lab">Code and findings</a></nav>
 <h1 id="title">Which rule would you choose?</h1>
 <p id="intro">Loading the results…</p>
 
@@ -38,7 +28,7 @@ canvas{display:block;width:100%;height:420px;touch-action:manipulation;cursor:cr
 
 <div class="two">
 <section><h2>Compare up to three</h2><p class="soft" id="radarnote"></p><div id="picks"></div><svg id="radar" role="img" aria-label="Spider chart of the chosen rules; every number is in the table below"></svg></section>
-<section><h2>What do you care about?</h2><p class="soft">These are the spokes. Weigh them, and the ranking follows.</p>
+<section><h2>What do you care about?</h2><p class="soft">These are the spokes. Weigh them, and the ranking follows. <a href="properties.html">What do they mean?</a></p>
 <div class="bar"><label>Start from<select id="preset"></select></label><label>Scale<select id="scale"><option value="rank">Rank among all rules</option><option value="value">Worst to best value</option></select></label></div>
 <div id="axes"></div><button id="add">Add a spoke</button></section>
 </div>
@@ -48,7 +38,7 @@ canvas{display:block;width:100%;height:420px;touch-action:manipulation;cursor:cr
 <section><h2>One property against another</h2><div class="bar"><label>Across<select id="px"></select></label><label>Up<select id="py"></select></label></div><canvas id="plot" role="img" aria-label="Scatter plot of all the rules that pass the filters"></canvas><p class="soft" id="plotnote"></p></section>
 </div>
 
-<section><h2>What each design choice does</h2><div class="bar"><label>Property<select id="peff"></select></label></div><p class="soft" id="effnote"></p><div id="slots"></div></section>
+<section id="effects"><h2>What each design choice does</h2><div class="bar"><label>Property<select id="peff"></select></label></div><p class="soft" id="effnote"></p><div id="slots"></div></section>
 
 <section><h2>Every number for the chosen rules</h2><p class="soft">± is the typical standard error of a number in that row. A dash means that the question makes no sense for the rule, usually because it never decides.</p><div class="scroll"><table id="all"></table></div></section>
 
@@ -153,17 +143,17 @@ function plot(){
   for(const[x,y]of dots){g.beginPath();g.arc(x,y,4,0,7);g.fill()}g.globalAlpha=1
   chosen.forEach((i,s)=>{if(i==null||M[i].v[a]==null||M[i].v[b]==null)return;const x=X(M[i].v[a]),y=Y(M[i].v[b]);g.beginPath();g.arc(x,y,7,0,7);g.fillStyle=sc[s];g.fill();g.strokeStyle=pan;g.lineWidth=2;g.stroke()
     const t=title(M[i]).slice(0,28),r=x>w*.6;g.font='600 13px "Schibsted Grotesk",sans-serif';g.textAlign=r?'right':'left';g.lineWidth=4;g.strokeText(t,x+(r?-11:11),y+4+s*3);g.fillStyle=black;g.fillText(t,x+(r?-11:11),y+4+s*3)})
-  $('plotnote').textContent=`Each dot is a rule that passes the filters; many can sit on one spot. Press one to put it on the spider chart. ${P[a].label}: ${P[a].text} ${P[b].label}: ${P[b].text}`
+  $('plotnote').innerHTML=`Each dot is a rule that passes the filters; many can sit on one spot. Press one to put it on the spider chart. ${[a,b].map(j=>`<a href="properties.html#${P[j].key}">${esc(P[j].label)}</a>: ${esc(P[j].text)}`).join(' ')}`
 }
 function effects(){
   const j=at[st.peff],p=P[j],rows=view.filter(i=>M[i].v[j]!=null),G=SLOTS.map((_,s)=>{const o={};for(const i of rows)(o[M[i].slots[s]]??=[]).push(M[i].v[j]);return Object.entries(o).map(([k,x])=>[k,x.reduce((a,b)=>a+b,0)/x.length,x.length]).sort((a,b)=>b[1]-a[1])})
   const all=G.flat().map(x=>x[1]),top=Math.max(0,...all),low=Math.min(0,...all),W=top-low||1
   $('slots').innerHTML=G.map((g,s)=>`<div><h3>${WORDS[SLOTS[s]]}</h3>${g.map(([k,x,n])=>`<div class="eff" title="${n} rules"><span>${esc(k.replace(/_/g,' '))}</span><span style="position:relative;height:12px;background:var(--bg)"><span style="position:absolute;height:100%;left:${100*(Math.min(0,x)-low)/W}%;width:${100*Math.abs(x)/W}%;background:var(--s0);border-radius:0 4px 4px 0"></span></span><span class="num">${fmt(x)}</span></div>`).join('')}</div>`).join('')
-  $('effnote').textContent=`${p.text} ${p.better=='up'?'Higher is better.':p.better=='down'?'Lower is better.':p.better=='one'?'Closest to 1 is best.':''} Bars are plain averages over the rules that pass the filters. Not every combination is legal, so options come with different company: filter the other slots for a fairer comparison.`
+  $('effnote').innerHTML=`${esc(p.text)} <a href="properties.html#${p.key}">Definition and example.</a> ${p.better=='up'?'Higher is better.':p.better=='down'?'Lower is better.':p.better=='one'?'Closest to 1 is best.':''} Bars are plain averages over the rules that pass the filters. Not every combination is legal, so options come with different company: filter the other slots for a fairer comparison.`
 }
 function table(){
   const c=st.picks.map(id=>at['m:'+id]).map((i,s)=>[i,s]).filter(x=>x[0]!=null);let g=''
-  $('all').innerHTML=`<thead><tr><th>Property</th>${c.map(([i,s])=>`<th><span class="key" style="display:inline-block;width:12px;height:12px;background:var(--s${s})"></span> ${esc(title(M[i]))}</th>`).join('')}<th>±</th></tr></thead><tbody>${[...P.keys()].sort((a,b)=>ORDER.indexOf(P[a].group)-ORDER.indexOf(P[b].group)||a-b).map(j=>{const p=P[j],n=p.group!=g?(g=p.group,`<tr class="group"><td colspan="${c.length+2}">${esc(g)}</td></tr>`):'';return n+`<tr><td>${esc(p.label)}${p.better=='down'?' ↓':p.better=='up'?' ↑':''}<small>${esc(p.text)}</small></td>${c.map(([i])=>`<td>${fmt(M[i].v[j])}</td>`).join('')}<td>${p.noise<.005?'<0.01':fmt(p.noise)}</td></tr>`}).join('')}</tbody>`
+  $('all').innerHTML=`<thead><tr><th>Property</th>${c.map(([i,s])=>`<th><span class="key" style="display:inline-block;width:12px;height:12px;background:var(--s${s})"></span> ${esc(title(M[i]))}</th>`).join('')}<th>±</th></tr></thead><tbody>${[...P.keys()].sort((a,b)=>ORDER.indexOf(P[a].group)-ORDER.indexOf(P[b].group)||a-b).map(j=>{const p=P[j],n=p.group!=g?(g=p.group,`<tr class="group"><td colspan="${c.length+2}">${esc(g)}</td></tr>`):'';return n+`<tr><td><a href="properties.html#${p.key}">${esc(p.label)}</a>${p.better=='down'?' ↓':p.better=='up'?' ↑':''}<small>${esc(p.text)}</small></td>${c.map(([i])=>`<td>${fmt(M[i].v[j])}</td>`).join('')}<td>${p.noise<.005?'<0.01':fmt(p.noise)}</td></tr>`}).join('')}</tbody>`
 }
 let ORDER=[]
 function tip(e,h){const t=$('tip');if(!h){t.hidden=true;return}t.innerHTML=h;t.hidden=false;const r=t.getBoundingClientRect();t.style.left=Math.max(8,Math.min(innerWidth-r.width-8,e.clientX+14))+'px';t.style.top=(e.clientY+r.height+20>innerHeight?e.clientY-r.height-12:e.clientY+16)+'px'}
@@ -177,6 +167,7 @@ async function start(){
   const id=n=>M.find(m=>m.name==n)?.id??null
   st.picks=[id('direct_qv'),id('sortition'),id('direct_majority')]
   try{const o=JSON.parse(localStorage.getItem(KEY));if(o){Object.assign(st,o);st.axes=st.axes.filter(a=>at[a[0]]!=null);st.picks=st.picks.map(p=>at['m:'+p]!=null?p:null)}}catch{}
+  const show=new URLSearchParams(location.search).get('show');if(at[show]!=null){st.peff=st.py=show;if(st.px==show)st.px='spatial.efficiency'}
   const apart=new Set(M.map(m=>m.same)).size
   $('intro').textContent=`${M.length.toLocaleString()} ways for a group to decide, from majority rule to juries, markets and vetoes, each simulated and scored on ${P.length} properties. ${apart.toLocaleString()} of them behave differently.${M.length<3237?' The full set is 3,237: the rest are still being simulated, so ranks will move.':''}`
   $('filters').innerHTML=SLOTS.map((s,j)=>`<label>${WORDS[s]}<select id="f-${s}"><option value="">Any</option>${[...new Set(M.map(m=>m.slots[j]))].sort().map(o=>`<option value="${o}"${st.f[s]==o?' selected':''}>${o.replace(/_/g,' ')}</option>`).join('')}</select></label>`).join('')
@@ -197,7 +188,7 @@ async function start(){
   $('plot').onpointerleave=e=>tip(e);$('plot').onclick=e=>{const i=near(e);if(i!=null)toggle(i)}
   $('radar').onpointermove=e=>{const d=e.target.dataset?.t;if(!d)return tip(e);const[i,k]=d.split(',');tip(e,`<b>${esc(title(M[i]))}</b><br>${esc(P[at[k]].label)}: ${fmt(M[i].v[at[k]])}<br>${esc(P[at[k]].text)}`)}
   $('radar').onpointerleave=e=>tip(e)
-  axes();everything()
+  axes();everything();if(at[show]!=null)$('effects').scrollIntoView()
   const ro=new ResizeObserver(()=>{radar();plot()});ro.observe($('radar').parentElement);ro.observe($('plot').parentElement)
   new MutationObserver(plot).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});matchMedia('(prefers-color-scheme:dark)').addEventListener('change',plot);document.fonts?.ready.then(plot)
 }
